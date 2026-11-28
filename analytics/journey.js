@@ -31,9 +31,12 @@
   state.last=now;save();return {v:1,id:state.id,page:page,bio:state.bio,route:route,internal:internal};
  }
  function decorate(a){
-  var m=meta();if(!m||route!=='quiz'||!a)return;
+  if(route!=='quiz'||!a)return;
   try{var dest=new URL(a.href,location.href);if(dest.origin!==location.origin||dest.pathname!=='/test-insomnio/metodo/')return;
-   dest.searchParams.set('aq_flow',m.id);if(m.bio)dest.searchParams.set('aq_bio',m.bio);else dest.searchParams.delete('aq_bio');dest.searchParams.set('aq_i',internal?'1':'0');a.href=dest.href;
+   // A campanha de chegada segue para a página de venda, que a manda à Hotmart no sck: a venda diz de onde veio.
+   var aqui=new URL(location.href).searchParams;['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=aqui.get(k);if(v&&!dest.searchParams.has(k))dest.searchParams.set(k,v);});
+   var m=meta();if(m){dest.searchParams.set('aq_flow',m.id);if(m.bio)dest.searchParams.set('aq_bio',m.bio);else dest.searchParams.delete('aq_bio');dest.searchParams.set('aq_i',internal?'1':'0');}
+   a.href=dest.href;
   }catch(_){}
  }
  root.InstitutoJourney={meta:meta,decorate:decorate};
