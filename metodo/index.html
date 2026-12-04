@@ -708,6 +708,9 @@ details p{margin-top:11px; font-size:15.5px}
 (function(){
   var CFG = window.QUIZ_CONFIG || {};
   var url = new URLSearchParams(location.search);
+  // Página de outra vitrine (?q=insonia-vcs = Vivir con Salud): mesmo código, conteúdo e
+  // checkout da linha própria no banco. Só aceita variação do produto desta pasta.
+  var SLUG = /^insonia-[a-z0-9]{2,20}$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
 
   // Checkout da Hotmart leva a origem da visita (utm da chegada) em src e sck,
   // que aparecem no relatório de vendas e no aviso de compra: assim uma venda
@@ -720,7 +723,7 @@ details p{margin-top:11px; font-size:15.5px}
       var limpa = function(v){ return String(v || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 40); };
       // src = qual produto (o slug desta página no banco); sck = de onde veio.
       var sck = [url.get('utm_campaign'), url.get('utm_source'), url.get('utm_content')].map(limpa).filter(Boolean).join('_');
-      if (!d.searchParams.has('src')) d.searchParams.set('src', limpa(CFG.slug));
+      if (!d.searchParams.has('src')) d.searchParams.set('src', limpa(SLUG));
       if (sck && !d.searchParams.has('sck')) d.searchParams.set('sck', sck);
       return d.toString();
     } catch (e) { return destino; }
@@ -1629,7 +1632,7 @@ details p{margin-top:11px; font-size:15.5px}
     } else { andar(); }
   }
 
-  fetch(CFG.url + '/rest/v1/quiz_templates?select=id,schema&slug=eq.' + CFG.slug + '&active=eq.true', {
+  fetch(CFG.url + '/rest/v1/quiz_templates?select=id,schema&slug=eq.' + encodeURIComponent(SLUG) + '&active=eq.true', {
     headers: { apikey: CFG.anon, Authorization: 'Bearer ' + CFG.anon }
   }).then(function(r){ return r.json(); }).then(function(linhas){
     if (!linhas || !linhas.length) throw new Error('página no encontrada');
