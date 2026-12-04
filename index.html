@@ -269,7 +269,7 @@ a.cta-res{
   // pronta, sem espera e sem peso na abertura.
   function carregarPaises(){
     if (paisesPromessa) return paisesPromessa;
-    paisesPromessa = api('paises?select=codigo,nome,ddi,bandeira,min_digitos,max_digitos,digitos_exatos&ativo=eq.true&order=ordem&limit=300')
+    paisesPromessa = api('paises?select=codigo,nome,ddi,bandeira,min_digitos,max_digitos,digitos_exatos,fusos&ativo=eq.true&order=ordem&limit=300')
       .then(function(l){ paises = l || []; return paises; })
       .catch(function(){ paises = []; return paises; });
     return paisesPromessa;
@@ -590,11 +590,18 @@ a.cta-res{
     var botao = document.getElementById('enviar');
     var dica = document.getElementById('dica');
 
+    // País inicial = o do fuso horário do celular (paises.fusos no banco).
+    // Sem isso, quem é de fora do país padrão digitava o número local sem
+    // trocar o seletor e o telefone ficava com o código errado (+52 + 809…).
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var doFuso = paises.filter(function(p){ return fuso && (p.fusos || []).indexOf(fuso) >= 0; })[0];
+    var inicial = doFuso ? doFuso.codigo : (quiz.ddi_padrao || 'BR');
     paises.forEach(function(pa){
       var o = document.createElement('option');
       o.value = pa.codigo;
       o.textContent = pa.bandeira + '  +' + pa.ddi;
-      if (pa.codigo === (quiz.ddi_padrao || 'BR')) o.selected = true;
+      if (pa.codigo === inicial) o.selected = true;
       sel.appendChild(o);
     });
 
