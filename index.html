@@ -359,6 +359,9 @@ a.cta-res{
   // criativo trouxe cada pessoa. `content` é o anúncio e `term` é o conjunto:
   // sem os dois, sabe-se que a campanha trouxe lead, mas não QUAL peça.
   var url = new URLSearchParams(location.search);
+  // Quiz de outra vitrine (?q=insonia-vcs = Vivir con Salud): mesmo código, perguntas, resultado e
+  // botão da linha própria no banco. Só aceita variação do produto desta pasta.
+  var SLUG = /^insonia-[a-z0-9]{2,20}$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
   var utm = {
     source:   url.get('utm_source'),
     medium:   url.get('utm_medium'),
@@ -650,7 +653,7 @@ a.cta-res{
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          p_slug: CFG.slug,
+          p_slug: SLUG,
           p_answers: respostas,
           p_nome: pessoa.nome,
           p_whatsapp: fone.value,
@@ -669,7 +672,7 @@ a.cta-res{
         // Sem a nota: ela é dado de saúde e não vai para o Pixel nem para o
         // GA4, a mesma regra que o rastreio da página de venda já segue. Como
         // `value`, ainda por cima, a Meta leria a nota como dinheiro.
-        rastrear('final', { content_name: 'quiz-' + CFG.slug });
+        rastrear('final', { content_name: 'quiz-' + SLUG });
         guardarResultado(res);
         mostrarResultado(res);
       })
@@ -1117,7 +1120,7 @@ a.cta-res{
   }
 
   // ── Início ────────────────────────────────────────────────────────
-  api('quiz_templates?select=id,title,schema,idioma,ddi_padrao&slug=eq.' + CFG.slug + '&active=eq.true')
+  api('quiz_templates?select=id,title,schema,idioma,ddi_padrao&slug=eq.' + encodeURIComponent(SLUG) + '&active=eq.true')
     .then(function(linhas){
       if (!linhas || !linhas.length) throw new Error('quiz não encontrado');
       quiz = linhas[0];
@@ -1159,7 +1162,7 @@ a.cta-res{
       // A origem é gravada na CHEGADA, não no envio. Quem sai na pergunta 3
       // também veio de um anúncio, e antes essa visita ficava sem dono.
       evento('page_view', contexto());
-      rastrear('abertura', { content_name: quiz.slug || CFG.slug });
+      rastrear('abertura', { content_name: quiz.slug || SLUG });
     })
     .catch(function(){
       tela.innerHTML =
