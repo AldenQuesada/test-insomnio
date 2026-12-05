@@ -719,8 +719,16 @@ details p{margin-top:11px; font-size:15.5px}
   function comOrigem(destino){
     try {
       var d = new URL(destino);
-      if (!/(^|\.)hotmart\.com$/.test(d.hostname)) return destino;
       var limpa = function(v){ return String(v || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 40); };
+      // Cakto lê as utm_* do link do checkout e devolve na venda (webhook): o adspy sabe de qual anúncio veio.
+      if (/(^|\.)cakto\.com\.br$/.test(d.hostname)) {
+        ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+          var v = limpa(url.get(k));
+          if (v && !d.searchParams.has(k)) d.searchParams.set(k, v);
+        });
+        return d.toString();
+      }
+      if (!/(^|\.)hotmart\.com$/.test(d.hostname)) return destino;
       // src = qual produto (o slug desta página no banco); sck = de onde veio.
       var sck = [url.get('utm_campaign'), url.get('utm_source'), url.get('utm_content')].map(limpa).filter(Boolean).join('_');
       if (!d.searchParams.has('src')) d.searchParams.set('src', limpa(SLUG));
