@@ -899,7 +899,8 @@ details p{margin-top:11px; font-size:15.5px}
     // Desconto calculado, nunca escrito: se o preço mudar, o % acompanha.
     function num(v){ return parseFloat(String(v || '').replace(',', '.')) || 0; }
     var off = num(baseDe) ? Math.round((1 - num(p.por) / num(baseDe)) * 100) : 0;
-    var txt = esc(c.texto || '').replace('%off%', '<b>' + off + '% OFF</b>')
+    // Rótulo do desconto no banco (barra.rotulo_off); sem ele, "OFF" como sempre.
+    var txt = esc(c.texto || '').replace('%off%', '<b>' + off + '% ' + esc(c.rotulo_off || 'OFF') + '</b>')
                                  .replace('%preco%', '<b>' + esc(preco) + '</b>')
                                  .replace('%de%', '<s>' + esc(de) + '</s>');
     var el = document.createElement('div');
