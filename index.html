@@ -260,6 +260,19 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
 }
 .barra-cta .principal{margin-top:0}
 .barra-cta .cta-res{margin-top:0}
+/* Resultado (Alden 05/12): o botão fica PRESO na base da tela, sempre visível,
+   e o conteúdo ganha folga embaixo para não ficar escondido atrás dele. */
+.barra-cta.fixa{position:fixed; left:0; right:0; bottom:0; margin:0 auto;
+  max-width:560px; padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.tela:has(.barra-cta.fixa){padding-bottom:104px}
+/* Resultado compacto: nota, faixa, frase e mockups cabem na primeira tela. */
+.tela:has(.barra-cta.fixa) .nota{font-size:clamp(48px,13vw,72px)}
+.tela:has(.barra-cta.fixa) .escala{margin:12px 0 10px}
+.tela:has(.barra-cta.fixa) .faixa{margin:8px 0 12px}
+.tela:has(.barra-cta.fixa) h1{margin:0}
+.tela:has(.barra-cta.fixa) .res-car{margin-top:10px}
+.tela:has(.barra-cta.fixa) .res-passos{margin-top:4px}
+.tela:has(.barra-cta.fixa) .res-pista img{max-height:calc(100svh - 470px)}
 a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){ a.cta-res.pulsa{animation-name:pulsar-parado} }
 .oculto{display:none !important}
@@ -802,7 +815,8 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var f = faixas.filter(function(x){ return nota >= x.de && nota <= x.ate; })[0] || {};
     mostrarResultado({
       score: nota, maximo: 28, faixa: f.codigo, titulo: f.titulo,
-      aviso: quiz.schema['aviso_' + IDIOMA] || quiz.schema.aviso || ''
+      // aviso_<idioma> vazio no banco = sem aviso (não cai no aviso em português).
+      aviso: ('aviso_' + IDIOMA) in quiz.schema ? quiz.schema['aviso_' + IDIOMA] : (quiz.schema.aviso || '')
     });
 
     var selo = document.createElement('p');
@@ -869,10 +883,10 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
                    '</div>' + (cta.imagens.length > 1 ? '<div class="res-passos"><button type="button" data-r="-1" aria-label="Anterior">&#8249;</button>' +
                    '<span class="res-conta">1 / ' + cta.imagens.length + '</span><button type="button" data-r="1" aria-label="Siguiente">&#8250;</button></div>' : '') +
                    '</div>' : '') +
-                 '<p class="chamada surge"' + atraso() + '></p>' : '') +
-      '<p class="aviso surge"' + atraso() + '></p>' +
+                 (faixaChamada[res.faixa] ? '<p class="chamada surge"' + atraso() + '></p>' : '') : '') +
+      (res.aviso ? '<p class="aviso surge"' + atraso() + '></p>' : '') +
       // O botão fica preso no rodapé da tela, como o da abertura (Alden 05/12).
-      (cta.url ? '<div class="barra-cta surge"' + atraso() + '>' +
+      (cta.url ? '<div class="barra-cta fixa">' +
                  '<a class="cta-res' + (cta.pulsar ? ' pulsa' : '') + '" href="' + esc(cta.url) + '"' +
                  // Destino externo abre em outra aba: o resultado dela continua
                  // aberto atrás, e `noopener` impede que a página de destino
@@ -884,7 +898,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     pilula.textContent = tituloTraduzido(res.faixa) || res.titulo;
     tela.querySelector('h1').textContent = tituloDaFaixa(res.faixa);
     if (faixaCorpo[res.faixa]) tela.querySelector('.apoio').textContent = faixaCorpo[res.faixa];
-    tela.querySelector('.aviso').textContent = res.aviso;
+    if (res.aviso) tela.querySelector('.aviso').textContent = res.aviso;
     if (cta.url) {
       var bcta = tela.querySelector('.cta-res');
       if (cta.cor) bcta.style.background = cta.cor;
@@ -894,8 +908,8 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         if (window.InstitutoJourney) window.InstitutoJourney.decorate(ev.currentTarget);
         evento('cta_resultado', { destino: cta.url });
       });
-      tela.querySelector('.chamada').textContent =
-        preencherNome(faixaChamada[res.faixa] || '');
+      if (faixaChamada[res.faixa]) tela.querySelector('.chamada').textContent =
+        preencherNome(faixaChamada[res.faixa]);
       var rc = tela.querySelector('.res-car');
       if (rc && rc.querySelector('.res-conta')) {
         var rp = rc.querySelector('.res-pista'), rn = rp.children.length, ri = 0, rt = null;
