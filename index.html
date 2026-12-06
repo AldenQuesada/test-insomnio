@@ -485,6 +485,8 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var forca = url.get('img');
     if (forca === '1' || forca === '0') { VAR_IMG = forca === '1' ? 'img' : 'sem'; return; }
     if (!cfg || !cfg.ativo) { VAR_IMG = 'img'; return; }
+    // Acesso interno (Alden, equipe) vê sempre com imagem: o sorteio é para o tráfego.
+    if (INTERNO || url.get('interno') === '1') { VAR_IMG = 'img'; return; }
     var chave = 'quiz_var_img_' + SLUG;
     try { VAR_IMG = localStorage.getItem(chave); } catch (e) {}
     if (VAR_IMG !== 'img' && VAR_IMG !== 'sem') {
