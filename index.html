@@ -259,6 +259,9 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
   z-index:10;
 }
 .barra-cta .principal{margin-top:0}
+.barra-cta .cta-res{margin-top:0}
+a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){ a.cta-res.pulsa{animation-name:pulsar-parado} }
 .oculto{display:none !important}
 </style>
 </head>
@@ -841,7 +844,8 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
   function mostrarResultado(res){
     emTela('resultado');
     var cta  = quiz.schema.resultado_cta || {};
-    var pior = piorItem();
+    // resultado_pior vazio no banco = a linha "o que mais pesa" não aparece.
+    var pior = (T.resultado_pior === '') ? null : piorItem();
     var n = 0;
     function atraso(){ return ' style="animation-delay:' + (n++ * 70) + 'ms"'; }
 
@@ -854,33 +858,39 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
       '<div class="faixa surge"' + atraso() + '></div>' +
       '<h1 class="surge"' + atraso() + '></h1>' +
       (pior ? '<p class="pior surge"' + atraso() + '></p>' : '') +
-      '<p class="apoio surge"' + atraso() + '></p>' +
+      (faixaCorpo[res.faixa] ? '<p class="apoio surge"' + atraso() + '></p>' : '') +
       // A chamada e o botão são uma peça só: a chamada manda tocar no botão,
       // então sem botão ela não pode existir. E sem a URL da TSL no banco o
       // botão não existe: botão que não leva a lugar nenhum custa mais do que
       // botão nenhum.
-      (cta.url ? '<p class="chamada surge"' + atraso() + '></p>' +
-                 // mockups do livro entre a chamada e o botao (cta.imagens no banco)
+      (cta.url ? // mockups do livro entre a chamada e o botao (cta.imagens no banco)
                  ((cta.imagens || []).length ? '<div class="res-car surge"' + atraso() + '><div class="res-pista">' +
                    cta.imagens.map(function(u, i){ return '<figure><img src="' + esc(u) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '"></figure>'; }).join('') +
                    '</div>' + (cta.imagens.length > 1 ? '<div class="res-passos"><button type="button" data-r="-1" aria-label="Anterior">&#8249;</button>' +
                    '<span class="res-conta">1 / ' + cta.imagens.length + '</span><button type="button" data-r="1" aria-label="Siguiente">&#8250;</button></div>' : '') +
                    '</div>' : '') +
-                 '<a class="cta-res surge"' + atraso() + ' href="' + esc(cta.url) + '"' +
+                 '<p class="chamada surge"' + atraso() + '></p>' : '') +
+      '<p class="aviso surge"' + atraso() + '></p>' +
+      // O botão fica preso no rodapé da tela, como o da abertura (Alden 05/12).
+      (cta.url ? '<div class="barra-cta surge"' + atraso() + '>' +
+                 '<a class="cta-res' + (cta.pulsar ? ' pulsa' : '') + '" href="' + esc(cta.url) + '"' +
                  // Destino externo abre em outra aba: o resultado dela continua
                  // aberto atrás, e `noopener` impede que a página de destino
                  // mexa nesta.
                  ' target="_blank" rel="noopener">' +
-                 esc(cta.texto || '') + '</a>' : '') +
-      '<p class="aviso surge"' + atraso() + '></p>';
+                 esc(cta.texto || '') + '</a></div>' : '');
 
     var pilula = tela.querySelector('.faixa');
     pilula.textContent = tituloTraduzido(res.faixa) || res.titulo;
     tela.querySelector('h1').textContent = tituloDaFaixa(res.faixa);
-    tela.querySelector('.apoio').textContent = faixaCorpo[res.faixa] || '';
+    if (faixaCorpo[res.faixa]) tela.querySelector('.apoio').textContent = faixaCorpo[res.faixa];
     tela.querySelector('.aviso').textContent = res.aviso;
     if (cta.url) {
-      tela.querySelector('.cta-res').addEventListener('click', function(ev){
+      var bcta = tela.querySelector('.cta-res');
+      if (cta.cor) bcta.style.background = cta.cor;
+      if (cta.cor_texto) bcta.style.color = cta.cor_texto;
+      if (cta.cor_pulso) bcta.style.setProperty('--pulso', cta.cor_pulso);
+      bcta.addEventListener('click', function(ev){
         if (window.InstitutoJourney) window.InstitutoJourney.decorate(ev.currentTarget);
         evento('cta_resultado', { destino: cta.url });
       });
@@ -900,6 +910,18 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
         var rassenta = function(){ clearTimeout(rt); rt = setTimeout(function(){ ri = Math.round(rp.scrollLeft / Math.max(1, rp.clientWidth)); rpinta(); }, 450); };
         rp.addEventListener('touchend', rassenta, { passive: true });
         rp.addEventListener('pointerup', rassenta);
+        // Passa sozinho (cta.passar_ms no banco) até a pessoa tocar nele.
+        if (cta.passar_ms) {
+          var rauto = setInterval(function(){
+            if (telaAtual !== 'resultado') return clearInterval(rauto);
+            ri = (ri + 1) % rn; rpinta();
+            rp.scrollTo({ left: ri * rp.clientWidth, behavior: semMovimento() ? 'auto' : 'smooth' });
+          }, cta.passar_ms);
+          var rpara = function(){ clearInterval(rauto); };
+          rp.addEventListener('touchstart', rpara, { passive: true });
+          rp.addEventListener('pointerdown', rpara);
+          rc.querySelectorAll('[data-r]').forEach(function(bt){ bt.addEventListener('click', rpara); });
+        }
       }
     }
     if (pior) {
