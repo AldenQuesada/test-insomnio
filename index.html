@@ -81,6 +81,7 @@ button.opcao.escolhida .marca::after{content:""; width:8px; height:8px;
 /* Escolha por retrato: dois cartões lado a lado, a marca no canto. Vale a
    coluna dupla só porque são exatamente duas opções e as duas cabem em 360px. */
 .opcoes.retratos{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.abertura-sexo-tit{margin:18px 0 10px; font-weight:600; color:var(--luz)}
 .opcoes.retratos button.opcao{
   position:relative; flex-direction:column; justify-content:center;
   text-align:center; gap:11px; padding:20px 12px 17px; font-weight:600;
@@ -1099,6 +1100,13 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
              '<img src="' + esc(im.url) + '" alt="" style="object-position:' +
              esc(im.foco || 'center center') + '" loading="eager"></div>';
     },
+    // A escolha de homem ou mulher dentro da abertura, como nos quizzes
+    // escalados: tocar no retrato já é começar. Entra só se a `ordem` do banco
+    // pedir "sexo"; aí a abertura não tem botão.
+    sexo: function(){
+      return '<p class="apoio abertura-sexo-tit">' + esc(t('sexo_titulo','Você é homem ou mulher?')) + '</p>' +
+             '<div class="opcoes" id="sexo-abertura"></div>';
+    },
     checklist: function(c){
       var l = c.checklist || [];
       if (!l.length) return '';
@@ -1124,6 +1132,16 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       '<div class="entrada">' + corpo +
       (c.rodape ? '<p class="aviso">' + esc(c.rodape) + '</p>' : '') +
       '</div>';
+
+    var caixaSexo = document.getElementById('sexo-abertura');
+    if (caixaSexo) {
+      montarSexo(caixaSexo, function(){
+        evento('start');
+        rastrear('inicio');
+        carregarPaises();
+      }, function(){ telaNome(telaAbertura); });
+      return;
+    }
 
     // O botão vive fora do conteúdo que rola: fica colado no rodapé e só
     // acompanha a rolagem até encostar ali.
@@ -1158,8 +1176,14 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       '<p class="apoio">' + t('sexo_apoio','O sono muda bastante entre os dois, e as próximas perguntas se ajustam.') + '</p>' +
       '<div class="opcoes"></div>' +
       '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>';
-    var caixa = tela.querySelector('.opcoes');
     tela.querySelector('.voltar').onclick = telaAbertura;
+    montarSexo(tela.querySelector('.opcoes'), null, function(){ telaNome(telaSexo); });
+  }
+
+  // Os retratos de homem e mulher, na tela própria ou dentro da abertura.
+  // antes = o que roda no toque antes de gravar a resposta (o começo do quiz,
+  // quando a escolha está na abertura); depois = a próxima tela.
+  function montarSexo(caixa, antes, depois){
     // A lista vem do banco com rótulo, retrato e ordem. Os dois rótulos soltos
     // de `textos_es` continuam sendo o retorno seguro se a lista não vier.
     var opcoes = sexoOpcoes.length ? sexoOpcoes
@@ -1182,16 +1206,21 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         avancou = true;
         caixa.querySelectorAll('.opcao').forEach(function(x){ x.classList.remove('escolhida'); });
         b.classList.add('escolhida');
+        if (antes) antes();
         pessoa.sexo = o.valor;
         evento('answer', { pergunta: 'sexo', valor: o.valor });
         rastrear('sexo', { sexo: o.valor });
-        setTimeout(telaNome, 300);
+        setTimeout(depois, 300);
       };
       caixa.appendChild(b);
     });
   }
 
-  function telaNome(){
+  // voltar = a tela de onde veio (a abertura, quando o sexo é escolhido nela).
+  var voltarDoNome = null;
+  function telaNome(voltar){
+    voltar = voltar || voltarDoNome || telaSexo;
+    voltarDoNome = voltar;
     emTela('nome');
     progresso.style.width = '16%';
     tela.innerHTML =
@@ -1213,7 +1242,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       rastrear('nome');
       irPara(0);
     };
-    tela.querySelector('.voltar').onclick = telaSexo;
+    tela.querySelector('.voltar').onclick = voltar;
     setTimeout(function(){ campo.focus(); }, 60);
   }
 
