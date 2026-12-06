@@ -1070,7 +1070,12 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       if (!c.headline) return '';
       // Uma quebra escrita no texto do banco parte a linha aqui: onde a frase
       // parte é decisão de copy, e ela muda a cada teste de anúncio.
-      return '<h1'+alinhar(c)+'>' + realcar(c.headline, c).replace(/\n/g, '<br>') + '</h1>';
+      // headline_fonte (do banco): tamanho da letra da headline, para as
+      // quebras escritas no texto caberem cada uma numa linha do celular.
+      var est = c.headline_fonte ? ' style="font-size:' + esc(c.headline_fonte) + '"' : '';
+      var al = alinhar(c);
+      if (est && al) { est = ' style="font-size:' + esc(c.headline_fonte) + ';' + al.slice(8); }
+      return '<h1' + (est || al) + '>' + realcar(c.headline, c).replace(/\n/g, '<br>') + '</h1>';
     },
     subheadline: function(c){
       return c.subheadline
