@@ -21,7 +21,7 @@ html,body{height:100%}
 body{
   margin:0; background:var(--noite); color:var(--luz);
   font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
-  font-size:16px; line-height:1.6;
+  font-size:18px; line-height:1.6;
   display:flex; flex-direction:column;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -40,7 +40,7 @@ body{
   padding-bottom:28px}
 .tela:has(.barra-cta){padding-bottom:0}
 
-.passo-n{font-size:12.5px; color:var(--luz-3); letter-spacing:.06em;
+.passo-n{font-size:14.5px; color:var(--luz-3); letter-spacing:.06em;
   text-transform:uppercase; margin:0 0 10px}
 h1{font-family:Fraunces,Georgia,serif; font-weight:700;
   font-size:clamp(18px,5.6vw,34px); line-height:1.3; letter-spacing:-.022em;
@@ -55,7 +55,7 @@ h1 mark{
 h2.pergunta{font-family:Fraunces,Georgia,serif; font-weight:600;
   font-size:clamp(23px,5.2vw,31px); line-height:1.22; letter-spacing:-.015em;
   margin:0 0 22px; text-wrap:balance}
-p.apoio{color:var(--luz-2); margin:0 0 22px; font-size:15.5px}
+p.apoio{color:var(--luz-2); margin:0 0 22px; font-size:17.5px}
 
 /* ── Opções ── */
 .opcoes{display:flex; flex-direction:column; gap:9px}
@@ -94,22 +94,22 @@ button.opcao.escolhida .marca::after{content:""; width:8px; height:8px;
 
 /* ── Campos ── */
 label.campo{display:block; margin-bottom:16px}
-label.campo span{display:block; font-size:13px; color:var(--luz-3);
+label.campo span{display:block; font-size:15px; color:var(--luz-3);
   margin-bottom:6px; letter-spacing:.03em}
 input{
-  width:100%; font:inherit; font-size:17px; color:var(--luz);
+  width:100%; font:inherit; font-size:19px; color:var(--luz);
   background:var(--noite-2); border:1px solid var(--linha);
   border-radius:11px; padding:14px 16px;
 }
 input:focus{outline:none; border-color:var(--lua)}
 button.principal{
-  width:100%; font:inherit; font-size:16.5px; font-weight:600;
+  width:100%; font:inherit; font-size:18.5px; font-weight:600;
   color:var(--noite); background:var(--lua); border:0; border-radius:11px;
   padding:16px; cursor:pointer; margin-top:6px;
 }
 button.principal:disabled{opacity:.45; cursor:not-allowed}
 button.voltar{
-  background:none; border:0; color:var(--luz-3); font:inherit; font-size:14px;
+  background:none; border:0; color:var(--luz-3); font:inherit; font-size:16px;
   cursor:pointer; padding:10px 0; margin-top:16px;
 }
 button.voltar:hover{color:var(--luz)}
@@ -120,7 +120,7 @@ button.voltar:hover{color:var(--luz)}
 .nota small{font-size:22px; color:var(--luz-3); font-weight:600}
 .faixa{display:inline-block; margin:14px 0 18px; padding:5px 13px;
   border:1px solid var(--lua); color:var(--lua); border-radius:20px;
-  font-size:13.5px; letter-spacing:.03em}
+  font-size:15.5px; letter-spacing:.03em}
 .aviso{font-size:13.5px; color:var(--luz-3); border-left:2px solid var(--linha);
   padding-left:13px; margin-top:26px}
 p.chamada{
@@ -128,7 +128,7 @@ p.chamada{
 }
 a.cta-res{
   display:flex; align-items:center; justify-content:center; gap:9px;
-  background:var(--lua); color:var(--noite); font-weight:700; font-size:16.5px;
+  background:var(--lua); color:var(--noite); font-weight:700; font-size:18.5px;
   text-decoration:none; border-radius:11px; padding:17px; margin-top:24px;
 }
 
@@ -139,7 +139,7 @@ a.cta-res{
 .res-pista figure{flex:0 0 100%; margin:0; scroll-snap-align:center}
 .res-pista img{width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; display:block}
 .res-passos{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:8px;
-  font-size:13px; color:var(--luz-3)}
+  font-size:15px; color:var(--luz-3)}
 .res-passos button{width:36px; height:36px; border-radius:50%; border:1px solid var(--lua);
   background:transparent; color:var(--lua); font-size:20px; line-height:1; cursor:pointer}
 
@@ -173,7 +173,7 @@ a.cta-res{
   transition:left .75s cubic-bezier(.3,.85,.35,1), background .35s ease;
 }
 .escala .limites{display:flex; justify-content:space-between;
-  font-size:11.5px; color:var(--luz-3); margin-top:9px; letter-spacing:.04em}
+  font-size:13.5px; color:var(--luz-3); margin-top:9px; letter-spacing:.04em}
 .pior{font-size:15.5px; color:var(--luz-2); margin:0 0 14px;
   border-left:2px solid var(--lua); padding-left:13px}
 .pior b{color:var(--luz); font-weight:600}
@@ -191,16 +191,16 @@ a.cta-res{
   .escala .marca{transition:background .35s ease}
 }
 @keyframes surgir-parado{from{opacity:0} to{opacity:1; transform:none}}
-.erro{color:#e38891; font-size:14.5px; margin-top:12px}
+.erro{color:#e38891; font-size:16.5px; margin-top:12px}
 .fone-linha{display:flex; align-items:stretch; gap:8px}
 .fone-linha select{
-  flex:none; font:inherit; font-size:16px; color:var(--luz);
+  flex:none; font:inherit; font-size:18px; color:var(--luz);
   background:var(--noite-3); border:1px solid var(--linha);
   border-radius:11px; padding:14px 10px; cursor:pointer;
 }
 .fone-linha select:focus{outline:none; border-color:var(--lua)}
 .fone-linha input{flex:1 1 auto; min-width:0}
-.dica{font-size:13px; color:var(--luz-3); margin:-8px 0 14px}
+.dica{font-size:15px; color:var(--luz-3); margin:-8px 0 14px}
 
 /* ── Tela de entrada ── */
 .entrada{padding-bottom:8px}
@@ -209,7 +209,7 @@ a.cta-res{
   gap:10px; margin:0 0 20px; padding:11px 14px;
   background:var(--noite-2); border:1px solid var(--linha); border-radius:12px;
 }
-.selo{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--luz-2)}
+.selo{display:flex; align-items:center; gap:7px; font-size:15px; color:var(--luz-2)}
 .selo-ic{display:flex; flex:none}
 .selo-ic svg{width:15px; height:15px; display:block}
 .selo-div{width:1px; align-self:stretch; background:var(--linha); flex:none}
@@ -270,7 +270,7 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
   overflow:hidden; margin:0 0 14px; background:var(--noite-2)}
 .perg-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .barra-nav{display:flex; gap:10px}
-.barra-nav .nav-ant{flex:0 0 auto; font:inherit; font-size:16px; color:var(--luz-2);
+.barra-nav .nav-ant{flex:0 0 auto; font:inherit; font-size:18px; color:var(--luz-2);
   background:var(--noite-2); border:1px solid var(--linha); border-radius:11px;
   padding:16px 18px; cursor:pointer}
 .barra-nav .principal{flex:1 1 auto; margin:0}
