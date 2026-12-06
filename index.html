@@ -247,6 +247,10 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
 .entrada.com-topo h1{margin:0 0 24px; font-size:clamp(26px,7.4vw,38px); line-height:1.22}
 .entrada.com-topo .checklist{max-width:360px; margin:0 auto 8px}
 .entrada.com-topo .checklist li{border-bottom:0; padding:8px 0; font-size:18px; color:var(--luz)}
+h1.h-empilhada{text-align:center; line-height:1.12; text-wrap:nowrap; min-width:0; max-width:100%}
+.entrada.com-topo, .entrada.com-topo .meio{min-width:0; max-width:100%}
+h1.h-empilhada .hl{display:block; width:max-content; margin:0 auto; white-space:nowrap}
+h1.h-empilhada .hl-faixa{padding:.04em .28em .08em; margin:.12em auto; border-radius:6px; transform:rotate(-1deg)}
 .checklist{list-style:none; margin:0 0 22px; padding:0}
 .checklist li{
   display:flex; align-items:flex-start; gap:11px; padding:11px 0;
@@ -1067,6 +1071,18 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
 
   var BLOCOS = {
     headline: function(c){
+      // headline_linhas (do banco): headline empilhada, uma linha por item, cada
+      // uma no tamanho que enche a largura (até max_px). destaque = faixa de cor.
+      if (c.headline_linhas && c.headline_linhas.length) {
+        return '<h1 class="h-empilhada">' + c.headline_linhas.map(function(l){
+          var d = l.destaque;
+          var est = d ? 'background:' + cor(d.fundo, '#ffd84d') + ';color:' + cor(d.texto, '#111') : '';
+          if (l.cor) est += (est ? ';' : '') + 'color:' + cor(l.cor, '#fff');
+          return '<span class="hl' + (d ? ' hl-faixa' : '') + '" data-max="' + (Number(l.max_px) || 64) + '"' +
+                 (l.rel ? ' data-rel="' + Number(l.rel) + '"' : '') +
+                 (est ? ' style="' + est + '"' : '') + '>' + esc(l.texto) + '</span>';
+        }).join('') + '</h1>';
+      }
       if (!c.headline) return '';
       // Uma quebra escrita no texto do banco parte a linha aqui: onde a frase
       // parte é decisão de copy, e ela muda a cada teste de anúncio.
@@ -1139,6 +1155,45 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     }
   };
 
+  // Cada linha da headline empilhada no tamanho que enche a largura, sem
+  // passar do máximo dela. Mede em 100px e escala.
+  function ajustarLinhas(){
+    var h = document.querySelector('h1.h-empilhada');
+    if (!h) return;
+    var linhas = h.querySelectorAll('.hl');
+    // Mede a largura com as linhas pequenas, senão a linha de 100px alarga a tela.
+    linhas.forEach(function(l){ l.style.fontSize = '10px'; });
+    var largura = h.clientWidth;
+    // rel = no máximo essa fração do tamanho da linha da faixa (a faixa é a
+    // linha mais forte; as outras ficam em volta dela). A faixa é medida primeiro.
+    var faixa = 0;
+    function caber(l, max){
+      var alvo = largura * (l.classList.contains('hl-faixa') ? 0.96 : 1);
+      // Três passos medindo a linha de verdade (a largura não cresce exatamente
+      // na proporção da letra).
+      var t = 24;
+      for (var i = 0; i < 3; i++) {
+        l.style.fontSize = t + 'px';
+        var w = l.getBoundingClientRect().width || 1;
+        t = Math.min(max, t * alvo / w);
+      }
+      t = Math.floor(t * 10) / 10;
+      l.style.fontSize = t + 'px';
+      l.dataset.ok = '1';
+      return t;
+    }
+    linhas.forEach(function(l){
+      if (l.classList.contains('hl-faixa')) faixa = caber(l, Number(l.dataset.max) || 64);
+    });
+    linhas.forEach(function(l){
+      if (l.classList.contains('hl-faixa')) return;
+      var max = Number(l.dataset.max) || 64;
+      if (faixa && l.dataset.rel) max = Math.min(max, faixa * Number(l.dataset.rel));
+      caber(l, max);
+    });
+  }
+  window.addEventListener('resize', ajustarLinhas);
+
   function telaAbertura(){
     emTela('abertura');
     progresso.style.width = '0%';
@@ -1159,6 +1214,14 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       (c.rodape ? '<p class="aviso">' + esc(c.rodape) + '</p>' : '') +
       '</div>';
 
+    ajustarLinhas();
+    // A fonte da headline chega depois: medir com a fonte reserva deixava a
+    // linha larga demais. Mede de novo quando ela carrega.
+    if (document.fonts) {
+      if (document.fonts.load) document.fonts.load('700 100px Fraunces').then(ajustarLinhas, function(){});
+      document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', ajustarLinhas);
+      if (document.fonts.ready) document.fonts.ready.then(ajustarLinhas);
+    }
     var caixaSexo = document.getElementById('sexo-abertura');
     if (caixaSexo) {
       montarSexo(caixaSexo, function(){
