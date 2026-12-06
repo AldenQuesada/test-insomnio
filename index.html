@@ -237,6 +237,16 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
   50% {box-shadow:0 0 0 10px rgba(0,0,0,0)}
   100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
 }
+.tela:has(.entrada.com-topo){align-self:stretch}
+.entrada.com-topo{flex:1 1 auto; display:flex; flex-direction:column}
+.entrada.com-topo .meio{margin:auto 0}
+.topo-marca{display:flex; align-items:center; justify-content:center; gap:9px; margin:4px 0 18px;
+  font-size:17px; color:var(--luz-2); letter-spacing:.01em}
+.topo-ic{display:flex; color:var(--lua)}
+.topo-ic svg{width:20px; height:20px; display:block}
+.entrada.com-topo h1{margin:0 0 24px; font-size:clamp(26px,7.4vw,38px); line-height:1.22}
+.entrada.com-topo .checklist{max-width:360px; margin:0 auto 8px}
+.entrada.com-topo .checklist li{border-bottom:0; padding:8px 0; font-size:18px; color:var(--luz)}
 .checklist{list-style:none; margin:0 0 22px; padding:0}
 .checklist li{
   display:flex; align-items:flex-start; gap:11px; padding:11px 0;
@@ -1025,6 +1035,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
+    lua:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>',
     shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
   };
 
@@ -1107,6 +1118,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       return '<p class="apoio abertura-sexo-tit">' + esc(t('sexo_titulo','Você é homem ou mulher?')) + '</p>' +
              '<div class="opcoes" id="sexo-abertura"></div>';
     },
+    // Linha pequena no alto da abertura (o nome do livro), como a marca no
+    // topo dos quizzes escalados. O resto da abertura fica no meio da tela.
+    topo: function(c){
+      return c.topo ? '<p class="topo-marca"><span class="topo-ic">' + ICONES.lua + '</span>' + esc(c.topo) + '</p>' : '';
+    },
     checklist: function(c){
       var l = c.checklist || [];
       if (!l.length) return '';
@@ -1122,14 +1138,17 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var c = quiz.schema['intro_' + IDIOMA] || quiz.schema.intro || {};
     var ordem = c.ordem || ['headline','subheadline','badges','imagem','checklist'];
 
-    var corpo = ordem.map(function(nome){
+    function montarBloco(nome){
       var montar = BLOCOS[nome] || (/^imagem_/.test(nome) && BLOCOS.imagem);
       return montar ? montar(c, nome) : '';
-    }).join('');
+    }
+    var corpo = ordem.filter(function(n){ return n !== 'topo'; }).map(montarBloco).join('');
+    // Com "topo" na ordem, a linha do livro vai no alto e o resto no meio.
+    if (ordem.indexOf('topo') >= 0) corpo = montarBloco('topo') + '<div class="meio">' + corpo + '</div>';
 
     var bt = c.botao || {};
     tela.innerHTML =
-      '<div class="entrada">' + corpo +
+      '<div class="entrada' + (ordem.indexOf('topo') >= 0 ? ' com-topo' : '') + '">' + corpo +
       (c.rodape ? '<p class="aviso">' + esc(c.rodape) + '</p>' : '') +
       '</div>';
 
