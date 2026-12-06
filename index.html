@@ -253,6 +253,7 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
   border-bottom:1px solid var(--linha); font-size:15.5px; line-height:1.42;
 }
 .checklist li:last-child{border-bottom:0}
+.checklist.ponto li::before{width:9px; height:9px; margin:9px 6px 0 6px; -webkit-mask:none; mask:none}
 .checklist li::before{
   content:""; flex:none; width:21px; height:21px; margin-top:1px; border-radius:50%;
   background:var(--lua);
@@ -1126,7 +1127,8 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     checklist: function(c){
       var l = c.checklist || [];
       if (!l.length) return '';
-      return '<ul class="checklist">' + l.map(function(x){
+      // checklist_estilo "ponto": bolinha em vez do ✓ (lista de queixas, não de ganhos).
+      return '<ul class="checklist' + (c.checklist_estilo === 'ponto' ? ' ponto' : '') + '">' + l.map(function(x){
         return '<li>' + esc(x) + '</li>';
       }).join('') + '</ul>';
     }
