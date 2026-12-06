@@ -584,6 +584,10 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         '<button type="button" class="principal nav-sig">' + esc(t('siguiente','Siguiente →')) + '</button>' +
       '</div>';
     var sig = tela.querySelector('.nav-sig');
+    // "Siguiente" com a mesma cor do botão da abertura (intro_<idioma>.botao no banco).
+    var btAb = (quiz.schema['intro_' + IDIOMA] || {}).botao || {};
+    if (btAb.cor) sig.style.background = btAb.cor;
+    if (btAb.cor_texto) sig.style.color = btAb.cor_texto;
     // A foto da próxima pergunta já vem carregando, para não piscar.
     var prox = perguntas[passo + 1], fotoProx = prox && imagemDaPergunta(prox);
     if (fotoProx) { var pre = new Image(); pre.src = fotoProx; }
