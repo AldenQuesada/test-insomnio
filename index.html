@@ -265,6 +265,15 @@ button.principal.pulsa{--pulso:rgba(79,141,247,.55); animation:pulsar 2.2s ease-
 .barra-cta.fixa{position:fixed; left:0; right:0; bottom:0; margin:0 auto;
   max-width:560px; padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px))}
 .tela:has(.barra-cta.fixa){padding-bottom:104px}
+/* Pergunta com foto 16:9 em cima (Alden 05/12) e barra de navegação presa. */
+.perg-img{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px;
+  overflow:hidden; margin:0 0 14px; background:var(--noite-2)}
+.perg-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.barra-nav{display:flex; gap:10px}
+.barra-nav .nav-ant{flex:0 0 auto; font:inherit; font-size:16px; color:var(--luz-2);
+  background:var(--noite-2); border:1px solid var(--linha); border-radius:11px;
+  padding:16px 18px; cursor:pointer}
+.barra-nav .principal{flex:1 1 auto; margin:0}
 /* Resultado compacto: nota, faixa, frase e mockups cabem na primeira tela. */
 .tela:has(.barra-cta.fixa) .nota{font-size:clamp(48px,13vw,72px)}
 .tela:has(.barra-cta.fixa) .escala{margin:12px 0 10px}
@@ -467,9 +476,27 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
 
   // `manter` usa keepalive: o envio sobrevive à página fechando, que é
   // justamente quando o evento de saída é mandado.
+  // Teste A/B das imagens nas perguntas (schema.teste_imagens no banco).
+  // Cada pessoa cai numa metade e fica nela; a metade vai em todo evento.
+  // ?img=1 / ?img=0 força a versão, para conferir.
+  var VAR_IMG = null;
+  function sortearVarImg(){
+    var cfg = quiz.schema.teste_imagens;
+    var forca = url.get('img');
+    if (forca === '1' || forca === '0') { VAR_IMG = forca === '1' ? 'img' : 'sem'; return; }
+    if (!cfg || !cfg.ativo) { VAR_IMG = 'img'; return; }
+    var chave = 'quiz_var_img_' + SLUG;
+    try { VAR_IMG = localStorage.getItem(chave); } catch (e) {}
+    if (VAR_IMG !== 'img' && VAR_IMG !== 'sem') {
+      VAR_IMG = Math.random() < (cfg.proporcao_img == null ? 0.5 : cfg.proporcao_img) ? 'img' : 'sem';
+      try { localStorage.setItem(chave, VAR_IMG); } catch (e) {}
+    }
+  }
+
   function evento(tipo, extra, manter){
     if (PREVIA) return;
     var meta = extra || {};
+    if (VAR_IMG && quiz.schema.teste_imagens && quiz.schema.teste_imagens.ativo) meta.var_img = VAR_IMG;
     var journey = window.InstitutoJourney && window.InstitutoJourney.meta();
     if (journey) { meta.aq = journey; if (journey.internal) meta.interno = true; }
     if (INTERNO) meta.interno = true;
@@ -526,6 +553,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   function irPara(n){
     passo = n;
     pintarProgresso();
+    window.scrollTo(0, 0);
     if (n >= perguntas.length) { pedirContato(); return; }
     emTela('pergunta_' + (n + 1));
     desenharPergunta(perguntas[n]);
@@ -542,12 +570,23 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
                     || (f() && q.texto_f) || q.texto;
     var nome = primeiroNome();
     var atual = respostas[q.id];
+    var foto = imagemDaPergunta(q);
     tela.innerHTML =
+      (foto ? '<div class="perg-img"><img src="' + esc(foto) + '" alt="" loading="eager"></div>' : '') +
       '<p class="passo-n">' + t('rotulo_pergunta','Pergunta') + ' ' + (passo + 1) +
         ' ' + t('de','de') + ' ' + perguntas.length + '</p>' +
       '<h2 class="pergunta"></h2>' +
       '<div class="opcoes"></div>' +
-      (passo > 0 ? '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>' : '');
+      // Barra presa na base: voltar para corrigir e seguir (Alden 05/12).
+      // Tocar numa opção já passa sozinho; "seguir" serve a quem voltou.
+      '<div class="barra-cta fixa barra-nav">' +
+        '<button type="button" class="nav-ant">' + esc(t('anterior','← Anterior')) + '</button>' +
+        '<button type="button" class="principal nav-sig">' + esc(t('siguiente','Siguiente →')) + '</button>' +
+      '</div>';
+    var sig = tela.querySelector('.nav-sig');
+    // A foto da próxima pergunta já vem carregando, para não piscar.
+    var prox = perguntas[passo + 1], fotoProx = prox && imagemDaPergunta(prox);
+    if (fotoProx) { var pre = new Image(); pre.src = fotoProx; }
     // O nome aparece nas duas primeiras e volta na última: repetir em todas
     // soa a mala direta, não a conversa.
     var chamado = (nome && (passo === 0 || passo === perguntas.length - 1))
@@ -574,7 +613,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         caixa.querySelectorAll('.opcao').forEach(function(o){
           o.classList.remove('escolhida');
         });
-        b.classList.add('escolhida');
+        b.classList.add('escolhida'); sig.disabled = false;
         // Escala guarda o índice, que É a pontuação do item. Escolha guarda o
         // código, que sobrevive a reordenar as opções; índice, não.
         respostas[q.id] = proprias ? proprias[i].valor : i;
@@ -587,13 +626,21 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       caixa.appendChild(b);
     });
 
-    var voltar = tela.querySelector('.voltar');
-    if (voltar) voltar.onclick = function(){ irPara(passo - 1); };
-    if (passo === 0) {
-      var v = document.createElement('button');
-      v.type='button'; v.className='voltar'; v.textContent='← voltar';
-      v.onclick = telaNome; tela.appendChild(v);
-    }
+    sig.disabled = respostas[q.id] === undefined;
+    sig.onclick = function(){ if (respostas[q.id] !== undefined) irPara(passo + 1); };
+    tela.querySelector('.nav-ant').onclick = function(){
+      if (passo > 0) irPara(passo - 1); else telaNome();
+    };
+  }
+
+  // Foto da pergunta: `imagem_<idioma>` = {f: url, m: url}, pelo sexo marcado.
+  // Sem foto para o sexo, ou na metade "sem" do teste, a pergunta vem só texto.
+  function imagemDaPergunta(q){
+    if (VAR_IMG === 'sem') return '';
+    var im = q['imagem_' + IDIOMA] || q.imagem;
+    if (!im) return '';
+    if (typeof im === 'string') return im;
+    return im[pessoa.sexo === 'm' ? 'm' : 'f'] || '';
   }
 
   function pedirContato(){
@@ -1224,6 +1271,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       perguntas = (quiz.schema.perguntas || []).filter(function(q){
         return q.tipo === 'scale' || q.tipo === 'escolha';
       });
+      sortearVarImg();
       if (PREVIA) { conferir(); return; }
       telaAbertura();
       // A origem é gravada na CHEGADA, não no envio. Quem sai na pergunta 3
