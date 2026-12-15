@@ -1195,9 +1195,12 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   window.addEventListener('resize', ajustarLinhas);
 
   function telaAbertura(){
+    var c = quiz.schema['intro_' + IDIOMA] || quiz.schema.intro || {};
+    // sem_abertura (banco): o quiz abre direto em homem/mulher, e tocar no
+    // retrato já é começar (Alden 15/12, funil do Luiz).
+    if (c.sem_abertura === true) { telaSexo(true); return; }
     emTela('abertura');
     progresso.style.width = '0%';
-    var c = quiz.schema['intro_' + IDIOMA] || quiz.schema.intro || {};
     var ordem = c.ordem || ['headline','subheadline','badges','imagem','checklist'];
 
     function montarBloco(nome){
@@ -1256,7 +1259,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     };
   }
 
-  function telaSexo(){
+  // primeira = é a 1ª tela do quiz (sem abertura): sem "voltar", e o toque
+  // no retrato conta como começar (uma vez só, mesmo voltando do nome).
+  var jaComecou = false;
+  function telaSexo(primeira){
+    primeira = primeira === true;
     emTela('sexo');
     progresso.style.width = '8%';
     tela.innerHTML =
@@ -1264,9 +1271,16 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       '<h2 class="pergunta">' + t('sexo_titulo','Você é homem ou mulher?') + '</h2>' +
       '<p class="apoio">' + t('sexo_apoio','O sono muda bastante entre os dois, e as próximas perguntas se ajustam.') + '</p>' +
       '<div class="opcoes"></div>' +
-      '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>';
-    tela.querySelector('.voltar').onclick = telaAbertura;
-    montarSexo(tela.querySelector('.opcoes'), null, function(){ telaNome(telaSexo); });
+      (primeira ? '' : '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>');
+    if (!primeira) tela.querySelector('.voltar').onclick = telaAbertura;
+    var comecar = primeira ? function(){
+      if (jaComecou) return;
+      jaComecou = true;
+      evento('start');
+      rastrear('inicio');
+      carregarPaises();
+    } : null;
+    montarSexo(tela.querySelector('.opcoes'), comecar, function(){ telaNome(function(){ telaSexo(primeira); }); });
   }
 
   // Os retratos de homem e mulher, na tela própria ou dentro da abertura.
