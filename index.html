@@ -1193,6 +1193,16 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     });
   }
   window.addEventListener('resize', ajustarLinhas);
+  // A fonte da headline chega depois: medir com a fonte reserva deixava a
+  // linha larga demais. Mede de novo quando ela carrega.
+  function ajustarComFonte(){
+    ajustarLinhas();
+    if (document.fonts) {
+      if (document.fonts.load) document.fonts.load('700 100px Fraunces').then(ajustarLinhas, function(){});
+      document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', ajustarLinhas);
+      if (document.fonts.ready) document.fonts.ready.then(ajustarLinhas);
+    }
+  }
 
   function telaAbertura(){
     var c = quiz.schema['intro_' + IDIOMA] || quiz.schema.intro || {};
@@ -1217,14 +1227,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       (c.rodape ? '<p class="aviso">' + esc(c.rodape) + '</p>' : '') +
       '</div>';
 
-    ajustarLinhas();
-    // A fonte da headline chega depois: medir com a fonte reserva deixava a
-    // linha larga demais. Mede de novo quando ela carrega.
-    if (document.fonts) {
-      if (document.fonts.load) document.fonts.load('700 100px Fraunces').then(ajustarLinhas, function(){});
-      document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', ajustarLinhas);
-      if (document.fonts.ready) document.fonts.ready.then(ajustarLinhas);
-    }
+    ajustarComFonte();
     var caixaSexo = document.getElementById('sexo-abertura');
     if (caixaSexo) {
       montarSexo(caixaSexo, function(){
@@ -1266,7 +1269,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     primeira = primeira === true;
     emTela('sexo');
     progresso.style.width = '8%';
-    tela.innerHTML =
+    // primeira_headline_linhas (banco): a headline em degraus no alto, quando
+    // esta é a 1ª tela do quiz (Alden 15/12).
+    var c = quiz.schema['intro_' + IDIOMA] || quiz.schema.intro || {};
+    var topo = primeira && c.primeira_headline_linhas ? '<div style="margin-bottom:22px">' + BLOCOS.headline({ headline_linhas: c.primeira_headline_linhas }) + '</div>' : '';
+    tela.innerHTML = topo +
       '<p class="passo-n">' + t('rotulo_inicio','Para começar') + '</p>' +
       '<h2 class="pergunta">' + t('sexo_titulo','Você é homem ou mulher?') + '</h2>' +
       '<p class="apoio">' + t('sexo_apoio','O sono muda bastante entre os dois, e as próximas perguntas se ajustam.') + '</p>' +
@@ -1281,6 +1288,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       carregarPaises();
     } : null;
     montarSexo(tela.querySelector('.opcoes'), comecar, function(){ telaNome(function(){ telaSexo(primeira); }); });
+    if (topo) ajustarComFonte();
   }
 
   // Os retratos de homem e mulher, na tela própria ou dentro da abertura.
