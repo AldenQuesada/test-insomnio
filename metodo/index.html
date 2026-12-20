@@ -1308,7 +1308,7 @@ details p{margin-top:11px; font-size:15.5px}
       var it=c.itens||[];if(!c.titulo)return '';
       var video=videoDireto(c.video);
       return secao('<h2>'+formato(c.titulo)+'</h2><div class="ap-section-intro">'+paragrafos(c.texto)+'</div><ol class="ap-access-steps">'+it.map(function(x){return '<li>'+approvalIcon(x.icone||'check')+'<h3>'+formato(x.titulo||'')+'</h3>'+paragrafos(x.texto)+'</li>';}).join('')+'</ol>'+
-      (video?'<figure class="ap-video"><video controls playsinline preload="metadata" src="'+esc(video)+'" poster="'+esc(c.imagem||'')+'" aria-label="'+esc(c.video_titulo||c.titulo)+'"></video></figure>':''),'leitura ap-access');
+      (video?'<figure class="ap-video"><video controls playsinline preload="metadata" src="'+esc(video)+'" poster="'+esc(c.imagem||'')+'" aria-label="'+esc(c.video_titulo||c.titulo)+'"></video></figure>':(c.imagem?'<figure class="m-img" style="max-width:560px;margin:30px auto 0"><img src="'+esc(c.imagem)+'" alt="'+esc(c.imagem_alt||'')+'" loading="lazy"></figure>':'')),'leitura ap-access');
     },
 
     bonus: function(c){
