@@ -1017,6 +1017,35 @@ h2 .lin{white-space:nowrap}
   // visita da bio ou de anúncio não manda nada. Corpo em texto simples, sem
   // Content-Type JSON, para o navegador não fazer pré-consulta de CORS. O
   // repasse das utm para a Cakto (comOrigem) não muda.
+  // Herói compacto no celular: o livro cresce até o botão encostar no rodapé
+  // da primeira tela (pedido do Alden 20/12: «con ese mockup tan pequeño no va
+  // a convertir»). O preço pode ficar logo abaixo da dobra. Mede na tela real
+  // de cada aparelho; só refaz quando muda a LARGURA, porque no navegador do
+  // Instagram a altura muda ao rolar (barra some) e o livro não pode pular.
+  function ajustarHeroiCel(){
+    var sec = document.querySelector('.heroi.heroi-compacto');
+    if (!sec) return;
+    var img = sec.querySelector('.h-img-cel img'), btn = sec.querySelector('.h-b a.cta');
+    if (!img || !btn) return;
+    var largura = 0;
+    function medir(){
+      if (window.innerWidth >= 900) { img.style.height = ''; return; }
+      if (window.innerWidth === largura) return;
+      largura = window.innerWidth;
+      img.style.height = '';
+      var atual = img.getBoundingClientRect().height;
+      var fundo = btn.getBoundingClientRect().bottom + (window.scrollY || 0);
+      var alvo = atual + (window.innerHeight - 12 - fundo);
+      // Teto: o livro não passa de 62% da tela nem fica mais largo que a coluna.
+      var teto = Math.min(window.innerHeight * 0.62, sec.clientWidth * 495 / 330);
+      img.style.height = Math.round(Math.max(atual, Math.min(alvo, teto))) + 'px';
+    }
+    medir();
+    window.addEventListener('load', function(){ largura = 0; medir(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ largura = 0; medir(); });
+    window.addEventListener('resize', medir);
+  }
+
   function ligarAvisoDirect(c){
     if (!c || !c.url || PREVIA || !navigator.sendBeacon) return;
     var K = 'aviso_direct_' + SLUG, ref = '', cont = '';
@@ -1911,6 +1940,7 @@ h2 .lin{white-space:nowrap}
     montarBarra(T.barra);
     ligarAvisoDirect(T.aviso_direct);
     ligarContagem(T.contador || {});
+    ajustarHeroiCel();
     if (window.RastreioTSL && !PREVIA) window.RastreioTSL.iniciar({
       url: CFG.url, anon: CFG.anon, quizId: QUIZ_ID,
       rastreio: ESQ.rastreio || {}, resultado: lerResultado() });
