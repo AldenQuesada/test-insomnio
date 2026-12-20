@@ -681,6 +681,9 @@ details p{margin-top:11px; font-size:15.5px}
   width:45%;height:120%;z-index:-1;pointer-events:none;transform:skewX(-22deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
   animation:brilho 2.8s ease-in-out infinite}
+.btn-vivo .pv-cta{overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#e9cf98 0%,#d8b879 55%,#c7a35f 100%);animation:pulsa 2.2s ease-in-out infinite}
+.btn-vivo .pv-cta::after{content:'';position:absolute;top:-10%;left:-70%;width:45%;height:120%;z-index:-1;pointer-events:none;
+  transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:brilho 2.8s ease-in-out infinite}
 .btn-vivo a.cta:hover{animation:none}
 @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes brilho{0%{left:-70%}60%,100%{left:135%}}
@@ -736,6 +739,12 @@ h2 .lin{white-space:nowrap}
 .ap-books.ap-books-2 .ap-book-0{grid-column:1;width:100%;max-height:none;margin:0;filter:drop-shadow(0 18px 22px #0007)}
 .ap-books.ap-books-2 .ap-book-1{grid-column:2;width:118%;max-height:none;margin:0 0 0 -18%;z-index:1;filter:drop-shadow(0 14px 18px #0008)}
 .btn-vivo .ap-recap-img{width:64px}
+.ap-recap li.ap-recap-grande{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;flex-wrap:nowrap}
+.ap-recap-mock{width:100%;height:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(17,27,50,.28))}
+.ap-recap-txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ap-recap-grande .ap-recap-name{font:600 18px/1.4 Montserrat,sans-serif;flex-basis:auto}
+.ap-recap-grande .ap-recap-value{margin:0;padding:0;align-items:flex-start}
+@media(max-width:430px){.ap-recap li.ap-recap-grande{gap:14px}.ap-recap-grande .ap-recap-name{font-size:15.5px}}
 @media(max-width:700px){.ap-books.ap-books-2{max-width:420px}.ap-books.ap-books-2 .ap-book-1{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.heroi img,.m-img img{animation:none!important}html{scroll-behavior:auto!important}}
 
@@ -1538,6 +1547,10 @@ h2 .lin{white-space:nowrap}
         var fig = (typeof x==='object' && x.imagem)
           ? '<img class="ap-recap-img" src="'+esc(x.imagem)+'" alt="" loading="lazy">'
           : approvalIcon('check');
+        // `mockup_grande`: a capa ocupa a metade esquerda e o título com o valor
+        // a metade direita (pedido dele 20/12: a miniatura não deixava ver a capa).
+        if(c.mockup_grande===true&&typeof x==='object'&&x.imagem)
+          return '<li class="ap-recap-grande"><img class="ap-recap-mock" src="'+esc(x.imagem)+'" alt="" loading="lazy"><div class="ap-recap-txt"><span class="ap-recap-name">'+formato(n||'')+'</span>'+(valor?'<span class="ap-recap-value">'+valor+'</span>':'')+'</div></li>';
         return '<li>'+fig+'<span class="ap-recap-name">'+formato(n||'')+'</span>'+(valor?'<span class="ap-recap-value">'+valor+'</span>':'')+'</li>';
       }).join('')+'</ul>'+
       '<p class="ap-total">'+(c.total_linha?precoTexto(c.total_linha):esc(p.rotulo_de||'')+' <s>'+esc(m+(p.de||''))+'</s>')+'</p></div>'+
