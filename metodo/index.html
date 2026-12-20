@@ -719,6 +719,11 @@ h2 .lin{white-space:nowrap}
 .ap-ig p b{font-weight:700;color:#111;margin-right:2px}
 .ap-ig-mais{color:#737373}
 .ap-ig-meta{display:block;margin-top:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#737373}
+/* 5 y 5 en la computadora (dos columnas que se llenan de arriba abajo); en el celular, uno abajo del otro. */
+@media(min-width:900px){.ap-ig-list{display:block;max-width:1040px;columns:2;column-gap:20px}.ap-ig{break-inside:avoid;margin-bottom:16px}}
+.ap-ig-section .ap-public-close{max-width:720px}
+.ap-ig-section .ap-public-close{font-size:19px;line-height:1.55;margin-top:10px}
+.ap-ig-section .ap-ig-list+.ap-public-close{font-size:clamp(23px,2.4vw,30px);line-height:1.3;margin-top:38px;text-wrap:balance}
 .ap-ig-cor{flex:none;width:14px;height:14px;margin-top:6px;color:#737373}
 
 /* ── livro aberto: lombada entre as duas folhas (previa.dupla) ── */
