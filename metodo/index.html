@@ -91,6 +91,15 @@ p:last-child{margin-bottom:0}
 .barra-btn{white-space:nowrap}
 .heroi-fixo h1{white-space:normal}
 @media (max-width:899px){ .heroi.heroi-fixo h1{font-size:min(30px,7.5vw)} }
+@media (max-width:899px){
+  .heroi-compacto .h-img-cel{margin:12px auto 10px}
+  .heroi-compacto .h-img-cel img{width:auto;max-width:100%;height:min(24vh,190px);object-fit:contain;margin:0 auto;display:block}
+  .heroi-compacto .sobretitulo{margin-bottom:10px}
+  #pagina > section.faixa.heroi.heroi-compacto{padding-top:16px}
+  .heroi.heroi-compacto .h-b{margin-top:4px}
+  .heroi.heroi-compacto .selo{margin-top:0}
+  .heroi.heroi-compacto a.cta{margin-top:12px}
+}
 .heroi p.sub{font-family:Lora,serif; font-size:clamp(15.5px,1.25vw,18px);
   font-weight:400; line-height:1.45; color:var(--clareza); margin-top:0}
 .heroi .selo{
@@ -784,7 +793,7 @@ h2 .lin{white-space:nowrap}
 <script src="vendor/page-flip.browser.js"></script>
 <script src="../config.js"></script>
 <script src="../analytics/journey.js?v=2"></script>
-<script src="rastreio.js?v=journey-1"></script>
+<script src="rastreio.js?v=clarity-1"></script>
 <script>
 (function(){
   var CFG = window.QUIZ_CONFIG || {};
@@ -1296,7 +1305,10 @@ h2 .lin{white-space:nowrap}
         (c.imagem ? '<div class="h-img h-img-desk"><img src="' + esc(c.imagem) +
                     '" alt="" width="573" height="860" loading="lazy"></div>' : ''),
         // heroi.leitura = true no banco fixa o estilo de leitura mesmo com título curto.
-        'heroi ameixa' + (c.leitura || (String(c.titulo).length > 90 && !/\*/.test(c.titulo)) ? ' heroi-leitura' : '') + (c.leitura ? ' heroi-fixo' : ''));
+        'heroi ameixa' + (c.leitura || (String(c.titulo).length > 90 && !/\*/.test(c.titulo)) ? ' heroi-leitura' : '') + (c.leitura ? ' heroi-fixo' : '') +
+        // `compacto_cel`: no celular o livro encolhe para o botão e o preço caberem
+        // na primeira tela do navegador do Instagram (~680 px de altura).
+        (c.compacto_cel ? ' heroi-compacto' : ''));
     },
     cta1: function(){ return ''; },
     cta2: function(c){ return secao(botao(c)); },
