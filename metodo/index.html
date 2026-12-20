@@ -684,8 +684,8 @@ details p{margin-top:11px; font-size:15.5px}
 .btn-vivo a.cta:hover{animation:none}
 @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes brilho{0%{left:-70%}60%,100%{left:135%}}
-@media (prefers-reduced-motion:reduce){.btn-vivo a.cta,.btn-vivo .barra-btn{animation:none}
-  .btn-vivo a.cta::after,.btn-vivo .barra-btn::after{display:none}}
+/* Sin excepción para «reducir movimiento»: en el iPhone de él esa opción
+   dejaba los botones quietos (20/12) y el botón quieto no parece tocable. */
 
 /* ── benefícios em lista (beneficios.lista) ── */
 .ap-check-list{list-style:none;max-width:620px;margin:30px auto 0;display:grid;gap:16px;text-align:left}
