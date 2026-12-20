@@ -1238,8 +1238,10 @@ details p{margin-top:11px; font-size:15.5px}
         return secao(
           '<h2>' + esc(c.titulo || '') + '</h2>' +
           (c.texto ? '<p>' + esc(c.texto) + '</p>' : '') +
-          '<div class="mk-car"><div class="mk-pista">' + ims.map(function(u, i){
-            return '<figure class="mk-item"><img src="' + esc(u) + '" alt="" loading="' +
+          // c.auto (ms) no banco = carrossel passa sozinho; vazio = só setas e dedo.
+          '<div class="mk-car" data-auto="' + (parseInt(c.auto, 10) || 0) + '"><div class="mk-pista">' + ims.map(function(u, i){
+            // c.proporcao (ex. '9/16') para fotos verticais; sem ela fica o 4/3 dos mockups.
+            return '<figure class="mk-item"><img' + (c.proporcao ? ' style="aspect-ratio:' + esc(c.proporcao) + ';max-width:' + (parseInt(c.largura_max, 10) || 380) + 'px"' : '') + ' src="' + esc(u) + '" alt="" loading="' +
               (i < 2 ? 'eager' : 'lazy') + '" decoding="async"></figure>';
           }).join('') + '</div>' +
           '<div class="previa-passos"><button class="pv" data-mk="-1" aria-label="Anterior">&#8249;</button>' +
@@ -1548,6 +1550,17 @@ details p{margin-top:11px; font-size:15.5px}
       pista.addEventListener('pointerup', function(){ clearTimeout(t); t = setTimeout(assentou, 450); });
       pista.addEventListener('touchend', function(){ clearTimeout(t); t = setTimeout(assentou, 450); }, { passive: true });
       window.addEventListener('resize', function(){ pista.scrollLeft = idx * pista.clientWidth; });
+      // Passa sozinho só enquanto está na tela; quem toca assume o controle.
+      var ms = parseInt(car.dataset.auto, 10) || 0, rel = null;
+      try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) ms = 0; } catch (e) {}
+      if (ms && n > 1) {
+        var parar = function(){ if (rel) { clearInterval(rel); rel = null; } };
+        var andar = function(){ if (!rel) rel = setInterval(function(){ if (!document.hidden) ir(idx + 1); }, ms); };
+        car.addEventListener('pointerdown', function(){ parar(); ms = 0; });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting && ms ? andar() : parar(); }); }, { threshold: .4 }).observe(car);
+        } else { andar(); }
+      }
     });
   }
 
