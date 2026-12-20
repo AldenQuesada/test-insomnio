@@ -61,6 +61,16 @@
     window.fbq('init', id);
     window.fbq('track', 'PageView');
   }
+  // Microsoft Clarity: mapa de calor, dónde tocan y grabación de la sesión.
+  // El código del proyecto viene del banco (schema.rastreio.clarity); las
+  // visitas de prueba (`interno`) no entran.
+  function ligarClarity(id){
+    if (!id || window.clarity || INTERNO || !/^[a-z0-9]{6,20}$/.test(id)) return;
+    window.clarity = function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var t = document.createElement('script'); t.async = true;
+    t.src = 'https://www.clarity.ms/tag/' + id;
+    document.head.appendChild(t);
+  }
   function ligarGA4(id){
     if (!id || window.gtag) return;
     var g = document.createElement('script');
@@ -123,6 +133,7 @@
     var rast = cfg.rastreio || {};
     ligarPixel(rast.meta_pixel);
     ligarGA4(rast.ga4);
+    ligarClarity(rast.clarity);
     anunciar('ViewContent', 'view_item', { content_name: 'tsl-insonia' });
 
     // Rolagem: 25, 50, 75 e 100%, cada um uma vez
