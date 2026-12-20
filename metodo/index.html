@@ -690,7 +690,13 @@ details p{margin-top:11px; font-size:15.5px}
 /* ── benefícios em lista (beneficios.lista) ── */
 .ap-check-list{list-style:none;max-width:620px;margin:30px auto 0;display:grid;gap:16px;text-align:left}
 .ap-check-list li{display:flex;align-items:flex-start;gap:14px;font:400 18px/1.45 Montserrat,sans-serif;color:var(--clareza)}
-.desc-selo{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:#2fd47a;color:#0c1426;font:800 13px/1.3 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.desc-linha{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;max-width:100%}
+.desc-preco{white-space:nowrap}
+.desc-selo{flex:none;display:inline-block;max-width:96px;padding:5px 9px;border-radius:8px;background:#2fd47a;color:#0c1426;
+  font:800 11px/1.2 Montserrat,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-align:center;white-space:normal}
+.ap-total .desc-linha{justify-content:flex-start}
+@media(max-width:375px){.ap-recap{padding:20px 15px}.ap-recap .ap-total{font-size:14px!important}}
+@media(max-width:430px){.ap-recap .ap-total{font-size:15px}.ap-total .desc-linha{gap:7px}.ap-total .desc-selo{max-width:78px;font-size:10px;padding:4px 7px}}
 .ap-check-list strong{font-weight:700;color:var(--saude)}
 h2 .lin{white-space:nowrap}
 @media(max-width:899px){h2:has(.lin){font-size:min(22px,5.3vw)}}
@@ -836,7 +842,8 @@ h2 .lin{white-space:nowrap}
     var ahorro = de ? m + (Math.round((de - por) * 100) / 100).toFixed(2).replace('.', ',').replace(/,00$/, '') : '';
     // \n no banco = o desconto numa segunda linha, como selo.
     var partes = String(txt || '').split('\n');
-    if (partes.length > 1) return precoTexto(partes[0]) + '<br><span class="desc-selo">' + precoTexto(partes.slice(1).join(' ')) + '</span>';
+    // O selo fica AO LADO do preço, na mesma linha (pedido do Alden 20/12).
+    if (partes.length > 1) return '<span class="desc-linha"><span class="desc-preco">' + precoTexto(partes[0]) + '</span><span class="desc-selo">' + precoTexto(partes.slice(1).join(' ')) + '</span></span>';
     return formato(txt).replace('%de%', '<s>' + esc(m + (p.de || '')) + '</s>')
       .replace('%por%', '<b>' + esc(m + (p.por || '')) + '</b>')
       .replace('%pct%', esc(pct)).replace('%ahorro%', esc(ahorro));
