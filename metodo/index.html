@@ -1139,7 +1139,8 @@ details p{margin-top:11px; font-size:15.5px}
         '</div>' +
         (c.imagem ? '<div class="h-img h-img-desk"><img src="' + esc(c.imagem) +
                     '" alt="" width="573" height="860" loading="lazy"></div>' : ''),
-        'heroi ameixa' + (String(c.titulo).length > 90 && !/\*/.test(c.titulo) ? ' heroi-leitura' : ''));
+        // heroi.leitura = true no banco fixa o estilo de leitura mesmo com título curto.
+        'heroi ameixa' + (c.leitura || (String(c.titulo).length > 90 && !/\*/.test(c.titulo)) ? ' heroi-leitura' : ''));
     },
     cta1: function(){ return ''; },
     cta2: function(c){ return secao(botao(c)); },
