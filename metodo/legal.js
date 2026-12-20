@@ -65,7 +65,7 @@
     document.title = d.titulo + ' · ' + L.entidad;
 
     var h = '<div class="caixa">' +
-      '<a class="voltar" href="../">&#8249; ' + esc(L.volver || '') + '</a>' +
+      '<a class="voltar" href="../' + esc(location.search) + '">&#8249; ' + esc(L.volver || '') + '</a>' +
       '<h1>' + esc(d.titulo) + '</h1>' +
       '<p class="quem">' + esc(L.entidad || '') + '</p>' +
       (L.cnpj ? '<p class="doc-cnpj">' + esc(L.cnpj) + '</p>' : '') +
@@ -89,7 +89,9 @@
   st.textContent = CSS;
   document.head.appendChild(st);
 
-  fetch(CFG.url + '/rest/v1/quiz_templates?select=schema&slug=eq.' + CFG.slug + '&active=eq.true', {
+  var q = new URLSearchParams(location.search).get('q') || '';
+  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?)$/.test(q) ? q : CFG.slug;
+  fetch(CFG.url + '/rest/v1/quiz_templates?select=schema&slug=eq.' + SLUG + '&active=eq.true', {
     headers: { apikey: CFG.anon, Authorization: 'Bearer ' + CFG.anon }
   }).then(function(r){ return r.json(); }).then(function(linhas){
     if (!linhas || !linhas.length) throw new Error('página no encontrada');

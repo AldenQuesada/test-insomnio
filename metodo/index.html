@@ -710,7 +710,9 @@ details p{margin-top:11px; font-size:15.5px}
   var url = new URLSearchParams(location.search);
   // Página de outra vitrine (?q=insonia-vcs = Vivir con Salud): mesmo código, conteúdo e
   // checkout da linha própria no banco. Só aceita variação do produto desta pasta.
-  var SLUG = /^insonia-[a-z0-9]{2,20}$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
+  // ?q=menopausia = página de venta de otro libro: mismo molde, contenido en su propia línea.
+  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?)$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
+  var ES_INSONIA = SLUG.indexOf('insonia') === 0;
 
   // Checkout da Hotmart leva a origem da visita (utm da chegada) em src e sck,
   // que aparecem no relatório de vendas e no aviso de compra: assim uma venda
@@ -789,6 +791,7 @@ details p{margin-top:11px; font-size:15.5px}
   // Nada disso veio pela URL, de propósito: é dado de saúde.
   function lerResultado(){
     try {
+      if (!ES_INSONIA) return null; // el resultado guardado es del test del insomnio
       var r = JSON.parse(localStorage.getItem('insonia_resultado') || 'null');
       if (!r || r.v !== 1) return null;
       // Resultado velho descreve uma noite que já passou. Trinta dias.
@@ -966,9 +969,10 @@ details p{margin-top:11px; font-size:15.5px}
     // Conferências com ?ver=1 não contam como visitas de um comprador.
     if (!PREVIA) {
       try {
-        var anteriores = Number(localStorage.getItem('insomnio_visitas_v1'));
+        var chaveVisitas = ES_INSONIA ? 'insomnio_visitas_v1' : SLUG + '_visitas_v1';
+        var anteriores = Number(localStorage.getItem(chaveVisitas));
         visitas = (Number.isSafeInteger(anteriores) && anteriores > 0 ? anteriores : 0) + 1;
-        localStorage.setItem('insomnio_visitas_v1', String(visitas));
+        localStorage.setItem(chaveVisitas, String(visitas));
       } catch (e) { /* Sem armazenamento, a leitura continua sem redirecionamento. */ }
     }
     var ate = Date.now() + minutos * 60000;
@@ -1648,6 +1652,9 @@ details p{margin-top:11px; font-size:15.5px}
     ESQ = linhas[0].schema || {};
     var QUIZ_ID = linhas[0].id;
     T = ESQ.tsl_es || {};
+    // Título y descripción de la pestaña vienen del banco cuando la línea los trae.
+    if (T.titulo_pagina) document.title = T.titulo_pagina;
+    if (T.descricao_pagina) { var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', T.descricao_pagina); }
     CHECKOUT = comOrigem(T.checkout || '');
     // Na conferência os botões aparecem mesmo sem checkout: é essa copy que
     // mais precisa ser lida antes de existir para onde mandar.
