@@ -83,6 +83,14 @@ p:last-child{margin-bottom:0}
 /* ── herói ── */
 .heroi .h-b{margin-top:30px}
 .heroi img{margin:24px auto 0}
+/* heroi.leitura: cortes do título vêm do banco (\n) e o resto da primeira dobra equilibra as linhas, sem palavra sozinha no fim. */
+.heroi-fixo .sobretitulo,.heroi-fixo h1,.heroi-fixo .selo{text-wrap:balance}
+.heroi-fixo .citacao p{text-wrap:pretty}
+.heroi-fixo .cta-apoio{text-wrap:balance}
+/* O botão da barra nunca quebra (a seta caía sozinha em 360 px). */
+.barra-btn{white-space:nowrap}
+.heroi-fixo h1{white-space:normal}
+@media (max-width:899px){ .heroi.heroi-fixo h1{font-size:min(30px,7.5vw)} }
 .heroi p.sub{font-family:Lora,serif; font-size:clamp(15.5px,1.25vw,18px);
   font-weight:400; line-height:1.45; color:var(--clareza); margin-top:0}
 .heroi .selo{
@@ -1140,7 +1148,7 @@ details p{margin-top:11px; font-size:15.5px}
         (c.imagem ? '<div class="h-img h-img-desk"><img src="' + esc(c.imagem) +
                     '" alt="" width="573" height="860" loading="lazy"></div>' : ''),
         // heroi.leitura = true no banco fixa o estilo de leitura mesmo com título curto.
-        'heroi ameixa' + (c.leitura || (String(c.titulo).length > 90 && !/\*/.test(c.titulo)) ? ' heroi-leitura' : ''));
+        'heroi ameixa' + (c.leitura || (String(c.titulo).length > 90 && !/\*/.test(c.titulo)) ? ' heroi-leitura' : '') + (c.leitura ? ' heroi-fixo' : ''));
     },
     cta1: function(){ return ''; },
     cta2: function(c){ return secao(botao(c)); },
