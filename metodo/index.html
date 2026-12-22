@@ -818,6 +818,8 @@ h2 .lin{white-space:nowrap}
           var v = limpa(url.get(k));
           if (v && !d.searchParams.has(k)) d.searchParams.set(k, v);
         });
+        // sck = qual página/quiz vendeu (o slug no banco): duas páginas podem vender o mesmo produto da Cakto.
+        if (!d.searchParams.has('sck')) d.searchParams.set('sck', limpa(SLUG));
         return d.toString();
       }
       if (!/(^|\.)hotmart\.com$/.test(d.hostname)) return destino;
