@@ -171,6 +171,12 @@
     document.addEventListener('click', function(ev){
       var a = ev.target.closest && ev.target.closest('a.cta, .barra-btn, .pv-cta');
       if (!a) return;
+      // botão que só desce até um bloco (`ir_a`): não é ida ao checkout
+      if (a.getAttribute('data-ir-a')) {
+        gravar('ir', { a: a.getAttribute('data-ir-a'), texto: (a.textContent || '').trim().slice(0, 60),
+                       segundos: Math.round((agora() - inicio) / 1000), rolou: rolouMax }, true);
+        return;
+      }
       var onde = a.classList.contains('barra-btn') ? 'barra'
                : a.classList.contains('pv-cta') ? 'previa'
                : ((a.closest('[data-bloco]') || {}).getAttribute

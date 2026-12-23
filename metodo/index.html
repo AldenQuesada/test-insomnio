@@ -793,7 +793,18 @@ h2 .lin{white-space:nowrap}
 <script src="vendor/page-flip.browser.js"></script>
 <script src="../config.js"></script>
 <script src="../analytics/journey.js?v=2"></script>
-<script src="rastreio.js?v=clarity-1"></script>
+<script src="rastreio.js?v=ir-1"></script>
+<script>
+  // Botão com `ir_a` (banco): desce suave até o bloco pedido.
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[data-ir-a]');
+    if (!a) return;
+    var alvo = document.querySelector('[data-bloco="' + a.getAttribute('data-ir-a') + '"]');
+    if (!alvo) return;
+    ev.preventDefault();
+    alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
 <script>
 (function(){
   var CFG = window.QUIZ_CONFIG || {};
@@ -1255,6 +1266,12 @@ h2 .lin{white-space:nowrap}
         (de ? esc(p.txt_de || '') + ' <s>' + esc(m + de) + '</s> ' : '') +
         esc(p.txt_por || '') + ' <b>' + esc(m + p.por) + '</b> ' +
         '<span class="hoy">' + esc(p.txt_hoy || '') + '</span></p>' : '';
+    // `ir_a` no botão (banco, ex. «resumo»): o botão desce até esse bloco em vez de abrir o checkout.
+    // 23/12/2026 (Alden): o botão do herói da menopausia levava gente fria à Cakto sem ler nada.
+    var irA = b.ir_a && (T.ordem || []).indexOf(b.ir_a) >= 0 ? b.ir_a : '';
+    if (irA) return '<a class="cta" href="#' + esc(irA) + '" data-ir-a="' + esc(irA) + '">' +
+      esc(b.texto) + '</a>' + risco +
+      (b.apoio ? '<p class="cta-apoio">' + esc(b.apoio) + '</p>' : '');
     return '<a class="cta" href="' + esc(CHECKOUT) + '" rel="noopener">' +
       esc(b.texto) + '</a>' + risco +
       (b.apoio ? '<p class="cta-apoio">' + esc(b.apoio) + '</p>' : '');
