@@ -712,49 +712,79 @@ a.cta{text-wrap:balance}
 #pagina > section.faixa.heroi.heroi-done{position:relative;background:#080a2d;padding:0 15px 60px;font-family:Poppins,sans-serif;color:#fff;z-index:2}
 #pagina > section.heroi-done + section.faixa{padding-top:86px}
 .dn{max-width:1440px;margin:0 auto;position:relative}
-/* Cena: a família segura a corda, o livro cai, gira e mostra a capa; o avô larga o bastão e volta voando. Tudo em em = 1/39 da largura. */
+/* Cena da 1ª dobra (11,4 s, uma vez): storyboard em adulto-mayor/animacion. Tudo em em = 1/39 da largura.
+   Cada pose entra em --a e sai em --b; as medidas de cada recorte vêm do banco (heroi.poses). */
 .dn-cena{position:relative;width:39em;height:43em;left:50%;margin-left:-19.5em;overflow:hidden;font-size:min(10px,2.564vw);pointer-events:none}
-.dn-cena *{animation-play-state:paused}.dn-cena.viva *{animation-play-state:running}
+.dn-cena:not(.viva) *{animation-play-state:paused!important}
 .dn-cena svg{position:absolute;overflow:visible;display:block}
+.heroi-done .dn-cena img{position:static;display:block;width:100%;height:100%;max-width:none;margin:0;border-radius:0;filter:none;box-shadow:none;object-fit:fill;animation:none!important;transform:none!important}
+.dn-tela,.dn-entra{position:absolute;inset:0}.dn-tela{animation:dn-tremor .35s 6.4s linear}
+.dn-pt{position:absolute;width:0;height:0}
+.dn-p{position:absolute;display:block;animation:dn-on .01s var(--a,0s) both,dn-off .01s var(--b,99s) forwards,dn-pop .24s var(--a,0s) ease-out}
 .dn-chao{position:absolute;left:-1em;right:-1em;top:29.5em;height:12em;background:radial-gradient(closest-side,#6b6d85 0,#45476180 55%,transparent 100%)}
-.dn-corda{position:absolute;width:.18em;background:#b59a63;top:-20em}
-.dn-gente{position:absolute;left:30.6em;top:22em;width:8.4em;height:11.2em;animation:dn-sobe .55s 1.5s cubic-bezier(.3,0,.3,1) both}
-.dn-gente > div{position:absolute;inset:0;transform-origin:55% -20em;animation:dn-balanca 3.2s 2.1s ease-in-out infinite}
-.dn-gente .dn-corda{left:4.6em;height:31em}
-.dn-gente svg{width:100%;height:100%}
-.dn-avo{position:absolute;left:14em;top:20.8em;width:8.4em;height:12.6em;animation:dn-avo-sai .25s 2.050s ease-in both}
-.dn-avo > div{position:absolute;inset:0;transform-origin:50% 100%;animation:dn-treme .5s 0s ease-in-out 4}
-.dn-avo svg{width:100%;height:100%}
-.dn-bastao{position:absolute;left:1.5em;top:33.6em;width:8em;height:.5em;border-radius:1em;background:#a8703c;transform-origin:50% 50%;animation:dn-bastao .7s 2.2s ease-out both}
-.dn-bastao::after{content:'';position:absolute;right:-.3em;top:-1.3em;width:1.5em;height:1.8em;border:.5em solid #a8703c;border-left:0;border-radius:0 1em 1em 0;box-sizing:border-box}
-.dn-queda{position:absolute;left:9.6em;top:5.2em;width:21em;height:25.9em;perspective:105em;animation:dn-cai .42s 1.850s cubic-bezier(.6,0,.9,.6) both,dn-quica .4s 2.270s ease-out}
-.dn-queda .dn-corda{left:10.4em;height:20.2em;top:-20em}
-.dn-livro{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg);animation:dn-gira 1.1s 3s cubic-bezier(.3,0,.2,1.15) both,dn-vive 5s 4.2s ease-in-out infinite}
+.dn-corda{position:absolute;width:.22em;margin-left:-.11em;background:repeating-linear-gradient(155deg,#d3ab74 0 .24em,#9a7045 .24em .32em)}
+.dn-pe{position:absolute;height:1.3em;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+/* avô */
+.dn-avo{left:13.6em;top:35em;animation:dn-anda 2.2s linear both,dn-some .14s 6.5s ease-in forwards}
+.dn-passo{animation:dn-passo .275s ease-in-out 8 alternate}
+.dn-passo .dn-p{animation:none}
+.dn-passo .dn-p:first-child{animation:dn-meio .55s steps(1) 4 both,dn-off .01s 2.55s forwards}
+.dn-passo .dn-p:last-child{animation:dn-meio2 .55s steps(1) 4 both}
+.dn-olha{animation:dn-treme .16s 4.7s ease-in-out 11 alternate}
+.dn-baston{left:16.6em;top:31.6em;animation:dn-tomba .4s 4.75s ease-in forwards,dn-pula .75s 6.4s linear forwards}
+/* família e corda */
+.dn-gente{left:35.1em;top:34em;animation:dn-sobe .75s 5.6s cubic-bezier(.2,0,.3,1) both}
+.dn-pendulo{position:absolute;transform-origin:0 -34em;animation:dn-balanca 3.2s 6.35s ease-in-out infinite}
+.dn-forca{animation:dn-puxa .3s ease-in-out infinite alternate}
+.dn-assobio{left:-6.4em;top:-6.6em;width:3em;height:4em;fill:none;stroke:#f1cf90;stroke-width:2.6;stroke-linecap:round}
+.dn-assobio path{opacity:0;animation:dn-onda .42s ease-out 2}
+.dn-riscos{left:-4em;top:0;width:8em;height:8em;stroke:#fff;stroke-width:1.2;stroke-linecap:round;opacity:0;animation:dn-riscos .42s 5.62s ease-out}
+/* livro */
+.dn-queda{position:absolute;left:9.6em;top:5.2em;width:21em;height:25.9em;perspective:105em;animation:dn-cai .3s 6.1s cubic-bezier(.6,0,.9,.6) both,dn-quica .38s 6.4s ease-out}
+.dn-queda .dn-corda{left:10.5em;height:40em;top:-40.8em}
+.dn-laco{left:9em;top:-1.7em;width:3em;height:2em;fill:none;stroke-linecap:round}
+.dn-livro{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg);animation:dn-gira .75s 7.5s cubic-bezier(.3,0,.2,1.25) both,dn-vive 6s 8.4s ease-in-out infinite}
 .dn-livro i{position:absolute;display:block;backface-visibility:hidden}
 .dn-frente{inset:0;transform:translateZ(1.3em)}.dn-verso{inset:0;transform:rotateY(180deg) translateZ(1.3em);background:#e9ecf2;border-radius:.2em}
-.heroi-done .dn-livro img{position:static;display:block;width:100%;height:100%;max-width:none;margin:0;border-radius:.2em;filter:none;box-shadow:none;object-fit:fill;animation:none!important;transform:none!important}
 .dn-folhas{right:-1.3em;top:.25em;bottom:.25em;width:2.6em;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#efe9dc 0 .1em,#d3ccbc .1em .2em)}
-.dn-sombra{position:absolute;left:9em;top:30.3em;width:23em;height:3em;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);animation:dn-surge .3s 2.150s both}
-.dn-po{position:absolute;left:19.5em;top:30.5em;width:0;height:0}
-.dn-po i{position:absolute;width:11em;height:8em;margin:-4em -5.5em;border-radius:50%;background:radial-gradient(closest-side,#b5b0aa,#8f8c8a80 50%,transparent);animation:dn-po 1s 2.270s ease-out both}
-.dn-super{position:absolute;left:.5em;top:15em;width:9.6em;height:11em;animation:dn-voa 1.2s 3.1s cubic-bezier(.3,.1,.3,1) both}
-.dn-super > div{position:absolute;inset:0;animation:dn-flutua 2.4s 4.3s ease-in-out infinite}
-.dn-super svg{width:100%;height:100%}
-.dn-capa-voa{transform-origin:50px 62px;animation:dn-capa .7s ease-in-out infinite alternate}
-@keyframes dn-sobe{0%{transform:none}25%{transform:translateY(.8em)}100%{transform:translateY(-12.5em)}}
-@keyframes dn-balanca{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.6deg)}}
-@keyframes dn-treme{0%,100%{transform:none}50%{transform:rotate(-2deg)}}
-@keyframes dn-avo-sai{0%{opacity:1;transform:none}99%{opacity:1}100%{opacity:0;transform:translateX(-5em) rotate(-14deg)}}
-@keyframes dn-bastao{0%{opacity:0;transform:translate(8em,-9em) rotate(-260deg)}10%{opacity:1}75%{transform:none}87%{transform:translateY(-.8em) rotate(6deg)}100%{opacity:1;transform:none}}
-@keyframes dn-cai{0%{transform:translateY(-36em)}100%{transform:none}}
-@keyframes dn-quica{0%,100%{transform:none}40%{transform:translateY(-1.2em)}}
+.dn-sombra{left:8em;top:29.8em;width:25em;height:3.2em;animation:dn-on .2s 6.35s both}
+/* poeira desenhada: 12 quadros numa tira (animacion/polvo.py) */
+.dn-po{position:absolute;left:3.3em;top:19.1em;width:33em;height:16.5em;background-size:1200% 100%;animation:dn-on .01s 6.4s both,dn-po 1.02s 6.4s steps(12) both,dn-off .01s 7.41s forwards}
+/* herói */
+.dn-sai{animation:dn-sai .5s 6.85s cubic-bezier(.4,0,.8,.7) both}
+.dn-cruza{animation:dn-cruza .5s 7.3s cubic-bezier(.3,.2,.5,1) both}
+.dn-pirueta{left:6.4em;top:19em;animation:dn-pirueta .42s 7.76s ease-out both}
+.dn-galan{left:5.1em;top:22em;animation:dn-freia .45s 8.14s cubic-bezier(.2,1.6,.4,1) both}
+.dn-flutua{position:absolute;animation:dn-flutua 2.6s 8.9s ease-in-out infinite}
+.dn-brilho{left:.05em;top:-4.4em;width:1em;height:1em;fill:#fff;opacity:0;animation:dn-brilho .6s 9.25s ease-out}
+@keyframes dn-on{0%{opacity:0}100%{opacity:1}}
+@keyframes dn-off{0%{opacity:1}100%{opacity:0}}
+@keyframes dn-pop{0%{transform:scale(1.07,.9)}55%{transform:scale(.97,1.04)}100%{transform:none}}
+@keyframes dn-tremor{0%,100%{transform:none}15%{transform:translateY(.7em)}35%{transform:translateY(-.5em)}55%{transform:translateY(.3em)}75%{transform:translateY(-.15em)}}
+@keyframes dn-anda{0%{transform:translateX(-18.5em)}100%{transform:none}}
+@keyframes dn-passo{0%{transform:none}100%{transform:translateY(-.45em) rotate(1.2deg)}}
+@keyframes dn-meio{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@keyframes dn-meio2{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes dn-treme{0%{transform:translateX(-.1em)}100%{transform:translateX(.1em)}}
+@keyframes dn-some{0%{opacity:1}100%{opacity:0;transform:translateX(-1em) scale(1.1,.7)}}
+@keyframes dn-tomba{0%{transform:none}80%{transform:translateY(3.2em) rotate(86deg)}90%{transform:translateY(2.7em) rotate(80deg)}100%{transform:translateY(3.2em) rotate(84deg)}}
+@keyframes dn-pula{0%{transform:translateY(3.2em) rotate(84deg)}40%{transform:translate(-7em,-9em) rotate(-190deg)}80%{transform:translate(-11.2em,4.4em) rotate(-452deg)}90%{transform:translate(-11.6em,3.7em) rotate(-446deg)}100%{transform:translate(-11.6em,4.4em) rotate(-450deg)}}
+@keyframes dn-puxa{0%{transform:none}100%{transform:translateY(.22em) rotate(.8deg)}}
+@keyframes dn-sobe{0%{transform:none}12%{transform:translateY(.7em)}55%{transform:translateY(-16.5em)}78%{transform:translateY(-12.6em)}100%{transform:translateY(-13.6em)}}
+@keyframes dn-balanca{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes dn-onda{0%{opacity:0;transform:translateX(1.2em) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateX(-1.6em) scale(1.15)}}
+@keyframes dn-riscos{0%{opacity:0}25%{opacity:.9}100%{opacity:0;transform:translateY(5em)}}
+@keyframes dn-cai{0%{transform:translateY(-38em)}100%{transform:none}}
+@keyframes dn-quica{0%,100%{transform:none}40%{transform:translateY(-1.1em)}}
 @keyframes dn-gira{0%{transform:rotateY(-90deg)}100%{transform:rotateY(-24deg)}}
-@keyframes dn-vive{0%,100%{transform:rotateY(-24deg)}50%{transform:rotateY(-15deg)}}
-@keyframes dn-surge{0%{opacity:0}100%{opacity:1}}
-@keyframes dn-po{0%{opacity:0;transform:scale(.2)}15%{opacity:.75}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.500)}}
-@keyframes dn-voa{0%{transform:translate(42em,-6em) rotate(14deg)}60%{transform:translate(4em,5em) rotate(-10deg)}100%{transform:none}}
-@keyframes dn-flutua{0%,100%{transform:none}50%{transform:translateY(-1em) rotate(2deg)}}
-@keyframes dn-capa{0%{transform:skewY(-3deg)}100%{transform:skewY(5deg) scaleX(1.05)}}
+@keyframes dn-vive{0%,100%{transform:rotateY(-24deg)}50%{transform:rotateY(-16deg)}}
+@keyframes dn-po{0%{background-position:0 0}100%{background-position:109.0909% 0}}
+@keyframes dn-sai{0%{transform:translate(13em,31em) scale(.55)}100%{transform:translate(35em,-9em) scale(1)}}
+@keyframes dn-cruza{0%{transform:translate(48em,8em)}60%{transform:translate(17em,20em) rotate(-4deg)}100%{transform:translate(1em,19em) rotate(8deg)}}
+@keyframes dn-pirueta{0%{transform:translateX(-3em) rotate(-50deg) scale(.85)}100%{transform:rotate(170deg) scale(.85)}}
+@keyframes dn-freia{0%{transform:translateY(-3em) scale(.9,1.08)}100%{transform:none}}
+@keyframes dn-flutua{0%,100%{transform:none}50%{transform:translateY(-.8em) rotate(1.2deg)}}
+@keyframes dn-brilho{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
 .dn-tit{text-align:center;position:relative}
 .heroi-done .dn-tit h1{font:700 30.8px/1.2 Poppins,sans-serif;letter-spacing:-.015em;color:#fff;margin:14px 0 0;max-width:none;text-transform:none}
 .heroi-done .dn-tit h2{font:700 38px/1.2 Poppins,sans-serif;letter-spacing:-.015em;color:#fff;margin:0;max-width:none;text-transform:none}
@@ -764,9 +794,10 @@ a.cta{text-wrap:balance}
 .dn-cta{text-align:center;margin:74px 0 34px;position:relative}
 /* Seta à mão que se desenha até o botão quando a cena termina. */
 .dn-flecha{position:absolute;right:6px;top:-66px;width:96px;transform:rotate(-38deg);pointer-events:none;overflow:visible;fill:none;stroke:#f1cf90;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.dn-flecha g{animation:dn-cutuca 1.1s 5.6s ease-in-out infinite alternate}
-.dn-flecha path{stroke-dasharray:1;stroke-dashoffset:1;animation:dn-risca .6s 4.6s ease-out forwards}
-.dn-flecha path + path{animation-duration:.25s;animation-delay:5.15s}
+.dn-cta:not(.risca) .dn-flecha *{animation-play-state:paused!important}
+.dn-flecha g{animation:dn-cutuca 1.1s 1s ease-in-out infinite alternate}
+.dn-flecha path{stroke-dasharray:1;stroke-dashoffset:1;animation:dn-risca .6s ease-out forwards}
+.dn-flecha path + path{animation-duration:.25s;animation-delay:.55s}
 @keyframes dn-risca{0%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
 @keyframes dn-cutuca{0%{transform:none}100%{transform:translate(-7px,3px)}}
 .heroi-done .dn-cta a.cta{display:inline-block;width:auto;min-width:290px;max-width:100%;margin:0;padding:26px 25px;border-radius:10px;background:#f54a4d;color:#fff;
@@ -785,6 +816,7 @@ a.cta{text-wrap:balance}
   #pagina > section.faixa.heroi.heroi-done{padding:0 30px 66px}
   .dn{padding-top:110px}
   .dn-cena{position:absolute;top:-6px;left:auto;right:-30px;margin:0;font-size:min(19px,1.32vw)}
+  .dn-entra{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6em);mask-image:linear-gradient(90deg,transparent,#000 6em)}
   .dn-flecha{top:14px;right:auto;left:calc(50% + 212px);width:104px;transform:none}
   .dn-tit{text-align:left;width:60%;max-width:828px}
   .heroi-done .dn-tit h1{font-size:35.2px;margin:0}.heroi-done .dn-tit h2{font-size:52.8px}
@@ -1025,40 +1057,45 @@ h2 .lin{white-space:nowrap}
 
   var CADEADO = '<svg class="r-cad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
-  // Bonecos próprios (desenho nosso) e livro em 3D com a capa de `heroi.capa`.
+  // Cena animada: poses ilustradas (heroi.poses_url + heroi.poses) e livro em 3D com heroi.capa.
   function cenaLivro(c){
-    var P = '#f0c39c', L = ' stroke="#1b1a2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
-    function rosto(x, y, cabelo, boca, extra){
-      return '<g transform="translate(' + x + ' ' + y + ')">' + cabelo[0] + '<circle r="21" fill="' + P + '"' + L + '/>' + cabelo[1] +
-        '<circle cx="-7" cy="-1" r="4.6" fill="#fff"' + L + '/><circle cx="8" cy="-1" r="4.6" fill="#fff"' + L + '/><circle cx="-6" cy="-1" r="1.9"/><circle cx="9" cy="-1" r="1.9"/>' + boca + (extra || '') + '</g>';
+    var P = c.poses || {}, U = c.poses_url || '';
+    function p(n, a, b){
+      var m = P[n]; if (!m) return '';
+      return '<i class="dn-p" style="left:' + m[0] + 'em;top:' + m[1] + 'em;width:' + m[2] + 'em;height:' + m[3] + 'em;transform-origin:' + (-m[0]) + 'em ' + (-m[1]) + 'em' +
+        (a != null ? ';--a:' + a + 's' : '') + (b != null ? ';--b:' + b + 's' : '') + '"><img src="' + esc(U + n + '.webp') + '" alt=""></i>';
     }
-    var grisalho = ['<path d="M-17-8C-25-14-31-4-27 3c-3 5 3 11 10 8zM17-8C25-14 31-4 27 3c3 5-3 11-10 8z" fill="#f4f4f6"' + L + '/>',
-      '<path d="M-6-20c1-6 6-7 8-4M2-21c2-5 7-5 8-1" fill="none" stroke="#f4f4f6" stroke-width="3" stroke-linecap="round"/><path d="M-12-8l7-1M5-9l7 1" stroke="#f4f4f6" stroke-width="4" stroke-linecap="round"/>'];
-    var bigode = '<path d="M-10 9C-6 5-1 6 1 8 3 6 8 5 12 9 7 13 3 12 1 11-1 12-6 13-10 9z" fill="#f4f4f6"' + L + '/>';
-    var avo = '<svg viewBox="0 0 84 126"><path d="M36 92l-3 26h-9M50 92l3 26h9" fill="none" stroke="#5b6786" stroke-width="9" stroke-linecap="round"/>' +
-      '<path d="M25 97C20 74 24 54 44 53c18 0 21 22 17 44z" fill="#7fb2e6"' + L + '/><path d="M71 119V74c0-9-11-9-11-1" fill="none" stroke="#a8703c" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<path d="M43 66c4 11 13 13 24 9" fill="none" stroke="#1b1a2b" stroke-width="11" stroke-linecap="round"/><path d="M43 66c4 11 13 13 24 9" fill="none" stroke="#7fb2e6" stroke-width="7" stroke-linecap="round"/><circle cx="68" cy="74" r="5.5" fill="' + P + '"' + L + '/>' +
-      rosto(47, 34, grisalho, bigode + '<path d="M-6 17q7-5 13 0" fill="none"' + L + '/>') + '</svg>';
-    var heroi = '<svg viewBox="0 0 105 120"><g class="dn-capa-voa"><path d="M36 56C20 66 8 84 2 108c12-6 20-2 28 4 8-8 20-8 30-2 2-20 4-38 6-52z" fill="#e8483f"' + L + '/></g>' +
-      '<path d="M42 92l-8 20M56 92l2 22" fill="none" stroke="#1b1a2b" stroke-width="13" stroke-linecap="round"/><path d="M42 92l-8 20M56 92l2 22" fill="none" stroke="#e2b85c" stroke-width="8.5" stroke-linecap="round"/>' +
-      '<path d="M34 58c8-6 26-6 34 0l-6 38H38z" fill="#7fb2e6"' + L + '/><path d="M38 90h25l-1 6H38z" fill="#e2b85c"' + L + '/><path d="M51 82c-9-6-10-10-8-13 2-3 6-2 8 1 2-3 6-4 8-1 2 3 1 7-8 13z" fill="#e8483f"' + L + '/>' +
-      '<path d="M67 62L88 40M35 62L22 76l14 8" fill="none" stroke="#1b1a2b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 62L88 40M35 62L22 76l14 8" fill="none" stroke="#7fb2e6" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="91" cy="36" r="7" fill="' + P + '"' + L + '/><circle cx="37" cy="84" r="5.5" fill="' + P + '"' + L + '/>' +
-      rosto(50, 34, grisalho, '<path d="M-7 11q8 12 16 0z" fill="#fff"' + L + '/>' + bigode) + '</svg>';
-    function parente(x, y, cor, cabelo, e){
-      return '<g transform="translate(' + x + ' ' + y + ') scale(' + e + ')"><path d="M-7 56l-3 20M7 56l4 19" fill="none" stroke="#1b1a2b" stroke-width="11" stroke-linecap="round"/><path d="M-7 56l-3 20M7 56l4 19" fill="none" stroke="#5b6786" stroke-width="7" stroke-linecap="round"/>' +
-        '<path d="M-14 58c-3-16-2-34 14-35 16 1 17 19 14 35z" fill="' + cor + '"' + L + '/>' + rosto(0, 0, cabelo, '<ellipse cx="1" cy="11" rx="4.5" ry="4"/>') + '</g>';
-    }
-    var gente = '<svg viewBox="0 0 90 120">' + parente(27, 46, '#e2b85c', ['<path d="M-23 28C-32-4-22-27 0-27S32-4 23 28z" fill="#6b3f26"' + L + '/>', '<path d="M-19-8C-12-22 12-22 19-8 8-13-4-10-19-8z" fill="#6b3f26"' + L + '/>'], .86) +
-      parente(70, 34, '#8fd0b0', ['', '<path d="M-21-2C-25-20-12-28 0-27 14-29 25-18 21-2 14-13-4-16-21-2z" fill="#2f2523"' + L + '/>'], .8) +
-      '<path d="M34 72L48 54M62 58L50 42" stroke="#1b1a2b" stroke-width="10" stroke-linecap="round"/><path d="M34 72L48 54" stroke="#e2b85c" stroke-width="6" stroke-linecap="round"/><path d="M62 58L50 42" stroke="#8fd0b0" stroke-width="6" stroke-linecap="round"/>' +
-      '<circle cx="49" cy="53" r="5" fill="' + P + '"' + L + '/><circle cx="50" cy="41" r="5" fill="' + P + '"' + L + '/></svg>';
-    var po = [[-13, -3], [-9, -7], [-4, -9], [4, -9], [9, -7], [13, -3], [-15, 1], [15, 1]].map(function(d){ return '<i style="--x:' + d[0] + 'em;--y:' + d[1] + 'em"></i>'; }).join('');
-    return '<div class="dn-cena" role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-chao"></div><div class="dn-sombra"></div>' +
-      '<div class="dn-avo"><div>' + avo + '</div></div><div class="dn-gente"><div><span class="dn-corda"></span>' + gente + '</div></div><div class="dn-bastao"></div>' +
-      '<div class="dn-queda"><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt="" onload="this.closest(\'.dn-cena\').classList.add(\'viva\')" onerror="this.onload()"></i></div></div>' +
-      '<div class="dn-po">' + po + '</div><div class="dn-super"><div>' + heroi + '</div></div></div>';
+    function pt(cl, x){ return '<div class="dn-pt ' + cl + '">' + x + '</div>'; }
+    esperaCena();
+    return '<div class="dn-cena" role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
+      pt('dn-sai', p('vuelo-3', 6.85, 7.35)) + pt('dn-cruza', p('vuelo-1', 7.3, 7.8)) +
+      '<div class="dn-pe dn-sombra"></div><div class="dn-queda"><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>' +
+      '<svg class="dn-laco" viewBox="0 0 60 40"><g stroke="#3a2616" stroke-width="6.5"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g><g stroke="#cda36b" stroke-width="3.6"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g></svg></div>' +
+      '<div class="dn-entra">' + pt('dn-avo', '<div class="dn-pe" style="left:-4em;top:-.8em;width:9em"></div><div class="dn-passo">' + p('senor-1') + p('senor-2') + '</div>' + p('senor-3', 2.55, 4.5) + '<div class="dn-olha">' + p('senor-4', 4.5) + '</div>') + '</div>' +
+      pt('dn-baston', p('baston', 4.5)) +
+      pt('dn-gente', '<div class="dn-pendulo"><div class="dn-forca">' + p('familia-1', 0, 2.05) + p('familia-1', 4.6, 5.62) + '</div>' + p('familia-2', 2.05, 3) + p('familia-3', 3, 4.6) + p('familia-4', 5.62) + '<span class="dn-corda" style="left:0;top:-60em;height:50em"></span>' +
+        '<svg class="dn-assobio" viewBox="0 0 30 40"><path style="animation-delay:2.15s" d="M22 12q-6 8 0 16"/><path style="animation-delay:2.25s" d="M14 7q-9 13 0 26"/><path style="animation-delay:2.35s" d="M6 2q-12 18 0 36"/></svg>' +
+        '<svg class="dn-riscos" viewBox="0 0 80 80"><path d="M14 4v30M26 12v44M38 0v26M50 10v50M62 2v34M70 18v28"/></svg></div>') +
+      '<div class="dn-po" style="background-image:url(' + esc(U) + 'polvo.webp)"></div>' +
+      pt('dn-pirueta', p('vuelo-2', 7.77, 8.15)) +
+      pt('dn-galan', '<div class="dn-flutua">' + p('galan-1', 8.15, 9.2) + p('galan-2', 9.2, 10.1) + p('galan-3', 10.1) + '<svg class="dn-brilho" viewBox="-10 -10 20 20"><path d="M0-10L2-2 10 0 2 2 0 10-2 2-10 0-2-2z"/></svg></div>') + '</div></div>';
   }
+  // Começa quando todas as poses chegaram (ou em 6 s). A seta se risca no fim da cena; no celular, ao chegar ao botão.
+  function esperaCena(){
+    var t = setInterval(function(){
+      var e = document.querySelector('.dn-cena'); if (!e) return; clearInterval(t);
+      var cta = document.querySelector('.dn-cta');
+      var poeira = new Image(); poeira.src = e.querySelector('.dn-po').style.backgroundImage.slice(5, -2);
+      function risca(){ if (cta) cta.classList.add('risca'); }
+      var prontas = Promise.all([].map.call([].slice.call(e.querySelectorAll('img')).concat(poeira), function(i){ return i.decode ? i.decode().catch(function(){}) : 0; }));
+      Promise.race([prontas, new Promise(function(ok){ setTimeout(ok, 6000); })]).then(function(){
+        e.classList.add('viva');
+        if (window.innerWidth >= 1000 || !window.IntersectionObserver) return setTimeout(risca, 10300);
+        new IntersectionObserver(function(v, o){ if (v[0].isIntersecting) { o.disconnect(); risca(); } }, { threshold: .6 }).observe(cta.querySelector('a'));
+      });
+    }, 40);
+  }
+
   // 1ª dobra no formato da página DONE (`heroi.modelo:'done'` no banco): cena animada com a capa do livro, dois títulos,
   // botão de duas linhas, 4 checks e a seta. *amarelo* e __sublinhado à mão__ no texto.
   function heroiDone(c){
