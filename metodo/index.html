@@ -115,6 +115,8 @@ p:last-child{margin-bottom:0}
 .heroi-leitura .h-b h2{font-size:clamp(20px,1.8vw,25px); line-height:1.35;
   color:var(--saude); text-transform:none}
 .h-img-desk{display:none}
+.gancho{font-family:Montserrat,sans-serif; font-size:16.5px; line-height:1.5; margin-top:26px; padding-top:22px; border-top:1px solid rgba(218,184,115,.35)}
+.gancho strong{color:var(--saude)}
 .citacao{display:flex; gap:16px; align-items:center; margin-top:24px; text-align:left}
 .citacao img{width:74px; height:74px; border-radius:50%; object-fit:cover; flex:none;
   border:2px solid var(--saude)}
@@ -1360,6 +1362,8 @@ h2 .lin{white-space:nowrap}
                 .replace(/\*([^*]+)\*/g, '<b>$1</b>') +
               (c.citacao.assina ? '<span class="assina">' + esc(c.citacao.assina) + '</span>' : '') +
               '</p></div>' : '') +
+          // `gancho`: uma fascination logo abaixo da frase do autor, para a pessoa seguir lendo.
+          (c.gancho ? '<p class="gancho">' + formato(c.gancho) + '</p>' : '') +
         '</div>' +
         (c.imagem ? '<div class="h-img h-img-desk"><img src="' + esc(c.imagem) +
                     '" alt="" width="573" height="860" loading="lazy"></div>' : ''),
