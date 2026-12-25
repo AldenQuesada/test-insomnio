@@ -812,7 +812,7 @@ h2 .lin{white-space:nowrap}
   // Página de outra vitrine (?q=insonia-vcs = Vivir con Salud): mesmo código, conteúdo e
   // checkout da linha própria no banco. Só aceita variação do produto desta pasta.
   // ?q=menopausia = página de venta de otro libro: mismo molde, contenido en su propia línea.
-  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?)$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
+  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?)$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
   var ES_INSONIA = SLUG.indexOf('insonia') === 0;
 
   // Checkout da Hotmart leva a origem da visita (utm da chegada) em src e sck,
