@@ -784,7 +784,10 @@ h2 .lin{white-space:nowrap}
 .aviso-checkout :focus-visible{outline:3px solid var(--saude);outline-offset:4px}
 
 /* Reserve image geometry before lazy downloads complete. */
-.ap-pain-img{aspect-ratio:3/2;object-fit:cover}.ap-content-row img{aspect-ratio:auto}.ap-bonus-inner img{aspect-ratio:4/5;object-fit:contain}.ap-books img{aspect-ratio:2/3}.ap-author .autor-foto img{aspect-ratio:2/3}
+.ap-pain-img{aspect-ratio:3/2;object-fit:cover}
+/* `imagem_inteira`: a foto aparece completa e os pensamentos ficam abaixo dela, sem cobrir */
+.ap-pain-inteira .ap-pain-img{aspect-ratio:auto;height:auto}.ap-pain-inteira .ap-thoughts{margin:22px 0 0}
+.ap-content-row img{aspect-ratio:auto}.ap-bonus-inner img{aspect-ratio:4/5;object-fit:contain}.ap-books img{aspect-ratio:2/3}.ap-author .autor-foto img{aspect-ratio:2/3}
 
 </style>
 
@@ -1434,7 +1437,7 @@ h2 .lin{white-space:nowrap}
       if(!c.titulo) return '';
       var pensamentos=c.pensamentos||[];
       return secao('<h2>'+formato(c.titulo)+'</h2>'+paragrafos(c.introducao,'ap-intro')+
-        '<div class="ap-pain-scene">'+(c.imagem?'<img class="ap-pain-img" src="'+esc(c.imagem)+'" alt="'+esc(c.imagem_alt||'')+'" loading="lazy">':'')+
+        '<div class="ap-pain-scene'+(c.imagem_inteira===true?' ap-pain-inteira':'')+'">'+(c.imagem?'<img class="ap-pain-img" src="'+esc(c.imagem)+'" alt="'+esc(c.imagem_alt||'')+'" loading="lazy">':'')+
         '<div class="ap-thoughts">'+pensamentos.map(function(x){return '<div class="ap-thought">'+formato(x)+'</div>';}).join('')+'</div></div>'+
         '<div class="ap-pain-copy">'+paragrafos(c.texto)+(c.pergunta_titulo?'<h3>'+formato(c.pergunta_titulo)+'</h3>':'')+paragrafos(c.pergunta)+paragrafos(c.fecho,'ap-bridge')+'</div>','leitura ap-pain');
     },
