@@ -746,6 +746,19 @@ h2 .lin{white-space:nowrap}
 .folheto .pagina.pg-d::after{left:0;background:linear-gradient(to right,rgba(0,0,0,.30),rgba(0,0,0,.08) 30%,rgba(0,0,0,0))}
 
 /* ── oferta com 2 imagens: livro grande e bônus ao lado, os dois inteiros ── */
+.ap-offer.ap-offer-solo{grid-template-columns:minmax(0,560px);justify-content:center}
+.ap-linha{list-style:none;max-width:620px;margin:44px auto 0;text-align:left}
+.ap-linha li{position:relative;padding:0 0 44px 46px}
+.ap-linha li:last-child{padding-bottom:0}
+.ap-linha li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--saude);box-shadow:0 0 0 6px rgba(216,184,121,.2)}
+.ap-linha li::after{content:"";position:absolute;left:10px;top:31px;bottom:3px;width:2px;background:rgba(216,184,121,.45)}
+.ap-linha li:last-child::after{display:none}
+.ap-linha .ap-linha-marco{font:700 15px/1.8 Montserrat,sans-serif;letter-spacing:.09em;color:var(--saude);margin:0 0 6px}
+.ap-linha h3{font:700 21px/1.35 Montserrat,sans-serif;margin:0 0 10px}
+.ap-linha p{font-size:17px;line-height:1.6;margin:0}
+.ap-check-list li:has(.ap-sub){flex-wrap:wrap}.ap-check-list li:has(.ap-sub)>span:not(.ap-icon){flex:1;min-width:0;font-size:20px;font-weight:600}.ap-check-list>li:has(.ap-sub)+li{margin-top:16px}
+.ap-sub{list-style:none;flex:0 0 100%;display:grid;gap:14px;margin:4px 0 6px;padding:0 0 0 18px;border-left:2px solid rgba(216,184,121,.45)}
+.ap-check-list .ap-sub strong{color:var(--clareza)}.ap-check-list .ap-sub li{display:block;font-size:17px;line-height:1.55;padding:0;border:0;background:none}
 .ap-books.ap-books-2{grid-template-columns:1.15fr 1fr;align-items:end;gap:0}
 .ap-books.ap-books-2 .ap-book-0{grid-column:1;width:100%;max-height:none;margin:0;filter:drop-shadow(0 18px 22px #0007)}
 .ap-books.ap-books-2 .ap-book-1{grid-column:2;width:118%;max-height:none;margin:0 0 0 -18%;z-index:1;filter:drop-shadow(0 14px 18px #0008)}
@@ -1299,8 +1312,8 @@ h2 .lin{white-space:nowrap}
   }
   function approvalOffer(c,T){
     var p=T.preco||{}, imgs=c.imagens||(T.resumo||{}).imagens||[], trust=c.confianza||(T.resumo||{}).confianza||[];
-    return '<div class="ap-offer">'+
-      '<div class="ap-books'+(imgs.length===2?' ap-books-2':'')+'">'+imgs.map(function(u,i){return '<img src="'+esc(u)+'" alt="" loading="lazy" class="ap-book ap-book-'+i+'">';}).join('')+'</div>'+
+    return '<div class="ap-offer'+(imgs.length?'':' ap-offer-solo')+'">'+
+      (!imgs.length?'':'<div class="ap-books'+(imgs.length===2?' ap-books-2':'')+'">'+imgs.map(function(u,i){return '<img src="'+esc(u)+'" alt="" loading="lazy" class="ap-book ap-book-'+i+'">';}).join('')+'</div>')+
       '<div class="ap-price"><p class="ap-label">'+formato(p.rotulo_por||'')+'</p><div class="ap-amount"><small>'+esc(p.moeda||'')+'</small> '+esc(p.por||'')+'</div>'+paragrafos(p.apoio,'ap-payment')+
       botao(c.botao||T.resumo.botao)+'<ul class="ap-trust">'+trust.map(function(x){return '<li>'+approvalIcon('check')+'<span>'+formato(x)+'</span></li>';}).join('')+'</ul></div></div>';
   }
@@ -1525,7 +1538,9 @@ h2 .lin{white-space:nowrap}
       // explicação. Explicar o que fazer é trabalho; a lista é o resultado.
       // `descubre` {titulo, itens} no banco = fascinations (curiosidade com a página do livro) logo abaixo dos benefícios.
       function listaCheck(l){return '<ul class="ap-check-list">'+l.map(function(x){
-        return '<li>'+approvalIcon('check')+'<span>'+formato(typeof x==='string'?x:(x.titulo||''))+'</span></li>';
+        return '<li>'+approvalIcon('check')+'<span>'+formato(typeof x==='string'?x:(x.titulo||''))+'</span>'+
+          // `descubre` dentro do item = as fascinations daquele benefício, juntas numa lista só.
+          (x&&x.descubre&&x.descubre.length?'<ul class="ap-sub">'+x.descubre.map(function(y){return '<li>'+formato(y)+'</li>';}).join('')+'</ul>':'')+'</li>';
       }).join('')+'</ul>';}
       var d=c.descubre||{};
       if(c.lista===true)return secao('<h2>'+titulo(c.titulo||'')+'</h2>'+listaCheck(it)+
@@ -1685,7 +1700,15 @@ h2 .lin{white-space:nowrap}
   // "Cómo funciona" usa o mesmo desenho de passos numerados da entrega, porque
   // é a mesma figura: uma sequência com começo, meio e fim. Bloco novo com
   // desenho próprio seria uma segunda maneira de mostrar a mesma coisa.
-  BLOCOS.como_funciona = BLOCOS.acesso;
+  // `linha_tempo:true` no banco troca os cartões por uma linha do tempo vertical;
+  // cada passo leva `marco` (DÍA 1, SEMANA 12). Sem a opção, nada muda.
+  BLOCOS.como_funciona = function(c,T){
+    var it=c.itens||[];
+    if(c.linha_tempo!==true||!c.titulo)return BLOCOS.acesso(c,T);
+    return secao('<h2>'+titulo(c.titulo)+'</h2><div class="ap-section-intro">'+paragrafos(c.texto)+'</div><ol class="ap-linha">'+it.map(function(x){
+      return '<li>'+(x.marco?'<p class="ap-linha-marco">'+formato(x.marco)+'</p>':'')+'<h3>'+formato(x.titulo||'')+'</h3>'+paragrafos(x.texto)+'</li>';
+    }).join('')+'</ol>','leitura ap-linha-section');
+  };
 
   // Abertura falando do caso dela, quando o quiz mandou os dados.
   function saudacao(){
