@@ -1516,9 +1516,13 @@ h2 .lin{white-space:nowrap}
       var it=c.itens||[]; if(!it.length)return '';
       // `lista`: só o ganho, uma linha por benefício, sem cartão nem
       // explicação. Explicar o que fazer é trabalho; a lista é o resultado.
-      if(c.lista===true)return secao('<h2>'+titulo(c.titulo||'')+'</h2><ul class="ap-check-list">'+it.map(function(x){
+      // `descubre` {titulo, itens} no banco = fascinations (curiosidade com a página do livro) logo abaixo dos benefícios.
+      function listaCheck(l){return '<ul class="ap-check-list">'+l.map(function(x){
         return '<li>'+approvalIcon('check')+'<span>'+formato(typeof x==='string'?x:(x.titulo||''))+'</span></li>';
-      }).join('')+'</ul>','leitura ap-check-section');
+      }).join('')+'</ul>';}
+      var d=c.descubre||{};
+      if(c.lista===true)return secao('<h2>'+titulo(c.titulo||'')+'</h2>'+listaCheck(it)+
+        ((d.itens||[]).length?'<h2 style="margin-top:56px">'+titulo(d.titulo||'')+'</h2>'+listaCheck(d.itens):''),'leitura ap-check-section');
       return secao('<h2>'+formato(c.titulo||'')+'</h2><div class="ap-benefits">'+it.map(function(x){
         if(typeof x==='string')return '<article class="ap-benefit">'+approvalIcon('check')+'<div>'+paragrafos(x)+'</div></article>';
         return '<article class="ap-benefit">'+approvalIcon('check')+'<div><h3>'+formato(x.titulo||'')+'</h3>'+paragrafos(x.texto)+'</div></article>';
