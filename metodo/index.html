@@ -803,6 +803,17 @@ h2 .lin{white-space:nowrap}
     if (!alvo) return;
     ev.preventDefault();
     alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // As imagens carregam durante a descida e empurram o bloco: confere e corrige até parar nele.
+    // Se a pessoa tocar na tela ou rolar, a correção desiste.
+    var parou = false, antes = null, n = 0;
+    function desiste(){ parou = true; }
+    ['touchstart', 'wheel', 'keydown'].forEach(function(e){ window.addEventListener(e, desiste, { once: true, passive: true }); });
+    var t = setInterval(function(){
+      var topo = Math.round(alvo.getBoundingClientRect().top);
+      if (parou || ++n > 20) return clearInterval(t);
+      if (topo === antes && Math.abs(topo) > 8) alvo.scrollIntoView({ block: 'start' });
+      antes = topo;
+    }, 250);
   });
 </script>
 <script>
