@@ -1203,6 +1203,14 @@ h2 .lin{white-space:nowrap}
                    '</span><span class="le-fita" aria-hidden="true">' + fita + '</span></div>';
     el.hidden = false;
     document.body.classList.add('com-letreiro');
+    // Cada cópia precisa cobrir a tela inteira; senão, no computador, a fita acaba no meio.
+    function cobre(){
+      var fs = el.querySelectorAll('.le-fita'), uma = el.dataset.uma || (el.dataset.uma = fs[0].innerHTML), n = 1;
+      fs[0].innerHTML = uma;
+      n = Math.max(1, Math.ceil((window.innerWidth + 40) / (fs[0].getBoundingClientRect().width || window.innerWidth)));
+      [].forEach.call(fs, function(f){ f.innerHTML = new Array(n + 1).join(uma); });
+      largura = 0;
+    }
 
     // O texto anda pelo próprio código, quadro a quadro, e não por animação
     // de CSS. A animação de CSS se comporta diferente no motor do iPhone (que
@@ -1222,6 +1230,8 @@ h2 .lin{white-space:nowrap}
     el.addEventListener('click', function(){ pausado = !pausado; });
 
     var x = 0, antes = 0, largura = 0;
+    cobre(); window.addEventListener('resize', cobre);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cobre);
     function passo(t){
       if (!largura) largura = fita.getBoundingClientRect().width;
       if (antes && largura && !pausado) {
