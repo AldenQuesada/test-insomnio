@@ -759,7 +759,8 @@ h2 .lin{white-space:nowrap}
 .ap-linha .ap-linha-marco{font:700 15px/1.8 Montserrat,sans-serif;letter-spacing:.09em;color:var(--saude);margin:0 0 6px}
 .ap-linha h3{font:700 21px/1.35 Montserrat,sans-serif;margin:0 0 10px}
 .ap-linha p{font-size:17px;line-height:1.6;margin:0}
-.ap-check-list li:has(.ap-sub){flex-wrap:wrap}.ap-check-list li:has(.ap-sub)>span:not(.ap-icon){flex:1;min-width:0;font-size:20px;font-weight:600}.ap-check-list>li:has(.ap-sub)+li{margin-top:16px}
+.ap-check-list li:has(.ap-sub){flex-wrap:wrap}.ap-check-list li:has(.ap-sub)>span:not(.ap-icon){flex:1;min-width:0}.ap-check-list:has(.ap-sub)>li>span:not(.ap-icon){font-size:20px;font-weight:600}
+.ap-benefit .ap-sub{margin:18px 0 0}.ap-benefit .ap-sub li{font:400 16.5px/1.5 Montserrat,sans-serif;color:var(--noite)}.ap-benefit .ap-sub strong{font-size:inherit;color:var(--noite)}.ap-check-list>li:has(.ap-sub)+li{margin-top:16px}
 .ap-sub{list-style:none;flex:0 0 100%;display:grid;gap:14px;margin:4px 0 6px;padding:0 0 0 18px;border-left:2px solid rgba(216,184,121,.45)}
 .ap-check-list .ap-sub strong{color:var(--clareza)}.ap-check-list .ap-sub li{display:block;font-size:17px;line-height:1.55;padding:0;border:0;background:none}
 .ap-books.ap-books-2{grid-template-columns:1.15fr 1fr;align-items:end;gap:0}
@@ -1542,17 +1543,18 @@ h2 .lin{white-space:nowrap}
       // `lista`: só o ganho, uma linha por benefício, sem cartão nem
       // explicação. Explicar o que fazer é trabalho; a lista é o resultado.
       // `descubre` {titulo, itens} no banco = fascinations (curiosidade com a página do livro) logo abaixo dos benefícios.
+      function sub(x){return x&&x.descubre&&x.descubre.length?'<ul class="ap-sub">'+x.descubre.map(function(y){return '<li>'+formato(y)+'</li>';}).join('')+'</ul>':'';}
       function listaCheck(l){return '<ul class="ap-check-list">'+l.map(function(x){
         return '<li>'+approvalIcon('check')+'<span>'+formato(typeof x==='string'?x:(x.titulo||''))+'</span>'+
           // `descubre` dentro do item = as fascinations daquele benefício, juntas numa lista só.
-          (x&&x.descubre&&x.descubre.length?'<ul class="ap-sub">'+x.descubre.map(function(y){return '<li>'+formato(y)+'</li>';}).join('')+'</ul>':'')+'</li>';
+          sub(x)+'</li>';
       }).join('')+'</ul>';}
       var d=c.descubre||{};
       if(c.lista===true)return secao('<h2>'+titulo(c.titulo||'')+'</h2>'+listaCheck(it)+
         ((d.itens||[]).length?'<h2 style="margin-top:56px">'+titulo(d.titulo||'')+'</h2>'+listaCheck(d.itens):''),'leitura ap-check-section');
       return secao('<h2>'+formato(c.titulo||'')+'</h2><div class="ap-benefits">'+it.map(function(x){
         if(typeof x==='string')return '<article class="ap-benefit">'+approvalIcon('check')+'<div>'+paragrafos(x)+'</div></article>';
-        return '<article class="ap-benefit">'+approvalIcon('check')+'<div><h3>'+formato(x.titulo||'')+'</h3>'+paragrafos(x.texto)+'</div></article>';
+        return '<article class="ap-benefit">'+approvalIcon('check')+'<div><h3>'+formato(x.titulo||'')+'</h3>'+paragrafos(x.texto)+sub(x)+'</div></article>';
       }).join('')+'</div>','leitura ap-benefit-section');
     },
 
