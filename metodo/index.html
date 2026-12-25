@@ -365,6 +365,7 @@ ul.itens li .marca svg{width:12px; height:12px; color:var(--noite)}
   .barra-txt{font-family:Montserrat,sans-serif; font-size:12px; line-height:1.32;
     color:var(--clareza); margin:0}
   .barra-txt b{color:var(--saude); font-weight:800}
+  .barra-apoio strong{color:var(--saude); font-weight:800}
   .barra-apoio{font-family:Montserrat,sans-serif; font-size:11.5px;
     line-height:1.35; color:var(--apoio); margin:4px 0 0; overflow-wrap:anywhere}
   /* Menor que antes para caber ao LADO do rótulo. Empilhado, o relógio
@@ -706,6 +707,8 @@ details p{margin-top:11px; font-size:15.5px}
 .ap-check-list li{display:flex;align-items:flex-start;gap:14px;font:400 18px/1.45 Montserrat,sans-serif;color:var(--clareza)}
 .desc-linha{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;max-width:100%}
 .desc-preco{white-space:nowrap}
+@media(max-width:350px){.cta-preco .desc-linha{flex-wrap:wrap}}
+.ap-ancla{font:500 18px/1.4 Montserrat,sans-serif;margin:8px 0 4px;color:var(--clareza)}.ap-ancla s{opacity:.7}
 .desc-selo{flex:none;display:inline-block;max-width:96px;padding:5px 9px;border-radius:8px;background:#2fd47a;color:#0c1426;
   font:800 11px/1.2 Montserrat,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-align:center;white-space:normal}
 .ap-total .desc-linha{justify-content:flex-start}
@@ -1145,7 +1148,7 @@ h2 .lin{white-space:nowrap}
     var el = document.createElement('div');
     el.className = 'barra';
     el.innerHTML = '<div class="barra-esq"><p class="barra-txt">' + txt + '</p>' +
-      (c.apoio ? '<p class="barra-apoio">' + formato(c.apoio) + '</p>' : '') +
+      (c.apoio ? '<p class="barra-apoio">' + precoTexto(c.apoio) + '</p>' : '') +
       // A barra tem o próprio rótulo de tempo. Usar o do contador da página
       // obrigaria a mudar os dois juntos, e aqui o espaço é de uma linha.
       (contar ? '<div class="barra-tempo"><p class="barra-rel-label">'+esc(c.rotulo_tempo || (T.contador||{}).titulo || '')+'</p><p class="barra-rel" id="barra-rel">--:--</p></div>' : '') + '</div>' +
@@ -1314,7 +1317,9 @@ h2 .lin{white-space:nowrap}
     var p=T.preco||{}, imgs=c.imagens||(T.resumo||{}).imagens||[], trust=c.confianza||(T.resumo||{}).confianza||[];
     return '<div class="ap-offer'+(imgs.length?'':' ap-offer-solo')+'">'+
       (!imgs.length?'':'<div class="ap-books'+(imgs.length===2?' ap-books-2':'')+'">'+imgs.map(function(u,i){return '<img src="'+esc(u)+'" alt="" loading="lazy" class="ap-book ap-book-'+i+'">';}).join('')+'</div>')+
-      '<div class="ap-price"><p class="ap-label">'+formato(p.rotulo_por||'')+'</p><div class="ap-amount"><small>'+esc(p.moeda||'')+'</small> '+esc(p.por||'')+'</div>'+paragrafos(p.apoio,'ap-payment')+
+      '<div class="ap-price"><p class="ap-label">'+formato(p.rotulo_por||'')+'</p>'+
+      // `ancla` no preço (banco, ex. «De %de% por\n%pct% OFF»): o riscado e o selo logo acima do número grande.
+      (p.ancla?'<p class="ap-ancla">'+precoTexto(p.ancla)+'</p>':'')+'<div class="ap-amount"><small>'+esc(p.moeda||'')+'</small> '+esc(p.por||'')+'</div>'+paragrafos(p.apoio,'ap-payment')+
       botao(c.botao||T.resumo.botao)+'<ul class="ap-trust">'+trust.map(function(x){return '<li>'+approvalIcon('check')+'<span>'+formato(x)+'</span></li>';}).join('')+'</ul></div></div>';
   }
 
