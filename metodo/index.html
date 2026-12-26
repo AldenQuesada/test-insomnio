@@ -830,7 +830,7 @@ a.cta{text-wrap:balance}
 #pagina > section.faixa.dq.dq{background:#fff;color:#000;border-top:0;padding:60px 15px 52px;font-family:Poppins,sans-serif;text-align:center}
 .dq-in{max-width:1028px;margin:0 auto;position:relative}
 .dq h2,.dq h3{font-family:Poppins,sans-serif;font-weight:700;color:#000;margin:0;max-width:none;text-transform:none}
-.dq h2{font-size:clamp(33px,10.4vw,40.6px);line-height:1.2;letter-spacing:-.015em}.dq h2 em{font-style:normal;color:#0b57c9;white-space:nowrap}
+.dq h2{font-size:clamp(33px,10.4vw,40.6px);line-height:1.2;letter-spacing:-.015em}.dq h2 em{font-style:normal;color:#0b57c9;white-space:nowrap}.dq h2.dq-largo em{white-space:normal}
 .dq h3{font-size:clamp(25px,7.63vw,29.75px);line-height:1.4;letter-spacing:-.015em;margin-top:5px}
 .dq p{font:400 15.75px/1.6 Poppins,sans-serif;letter-spacing:.015em;color:#000;margin:0 0 17px;max-width:none}
 .dq p u{text-underline-offset:.12em}
@@ -845,7 +845,7 @@ a.cta{text-wrap:balance}
 .dq-fila img{display:block;width:100%;max-width:310px;height:auto;margin:0 auto;border-radius:0;box-shadow:none}
 .dq-lazo,.dq .so-pc{display:none}
 @media(min-width:1000px){
-  .dq h2{font-size:min(59px,4.6vw)}.dq h3{font-size:34px}.dq p{font-size:18px;margin-bottom:20px}
+  .dq h2{font-size:min(59px,4.6vw)}.dq h2.dq-largo{font-size:min(50px,4.6vw)}.dq h3{font-size:34px}.dq p{font-size:18px;margin-bottom:20px}
   .dq-antes,.dq-despues{text-align:left}.dq-antes{margin-top:39px}.dq-despues{max-width:900px;margin-top:40px}
   .dq-falso{flex-direction:row;gap:6px;margin:40px 0 44px -4px}.dq-falso h3{flex:0 1 auto}
   .dq-fila{display:grid;grid-template-columns:1fr 316px 1fr;gap:46px;align-items:center;padding:0 60px 0 97px}
@@ -1153,7 +1153,7 @@ h2 .lin{white-space:nowrap}
     function lista(l){ return '<ul>' + (l || []).map(function(x){ return '<li><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25"/><path d="M14 21l9 10L42 8"/></svg>' + t(x) + '</li>'; }).join('') + '</ul>'; }
     var lazo = '<svg class="dq-lazo" viewBox="0 0 162 176" aria-hidden="true"><g filter="url(#dq-tiza)" fill="none" stroke="#5aaeff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5C-4 20 6 84 44 98c30 10 54-14 46-34-10-24-46-10-50 26-5 44 44 72 112 56"/><path d="M122 134l32 12-26 26"/></g></svg>';
     return '<section class="faixa dq"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dq-tiza" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>' +
-      '<div class="dq-in">' + lazo + lazo + '<h2>' + t(c.titulo) + '</h2><h3>' + t(c.subtitulo) + '</h3>' + ps(c.antes, 'dq-antes') +
+      '<div class="dq-in">' + lazo + lazo + '<h2' + (c.titulo_largo ? ' class="dq-largo"' : '') + '>' + t(c.titulo) + '</h2><h3>' + t(c.subtitulo) + '</h3>' + ps(c.antes, 'dq-antes') +
       '<div class="dq-falso"><div class="dq-sello"><svg viewBox="0 0 180 91" aria-hidden="true"><g filter="url(#dq-tiza)" fill="none" stroke="#ee1c25" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M22 19L158 11 5 30 172 23 14 38 160 33 26 46 176 41 10 53 166 50 30 61 174 58 18 69 158 67 24 78 134 77"/></g></svg><span>' + esc(c.sello || '') + '</span></div><h3>' + t(c.falso) + '</h3></div>' +
       '<div class="dq-fila">' + lista(c.izquierda) + lista(c.derecha) + (c.imagen ? '<img src="' + esc(c.imagen) + '" alt="' + esc(c.imagen_alt || '') + '" width="643" height="855" loading="lazy">' : '') + '</div>' +
       ps(c.despues, 'dq-despues') + '</div></section>';
