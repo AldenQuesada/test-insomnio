@@ -910,6 +910,21 @@ a.cta{text-wrap:balance}
   .da-cora{width:62px;height:62px}.da-cora:nth-of-type(2){left:-112px;top:40px}.da-cora:nth-of-type(3){right:-92px;top:96px}.da-cora:nth-of-type(4){left:-88px;bottom:34px}.da-cora:nth-of-type(5){right:-124px;bottom:20px}
 }
 @media(min-width:1000px) and (max-width:1140px){.da-linea{margin-right:26px}.da-prueba{max-width:640px}}
+/* ── Relato en el formato DONE: piezas en orden (texto, títulos, listas, dibujo al lado); cualquier bloque con `modelo: relato` ── */
+#pagina > section.faixa.dq.dr{padding:0 15px 34px;display:flow-root}
+#pagina > section.faixa.dq{box-shadow:0 1px 0 #fff}
+.dr h2{font-size:clamp(32px,10.05vw,39.2px);margin:46px 0 42px}.dr h2 u{text-decoration-thickness:.07em;text-underline-offset:.12em}
+.dr p{margin-bottom:35px}.dr b{font-weight:700;color:#000}
+.dr ul{list-style:none;margin:0 0 35px;padding:0;display:grid;letter-spacing:.015em;color:#000}
+.dr-no{gap:7px;justify-items:center}.dr-no li{display:flex;align-items:center;text-align:left;gap:15px;font:500 15.75px/1.6 Poppins,sans-serif}.dr-no svg{flex:none;width:28px;height:30px;fill:none;stroke:#de4725;stroke-width:1.8;stroke-linecap:round}.dr-no strong{font-weight:700;color:#de4725}
+.dr-si{gap:14px;text-align:left}.dr-si li{display:flex;align-items:flex-start;gap:14px;font:400 15.75px/1.6 Poppins,sans-serif}.dr-si svg{flex:none;width:26px;height:26px;margin-top:0;fill:none;stroke:#3b7de0;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.dr-lado>img{display:block;width:100%;max-width:360px;max-height:400px;object-fit:contain;margin:0 auto 38px;border-radius:0;box-shadow:none}
+@media(min-width:1000px){
+  .dr .dq-in{text-align:left}.dr h2{font-size:50px;margin:50px 0 45px;text-align:center}.dr p{line-height:1.6;margin-bottom:40px}.dr ul{margin-bottom:40px}
+  .dr-no{justify-items:start}.dr-no li,.dr-si li{font-size:18px}.dr-no li{line-height:1.55}.dr-si li{gap:16px}
+  .dr-lado{display:grid;align-items:center}.dr-lado.dr-der{grid-template-columns:minmax(0,1fr) 290px;column-gap:58px;padding-right:16px}.dr-lado.dr-izq{grid-template-columns:436px minmax(0,1fr);column-gap:80px;margin-bottom:40px}
+  .dr-lado>img{max-width:none;margin:0}.dr-lado.dr-izq ul{margin:0}
+}
 @media(max-width:350px){.cta-preco .desc-linha{flex-wrap:wrap}.barra .barra-btn{flex:none;max-width:none;padding:11px 9px;font-size:10px}}
 .ap-ancla{font:500 18px/1.4 Montserrat,sans-serif;margin:8px 0 4px;color:var(--clareza)}.ap-ancla s{opacity:.7}
 .desc-selo{flex:none;display:inline-block;max-width:96px;padding:5px 9px;border-radius:8px;background:#2fd47a;color:#0c1426;
@@ -1256,6 +1271,20 @@ h2 .lin{white-space:nowrap}
       (n.grande ? '<h3 class="da-num">' + t(n.texto) + ' <b>' + t(n.grande) + '<svg viewBox="0 0 460 16" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#da-tiza)" d="M4 11C120 4 330 3 456 7" fill="none" stroke="#5b9bf0" stroke-width="6" stroke-linecap="round"/></svg></b></h3>' : '') +
       (n.imagen ? '<div class="da-prueba">' + (n.nota ? '<span class="da-nota">' + esc(n.nota) + '</span>' : '') + '<svg class="da-fle" viewBox="0 0 190 88" aria-hidden="true"><path filter="url(#da-tiza)" d="M172 22C120-14 40 6 14 74M4 54l10 22 20-14"/></svg>' + img(n.imagen, n.alt) + cora + cora + cora + cora + '</div>' : '') +
       '<div class="da-cierre">' + ps(c.cierre) + '</div></div></section>';
+  }
+
+  // Relato en el formato DONE: `piezas` en orden. {p}, {h}, {no:[…]}, {si:[…]} o {lado:'derecha'|'izquierda', imagen, alt, piezas}. Sirve para cualquier bloque del banco con `modelo: 'relato'`.
+  function relato(c){
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    var no = '<svg viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2C6 2 1.500 8 1.500 15S7 28 14 28 26.500 22 26.500 15 21 2 14 2.500M8 8.500l12 13M20 8L8.500 21.500"/></svg>', si = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25"/><path d="M14 21l9 10L42 8"/></svg>';
+    function pinta(l){ return (l || []).map(function(x){
+      if (x.h) return '<h2>' + t(x.h) + '</h2>';
+      if (x.no) return '<ul class="dr-no">' + x.no.map(function(i){ return '<li>' + no + '<span><strong>NO</strong> ' + t(i) + '</span></li>'; }).join('') + '</ul>';
+      if (x.si) return '<ul class="dr-si">' + x.si.map(function(i){ return '<li>' + si + '<span>' + t(i) + '</span></li>'; }).join('') + '</ul>';
+      if (x.lado){ var im = x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : '', izq = x.lado === 'izquierda';
+        return '<div class="dr-lado ' + (izq ? 'dr-izq' : 'dr-der') + '">' + (izq ? im : '') + '<div>' + pinta(x.piezas) + '</div>' + (izq ? '' : im) + '</div>'; }
+      return x.p ? '<p>' + t(x.p) + '</p>' : ''; }).join(''); }
+    return (c.piezas || []).length ? '<section class="faixa dq dr"><div class="dq-in">' + pinta(c.piezas) + '</div></section>' : '';
   }
 
   document.addEventListener('click', function(ev){
@@ -2335,7 +2364,8 @@ h2 .lin{white-space:nowrap}
       // própria chave: a prova repetida do fim e o atalho, que mostra o preço.
       // Cada seção leva o nome do bloco: é o que o rastreio usa para dizer
       // em que ponto da página a pessoa parou.
-      if (BLOCOS[nome]) html += String(BLOCOS[nome](T[nome] || {}, T))
+      var pintor = (T[nome] || {}).modelo === 'relato' ? relato : BLOCOS[nome];
+      if (pintor) html += String(pintor(T[nome] || {}, T))
         .replace('<section ', '<section data-bloco="' + nome + '" ');
     });
     document.getElementById('pagina').innerHTML = html;
