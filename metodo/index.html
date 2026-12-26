@@ -826,6 +826,33 @@ a.cta{text-wrap:balance}
   .dn-cta a.cta b{font-size:29px}.heroi-done .dn-cta a.cta{font-size:20px}.dn-cta p{font-size:16px}
   .dn-checks{grid-template-columns:repeat(4,1fr);gap:24px;position:relative}.dn-checks li{font-size:17px;align-items:flex-start}
 }
+/* ── «¿De qué se trata?» en el formato DONE (bloque `que_es`) ── */
+#pagina > section.faixa.dq.dq{background:#fff;color:#000;border-top:0;padding:60px 15px 52px;font-family:Poppins,sans-serif;text-align:center}
+.dq-in{max-width:1028px;margin:0 auto;position:relative}
+.dq h2,.dq h3{font-family:Poppins,sans-serif;font-weight:700;color:#000;margin:0;max-width:none;text-transform:none}
+.dq h2{font-size:clamp(33px,10.4vw,40.6px);line-height:1.2;letter-spacing:-.015em}.dq h2 em{font-style:normal;color:#0b57c9;white-space:nowrap}
+.dq h3{font-size:clamp(25px,7.63vw,29.75px);line-height:1.4;letter-spacing:-.015em;margin-top:5px}
+.dq p{font:400 15.75px/1.6 Poppins,sans-serif;letter-spacing:.015em;color:#000;margin:0 0 17px;max-width:none}
+.dq p u{text-underline-offset:.12em}
+.dq-antes{margin-top:36px}.dq-despues{margin-top:35px}
+.dq-falso{display:flex;flex-direction:column-reverse;align-items:center;margin:34px 0 26px}
+.dq-falso h3{line-height:1.3;margin:0}
+.dq-sello{position:relative;flex:none;width:180px;height:91px;transform:rotate(-10deg);display:grid;place-items:center;font:400 30px/1 'Rock Salt',cursive;color:#fff}
+.dq-sello svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.dq-sello span{position:relative}
+.dq-fila ul{list-style:none;margin:0 0 35px;padding:0;display:grid;gap:22px;justify-items:center}
+.dq-fila li{display:flex;align-items:center;gap:14px;font:500 15.75px/1.6 Poppins,sans-serif;letter-spacing:.015em;color:#000}
+.dq-fila li svg{flex:none;width:26px;height:26px;fill:none;stroke:#3b7de0;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.dq-fila img{display:block;width:100%;max-width:310px;height:auto;margin:0 auto;border-radius:0;box-shadow:none}
+.dq-lazo,.dq .so-pc{display:none}
+@media(min-width:1000px){
+  .dq h2{font-size:min(59px,4.6vw)}.dq h3{font-size:34px}.dq p{font-size:18px;margin-bottom:20px}
+  .dq-antes,.dq-despues{text-align:left}.dq-antes{margin-top:39px}.dq-despues{max-width:900px;margin-top:40px}
+  .dq-falso{flex-direction:row;gap:6px;margin:40px 0 44px -4px}.dq-falso h3{flex:0 1 auto}
+  .dq-fila{display:grid;grid-template-columns:1fr 316px 1fr;gap:46px;align-items:center;padding:0 60px 0 97px}
+  .dq-fila ul{margin:0;gap:25px;justify-items:start}.dq-fila ul + ul{justify-self:end}.dq-fila img{grid-column:2;grid-row:1}.dq-fila ul:last-of-type{grid-column:3;grid-row:1}
+  .dq-fila li{font-size:18px;gap:16px}.dq .so-pc{display:inline}
+}
+@media(min-width:1260px){.dq-antes{margin-right:-40px}.dq-lazo{display:block;position:absolute;top:-28px;left:-82px;width:162px;height:176px;overflow:visible}.dq-lazo + .dq-lazo{left:auto;right:-82px;transform:scaleX(-1)}}
 @media(max-width:350px){.cta-preco .desc-linha{flex-wrap:wrap}.barra .barra-btn{flex:none;max-width:none;padding:11px 9px;font-size:10px}}
 .ap-ancla{font:500 18px/1.4 Montserrat,sans-serif;margin:8px 0 4px;color:var(--clareza)}.ap-ancla s{opacity:.7}
 .desc-selo{flex:none;display:inline-block;max-width:96px;padding:5px 9px;border-radius:8px;background:#2fd47a;color:#0c1426;
@@ -1103,7 +1130,7 @@ h2 .lin{white-space:nowrap}
   function heroiDone(c){
     if (!document.getElementById('fonte-poppins')) {
       var l = document.createElement('link'); l.id = 'fonte-poppins'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap'; document.head.appendChild(l);
+      l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Rock+Salt&display=swap'; document.head.appendChild(l);
     }
     function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/[^\s<>]+-[^\s<>]+-[^\s<>]+/g, '<span style="white-space:nowrap">$&</span>'); }
     var b = c.botao || {}, irA = b.ir_a && (T.ordem || []).indexOf(b.ir_a) >= 0 ? b.ir_a : '';
@@ -1117,6 +1144,21 @@ h2 .lin{white-space:nowrap}
       '<ul class="dn-checks">' + (c.checks || []).map(function(x){ return '<li>' + tique + '<span>' + t(x) + '</span></li>'; }).join('') + '</ul></div>' +
       '<button type="button" class="dn-seta" aria-label="' + esc(c.seta || '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg></button></section>';
   }
+  // «¿De qué se trata?» en el formato DONE: título con lazos, párrafos, sello de tiza, dos listas con el héroe al centro y cierre.
+  // Todo el texto y la imagen vienen de `que_es` en el banco. *azul*, __subrayado__ y «|» como salto de línea solo en computadora.
+  function queEs(c){
+    if (!c.titulo) return '';
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    function ps(l, cl){ return '<div class="' + cl + '">' + (l || []).map(function(x){ return '<p>' + t(x) + '</p>'; }).join('') + '</div>'; }
+    function lista(l){ return '<ul>' + (l || []).map(function(x){ return '<li><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25"/><path d="M14 21l9 10L42 8"/></svg>' + t(x) + '</li>'; }).join('') + '</ul>'; }
+    var lazo = '<svg class="dq-lazo" viewBox="0 0 162 176" aria-hidden="true"><g filter="url(#dq-tiza)" fill="none" stroke="#5aaeff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5C-4 20 6 84 44 98c30 10 54-14 46-34-10-24-46-10-50 26-5 44 44 72 112 56"/><path d="M122 134l32 12-26 26"/></g></svg>';
+    return '<section class="faixa dq"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dq-tiza" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>' +
+      '<div class="dq-in">' + lazo + lazo + '<h2>' + t(c.titulo) + '</h2><h3>' + t(c.subtitulo) + '</h3>' + ps(c.antes, 'dq-antes') +
+      '<div class="dq-falso"><div class="dq-sello"><svg viewBox="0 0 180 91" aria-hidden="true"><g filter="url(#dq-tiza)" fill="none" stroke="#ee1c25" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M22 19L158 11 5 30 172 23 14 38 160 33 26 46 176 41 10 53 166 50 30 61 174 58 18 69 158 67 24 78 134 77"/></g></svg><span>' + esc(c.sello || '') + '</span></div><h3>' + t(c.falso) + '</h3></div>' +
+      '<div class="dq-fila">' + lista(c.izquierda) + lista(c.derecha) + (c.imagen ? '<img src="' + esc(c.imagen) + '" alt="' + esc(c.imagen_alt || '') + '" width="643" height="855" loading="lazy">' : '') + '</div>' +
+      ps(c.despues, 'dq-despues') + '</div></section>';
+  }
+
   document.addEventListener('click', function(ev){
     var x = ev.target.closest && ev.target.closest('.dn-seta'); if (!x) return;
     window.scrollTo({ top: x.closest('section').getBoundingClientRect().bottom + window.scrollY, behavior: 'smooth' });
@@ -1553,6 +1595,7 @@ h2 .lin{white-space:nowrap}
   }
 
   var BLOCOS = {
+    que_es: queEs,
     heroi: function(c){
       if (c.modelo === 'done') return heroiDone(c);
       if (!c.titulo) return '';
