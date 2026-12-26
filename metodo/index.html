@@ -728,10 +728,10 @@ a.cta{text-wrap:balance}
 .dn-pe{position:absolute;height:1.3em;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
 /* casal */
 .dn-avo{left:11.2em;top:38.4em;animation:dn-anda 2.2s linear both,dn-some .14s 6.5s ease-in forwards}
-.dn-passo{animation:dn-passo .275s ease-in-out 8 alternate}
-.dn-passo .dn-p{animation:none}
-.dn-passo .dn-p:first-child{animation:dn-meio .55s steps(1) 4 both,dn-off .01s 2.55s forwards}
-.dn-passo .dn-p:last-child{animation:dn-meio2 .55s steps(1) 4 both}
+.dn-passo{animation:dn-passo .1833s ease-in-out 12 alternate}
+/* caminhada: tira de 8 quadros da mesma pose (animacion/caminata.py), 3 voltas de dois passos */
+.dn-passo .dn-p{animation:dn-off .01s 2.55s forwards}
+.dn-tira{position:absolute;inset:0;background-size:800% 100%;animation:dn-tira .733s steps(8) 3}
 .dn-olha{animation:dn-treme .16s 4.7s ease-in-out 11 alternate}
 .dn-baston{left:16.6em;top:35.4em;animation:dn-pula .75s 6.4s linear both}
 /* valentão: ri, cai, é arrastado e termina pendurado pelo pé, preso à corda da dupla */
@@ -771,9 +771,8 @@ a.cta{text-wrap:balance}
 @keyframes dn-pop{0%{transform:scale(1.07,.9)}55%{transform:scale(.97,1.04)}100%{transform:none}}
 @keyframes dn-tremor{0%,100%{transform:none}15%{transform:translateY(.7em)}35%{transform:translateY(-.5em)}55%{transform:translateY(.3em)}75%{transform:translateY(-.15em)}}
 @keyframes dn-anda{0%{transform:translateX(-18.5em)}100%{transform:none}}
-@keyframes dn-passo{0%{transform:none}100%{transform:translateY(-.45em) rotate(1.2deg)}}
-@keyframes dn-meio{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
-@keyframes dn-meio2{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes dn-passo{0%{transform:none}100%{transform:translateY(-.28em)}}
+@keyframes dn-tira{0%{background-position:0 0}100%{background-position:114.2857% 0}}
 @keyframes dn-treme{0%{transform:translateX(-.1em)}100%{transform:translateX(.1em)}}
 @keyframes dn-some{0%{opacity:1}100%{opacity:0;transform:translateX(-1em) scale(1.1,.7)}}
 @keyframes dn-ri{0%{transform:none}100%{transform:translateY(-.4em) rotate(-1.2deg)}}
@@ -1114,11 +1113,11 @@ h2 .lin{white-space:nowrap}
       '<div class="dn-pe dn-sombra"></div><div class="dn-queda"><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>' +
       '<svg class="dn-laco" viewBox="0 0 60 40"><g stroke="#3a2616" stroke-width="6.5"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g><g stroke="#cda36b" stroke-width="3.6"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g></svg></div>' +
       '<svg class="dn-chicote" viewBox="0 0 140 60"><g fill="none" stroke-linecap="round"><path stroke="#5d4226" stroke-width="3.4" d="M16 38C4 30 0 46 12 49s26-6 14-12c22 14 34 14 46 4s26 8 40-6 6-24-1-33"/><path stroke="#cda36b" stroke-width="2" d="M16 38C4 30 0 46 12 49s26-6 14-12c22 14 34 14 46 4s26 8 40-6 6-24-1-33"/></g></svg>' +
-      '<div class="dn-entra">' + pt('dn-avo', '<div class="dn-pe" style="left:-4.6em;top:-.8em;width:9.4em"></div><div class="dn-passo">' + p('pareja-1') + p('pareja-2') + '</div>' + p('pareja-3', 2.55, 4.9) + '<div class="dn-olha">' + p('pareja-4', 4.9) + '</div>') + '</div>' +
+      '<div class="dn-entra">' + pt('dn-avo', '<div class="dn-pe" style="left:-4.6em;top:-.8em;width:9.4em"></div><div class="dn-passo">' + p('pareja-paso').replace('<img src="', '<b class="dn-tira" style="background-image:url(').replace('" alt="">', ')"></b>') + '</div>' + p('pareja-3', 2.55, 4.9) + '<div class="dn-olha">' + p('pareja-4', 4.9) + '</div>') + '</div>' +
       pt('dn-mau', '<div class="dn-pe" style="left:-4.4em;top:-.8em;width:9em"></div>' + p('bravucon-1', 0, 2.3) + '<div class="dn-ri">' + p('bravucon-2', 2.3, 3.2) + p('bravucon-3', 3.2, 4.85) + '</div><div class="dn-olha">' + p('bravucon-4', 4.85, 5.64) + '</div>') +
       pt('dn-arrasta', p('bravucon-cuerda-1', 5.64, 5.94)) +
-      pt('dn-gente', '<div class="dn-pendulo"><div class="dn-forca">' + p('familia-1', 0, 3.8) + p('familia-1', 4.8, 5.62) + '</div>' + p('familia-3', 3.8, 4.8) + p('familia-4', 5.62) + '<span class="dn-corda" style="left:0;top:-60em;height:50em"></span>' +
-        '<div class="dn-preso"><span class="dn-corda" style="left:0;top:-4.2em;height:4.3em"></span>' + p('bravucon-cuerda-2', 5.94, 9.1) + p('bravucon-cuerda-3', 9.1) + '</div>' +
+      pt('dn-gente', '<div class="dn-pendulo"><div class="dn-forca">' + p('familia-1', 0, 3.8) + p('familia-1', 4.8, 5.62) + '</div>' + p('familia-3', 3.8, 4.8) + p('duo-1', 5.62, 7.1) + p('duo-3', 7.1, 8.6) + p('duo-2', 8.6) + '<span class="dn-corda" style="left:0;top:-60em;height:50em"></span>' +
+        '<div class="dn-preso"><span class="dn-corda" style="left:0;top:-4.8em;height:4.9em"></span>' + p('bravucon-cuerda-2', 5.94, 9.1) + p('bravucon-cuerda-3', 9.1) + '</div>' +
         '<svg class="dn-riscos" viewBox="0 0 80 80"><path d="M14 4v30M26 12v44M38 0v26M50 10v50M62 2v34M70 18v28"/></svg></div>') +
       '<div class="dn-po" style="background-image:url(' + esc(U) + 'polvo.webp)"></div>' + pt('dn-baston', p('baston', 6.4)) + pt('dn-gorra', p('gorra', 5.64)) +
       pt('dn-pirueta', p('vuelo-2', 7.77, 8.15)) + pt('dn-pirueta dn-ela', p('heroina-vuelo-2', 7.92, 8.3)) +
@@ -1130,9 +1129,9 @@ h2 .lin{white-space:nowrap}
     var t = setInterval(function(){
       var e = document.querySelector('.dn-cena'); if (!e) return; clearInterval(t);
       var cta = document.querySelector('.dn-cta');
-      var poeira = new Image(); poeira.src = e.querySelector('.dn-po').style.backgroundImage.slice(5, -2);
+      var fundos = [].map.call(e.querySelectorAll('.dn-po,.dn-tira'), function(x){ var i = new Image(); i.src = x.style.backgroundImage.slice(5, -2); return i; });
       function risca(){ if (cta) cta.classList.add('risca'); }
-      var prontas = Promise.all([].map.call([].slice.call(e.querySelectorAll('img')).concat(poeira), function(i){ return i.decode ? i.decode().catch(function(){}) : 0; }));
+      var prontas = Promise.all([].map.call([].slice.call(e.querySelectorAll('img')).concat(fundos), function(i){ return i.decode ? i.decode().catch(function(){}) : 0; }));
       Promise.race([prontas, new Promise(function(ok){ setTimeout(ok, 6000); })]).then(function(){
         e.classList.add('viva');
         if (window.innerWidth >= 1000 || !window.IntersectionObserver) return setTimeout(risca, 10300);
