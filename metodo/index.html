@@ -881,6 +881,35 @@ a.cta{text-wrap:balance}
   .dq p.dm-cierre{text-align:left;margin-top:60px}
 }
 @media(min-width:1000px) and (max-width:1200px){.dm-abajo{grid-template-columns:minmax(0,1fr) 290px;gap:30px;margin-right:0}.dm-abajo img{width:290px}}
+/* ── Historia del autor en el formato DONE (bloque `historia`; fondo y letra de .dq) ── */
+#pagina > section.faixa.dq.da{padding:24px 15px 56px;overflow:hidden}
+.da h2{font-size:clamp(32px,10.05vw,39.2px)}.da h2 u,.da .da-num u{text-decoration-thickness:.07em;text-underline-offset:.12em}
+.da-yo{margin-top:46px}.da-yo img{display:block;width:168px;height:240px;object-fit:cover;margin:0 auto 34px;border-radius:0;box-shadow:-12px 8px 16px rgba(0,0,0,.28)}
+.da p{margin-bottom:27px}
+.da-linea{position:relative;display:grid;gap:0;max-width:323px;margin:38px auto 44px}.da-hilo{display:none}
+.da-card{position:relative;padding-bottom:104px}.da-caja{position:relative;overflow:hidden;background:#e6f0f6;border-radius:8px;height:385px;display:flex;flex-direction:column;align-items:center;padding:30px 14px 0}
+.da-caja>img{display:block;width:auto;max-width:94%;height:226px;object-fit:contain;margin:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22))}
+.da-caja strong{font:700 21px/1.22 Poppins,sans-serif;color:#000;margin:22px 0 7px;letter-spacing:-.01em}.da-caja span{font:400 16.5px/1.5 Poppins,sans-serif;color:#000}
+.da-ano{position:absolute;left:50%;bottom:22px;width:104px;height:50px;margin-left:-52px;display:grid;place-items:center;font:400 21px/1 'Rock Salt',cursive;color:#000;transform:rotate(-3deg)}
+.da-ano::before{content:"";position:absolute;inset:0;background:#e6f0f6;border:3px solid #3f4347;filter:url(#da-tiza)}.da-ano::after{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:32px;background:#3f4347}.da-ano b{position:relative;font-weight:400}
+.da-caja.da-fiesta{padding-top:44px}.da-fiesta em{position:relative;z-index:2;font:400 25px/1.75 'Rock Salt',cursive;font-style:normal;color:#000;transform:rotate(-4deg)}
+.da-fiesta div{position:absolute;left:0;right:0;bottom:0;height:228px;display:flex;justify-content:center;gap:4px;align-items:flex-start}.da-fiesta div img{width:auto;height:300px;max-width:none;margin:0;border-radius:0;box-shadow:none}
+.da-papel{position:absolute;inset:0;width:100%;height:100%}
+.da-num{margin:44px 0 0}.da h3.da-num{font-size:clamp(25px,7.6vw,29.4px);line-height:1.4}.da-num b{display:block;font-size:clamp(33px,10.1vw,39.5px);line-height:1.2;position:relative}.da-num svg{display:block;width:86%;max-width:460px;height:16px;margin:0 auto;overflow:visible}
+.da-prueba{position:relative;max-width:800px;margin:30px auto 44px;overflow:visible}.da-prueba>img{display:block;width:145%;max-width:none;height:auto;margin:0 0 0 -27%;border-radius:0;box-shadow:none}
+.da-nota{display:block;font:400 17px/1.6 'Rock Salt',cursive;color:#000;transform:rotate(-3deg);margin-bottom:12px}.da-prueba .da-fle{display:none}
+.da-cora{position:absolute;width:34px;height:34px;overflow:visible}.da-cora:nth-of-type(2){left:0;top:-8px;transform:rotate(-16deg)}.da-cora:nth-of-type(3){right:0;top:-4px;transform:rotate(14deg)}.da-cora:nth-of-type(4){left:6px;bottom:-26px;transform:rotate(12deg)}.da-cora:nth-of-type(5){right:4px;bottom:-28px;transform:rotate(-14deg)}
+@media(min-width:1000px){
+  .da h2{font-size:50px;line-height:1.2}.da-yo{display:grid;grid-template-columns:168px 1fr;gap:44px;align-items:start;text-align:left;margin-top:50px}.da-yo img{margin:0}.da-yo p{line-height:1.6}.da-yo p:last-child{margin-bottom:0}
+  .da-linea{max-width:none;grid-template-columns:repeat(3,1fr);grid-template-rows:385px 113px 385px 83px;column-gap:29.5px;margin:48px 0 62px}
+  .da-card{padding:0;height:385px;grid-row:1}.da-card:nth-of-type(n+4){grid-row:3}.da-card:nth-of-type(4){grid-column:3}.da-card:nth-of-type(5){grid-column:2}.da-card:nth-of-type(6){grid-column:1}
+  .da-ano{bottom:auto;top:calc(100% + 32px)}
+  .da-hilo{display:block;position:absolute;left:0;top:0;width:100%;height:966px;overflow:visible;fill:none;stroke:#3f4347;stroke-width:3;filter:url(#da-tiza)}.da-hilo path{vector-effect:non-scaling-stroke}
+  .da-despues,.da-cierre{text-align:left}.da h3.da-num{font-size:35px;margin-top:48px}.da-num b{font-size:50px}
+  .da-prueba{margin:56px auto 58px}.da-prueba>img{width:100%;margin:0}.da-nota{position:absolute;right:-138px;top:-34px;width:170px;margin:0;font-size:18px}.da-prueba .da-fle{display:block;position:absolute;right:26px;top:-40px;width:190px;height:88px;overflow:visible;fill:none;stroke:#3f4347;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;z-index:1}
+  .da-cora{width:62px;height:62px}.da-cora:nth-of-type(2){left:-112px;top:40px}.da-cora:nth-of-type(3){right:-92px;top:96px}.da-cora:nth-of-type(4){left:-88px;bottom:34px}.da-cora:nth-of-type(5){right:-124px;bottom:20px}
+}
+@media(min-width:1000px) and (max-width:1140px){.da-linea{margin-right:26px}.da-prueba{max-width:640px}}
 @media(max-width:350px){.cta-preco .desc-linha{flex-wrap:wrap}.barra .barra-btn{flex:none;max-width:none;padding:11px 9px;font-size:10px}}
 .ap-ancla{font:500 18px/1.4 Montserrat,sans-serif;margin:8px 0 4px;color:var(--clareza)}.ap-ancla s{opacity:.7}
 .desc-selo{flex:none;display:inline-block;max-width:96px;padding:5px 9px;border-radius:8px;background:#2fd47a;color:#0c1426;
@@ -1203,6 +1232,30 @@ h2 .lin{white-space:nowrap}
     return '<section class="faixa dq dm"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dm-pincel" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05 .3" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/><feGaussianBlur stdDeviation=".8"/></filter></svg><div class="dq-in"><h2>' + t(c.titulo) + '</h2>' + ol(0, corte) +
       (c.imagen ? '<div class="dm-abajo">' + ol(corte, l.length) + '<img src="' + esc(c.imagen) + '" alt="' + esc(c.imagen_alt || '') + '" loading="lazy"></div>' : '') +
       (c.cierre ? '<p class="dm-cierre">' + t(c.cierre) + '</p>' : '') + '</div></section>';
+  }
+
+  // Historia del autor en el formato DONE: título, foto y presentación, línea de tiempo con tarjetas (la última puede ser `fiesta`), número grande con su prueba y cierre.
+  // Todo viene de `historia` en el banco. __subrayado__, **negrita**; «|» = salto de línea solo en computadora.
+  function historia(c){
+    if (!c.titulo) return '';
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    function ps(l){ return (l || []).map(function(x){ return '<p>' + t(x) + '</p>'; }).join(''); }
+    function img(u, alt){ return u ? '<img src="' + esc(u) + '" alt="' + esc(alt || '') + '" loading="lazy">' : ''; }
+    var cores = ['#8b6fd6', '#f08a6b', '#3b7de0', '#e2b53c', '#ee5d7c'], papel = '';
+    for (var i = 0; i < 34; i++) { var px = 12 + i * 61 % 296, py = 12 + i * 47 % 165; if (px > 62 && px < 252 && py > 32 && py < 142) continue; papel += '<rect x="' + px + '" y="' + py + '" width="11" height="6" fill="none" stroke="' + cores[i % 5] + '" stroke-width="2.4" transform="rotate(' + (i * 53 % 180) + ' ' + px + ' ' + py + ')"/>'; }
+    var L = (c.tarjetas || []).map(function(x){
+      return '<div class="da-card">' + (x.fiesta
+        ? '<div class="da-caja da-fiesta"><svg class="da-papel" viewBox="0 0 323 385" preserveAspectRatio="none" aria-hidden="true">' + papel + '</svg><em>' + esc(x.fiesta).replace(/\s*\|\s*/g, '<br>') + '</em><div>' + (x.imagenes || []).map(function(u){ return img(u, x.alt); }).join('') + '</div></div>'
+        : '<div class="da-caja">' + img(x.imagen, x.nombre) + '<strong>' + t(x.nombre) + '</strong><span>' + t(x.texto) + '</span></div>') +
+        '<div class="da-ano"><b>' + esc(x.ano || '') + '</b></div></div>'; }).join('');
+    var n = c.numero || {}, cora = '<svg class="da-cora" viewBox="0 0 60 60" aria-hidden="true"><path filter="url(#da-tiza)" d="M30 52C8 36 4 24 9 15c6-10 18-7 21 4 3-11 16-14 21-4 5 9 0 21-21 37z" fill="#f6b9c2" stroke="#c2405a" stroke-width="3" stroke-linejoin="round"/></svg>';
+    return '<section class="faixa dq da"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="da-tiza" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg><div class="dq-in"><h2>' + t(c.titulo) + '</h2>' +
+      '<div class="da-yo">' + img(c.foto, c.foto_alt) + '<div>' + ps(c.intro) + '</div></div>' +
+      (L ? '<div class="da-linea">' + (c.tarjetas.length === 6 ? '<svg class="da-hilo" viewBox="0 0 1028 966" preserveAspectRatio="none" aria-hidden="true"><path d="M161 442H1052V940H161"/></svg>' : '') + L + '</div>' : '') +
+      '<div class="da-despues">' + ps(c.despues) + '</div>' +
+      (n.grande ? '<h3 class="da-num">' + t(n.texto) + ' <b>' + t(n.grande) + '<svg viewBox="0 0 460 16" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#da-tiza)" d="M4 11C120 4 330 3 456 7" fill="none" stroke="#5b9bf0" stroke-width="6" stroke-linecap="round"/></svg></b></h3>' : '') +
+      (n.imagen ? '<div class="da-prueba">' + (n.nota ? '<span class="da-nota">' + esc(n.nota) + '</span>' : '') + '<svg class="da-fle" viewBox="0 0 190 88" aria-hidden="true"><path filter="url(#da-tiza)" d="M172 22C120-14 40 6 14 74M4 54l10 22 20-14"/></svg>' + img(n.imagen, n.alt) + cora + cora + cora + cora + '</div>' : '') +
+      '<div class="da-cierre">' + ps(c.cierre) + '</div></div></section>';
   }
 
   document.addEventListener('click', function(ev){
@@ -1641,7 +1694,7 @@ h2 .lin{white-space:nowrap}
   }
 
   var BLOCOS = {
-    que_es: queEs, mitos: mitos,
+    que_es: queEs, mitos: mitos, historia: historia,
     heroi: function(c){
       if (c.modelo === 'done') return heroiDone(c);
       if (!c.titulo) return '';
