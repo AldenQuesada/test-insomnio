@@ -714,7 +714,7 @@ a.cta{text-wrap:balance}
 .dn{max-width:1440px;margin:0 auto;position:relative}
 /* Cena da 1ª dobra (11,4 s, uma vez): storyboard em adulto-mayor/animacion. Tudo em em = 1/39 da largura.
    Cada pose entra em --a e sai em --b; as medidas de cada recorte vêm do banco (heroi.poses). */
-.dn-cena{position:relative;width:39em;height:43em;left:50%;margin-left:-19.5em;overflow:hidden;font-size:min(10px,2.564vw);pointer-events:none}
+.dn-cena{position:relative;width:39em;height:46.2em;left:50%;margin-left:-19.5em;overflow:hidden;font-size:min(10px,2.564vw);pointer-events:none}
 .dn-cena:not(.viva) *{animation-play-state:paused!important}
 .dn-cena svg{position:absolute;overflow:visible;display:block}
 .heroi-done .dn-cena img{position:static;display:block;width:100%;height:100%;max-width:none;margin:0;border-radius:0;filter:none;box-shadow:none;object-fit:fill;animation:none!important;transform:none!important}
@@ -723,17 +723,17 @@ a.cta{text-wrap:balance}
 .dn-p{position:absolute;display:block;animation:dn-on .01s var(--a,0s) both,dn-pop .24s var(--a,0s) ease-out}
 /* Só sai a pose que tem hora de saída; a última fica para sempre. */
 .dn-p.dn-vai{animation:dn-on .01s var(--a,0s) both,dn-off .01s var(--b) forwards,dn-pop .24s var(--a,0s) ease-out}
-.dn-chao{position:absolute;left:-1em;right:-1em;top:29.5em;height:12em;background:radial-gradient(closest-side,#6b6d85 0,#45476180 55%,transparent 100%)}
+.dn-chao{position:absolute;left:-1em;right:-1em;top:32.8em;height:12em;background:radial-gradient(closest-side,#6b6d85 0,#45476180 55%,transparent 100%)}
 .dn-corda{position:absolute;width:.22em;margin-left:-.11em;background:repeating-linear-gradient(155deg,#d3ab74 0 .24em,#9a7045 .24em .32em)}
 .dn-pe{position:absolute;height:1.3em;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
 /* avô */
-.dn-avo{left:13.6em;top:35em;animation:dn-anda 2.2s linear both,dn-some .14s 6.5s ease-in forwards}
+.dn-avo{left:13.6em;top:38.4em;animation:dn-anda 2.2s linear both,dn-some .14s 6.5s ease-in forwards}
 .dn-passo{animation:dn-passo .275s ease-in-out 8 alternate}
 .dn-passo .dn-p{animation:none}
 .dn-passo .dn-p:first-child{animation:dn-meio .55s steps(1) 4 both,dn-off .01s 2.55s forwards}
 .dn-passo .dn-p:last-child{animation:dn-meio2 .55s steps(1) 4 both}
 .dn-olha{animation:dn-treme .16s 4.7s ease-in-out 11 alternate}
-.dn-baston{left:16.6em;top:31.6em;animation:dn-tomba .4s 4.75s ease-in forwards,dn-pula .75s 6.4s linear forwards}
+.dn-baston{left:16.6em;top:35em;animation:dn-tomba .4s 4.75s ease-in forwards,dn-pula .75s 6.4s linear forwards}
 /* família e corda */
 .dn-gente{left:35.1em;top:34em;animation:dn-sobe .75s 5.6s cubic-bezier(.2,0,.3,1) both}
 .dn-pendulo{position:absolute;transform-origin:0 -34em;animation:dn-balanca 3.2s 6.35s ease-in-out infinite}
@@ -742,21 +742,21 @@ a.cta{text-wrap:balance}
 .dn-assobio path{opacity:0;animation:dn-onda .42s ease-out 2}
 .dn-riscos{left:-4em;top:0;width:8em;height:8em;stroke:#fff;stroke-width:1.2;stroke-linecap:round;opacity:0;animation:dn-riscos .42s 5.62s ease-out}
 /* livro */
-.dn-queda{position:absolute;left:9.6em;top:5.2em;width:21em;height:25.9em;perspective:105em;animation:dn-cai .3s 6.1s cubic-bezier(.6,0,.9,.6) both,dn-quica .38s 6.4s ease-out}
-.dn-queda .dn-corda{left:10.5em;height:40em;top:-40.8em}
-.dn-laco{left:9em;top:-1.7em;width:3em;height:2em;fill:none;stroke-linecap:round}
+.dn-queda{position:absolute;left:7.5em;top:4em;width:25em;height:30.83em;perspective:105em;animation:dn-cai .3s 6.1s cubic-bezier(.6,0,.9,.6) both,dn-quica .38s 6.4s ease-out}
+.dn-queda .dn-corda{left:12.5em;height:40em;top:-40.8em}
+.dn-laco{left:11em;top:-1.7em;width:3em;height:2em;fill:none;stroke-linecap:round}
 .dn-livro{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg);animation:dn-gira .75s 7.5s cubic-bezier(.3,0,.2,1.25) both,dn-vive 6s 8.4s ease-in-out infinite}
 .dn-livro i{position:absolute;display:block;backface-visibility:hidden}
 .dn-frente{inset:0;transform:translateZ(1.3em)}.dn-verso{inset:0;transform:rotateY(180deg) translateZ(1.3em);background:#e9ecf2;border-radius:.2em}
 .dn-folhas{right:-1.3em;top:.25em;bottom:.25em;width:2.6em;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#efe9dc 0 .1em,#d3ccbc .1em .2em)}
-.dn-sombra{left:8em;top:29.8em;width:25em;height:3.2em;animation:dn-on .2s 6.35s both}
+.dn-sombra{left:5.6em;top:33.5em;width:29.5em;height:3.2em;animation:dn-on .2s 6.35s both}
 /* poeira desenhada: 12 quadros numa tira (animacion/polvo.py) */
-.dn-po{position:absolute;left:3.3em;top:19.1em;width:33em;height:16.5em;background-size:1200% 100%;animation:dn-on .01s 6.4s both,dn-po 1.02s 6.4s steps(12) both,dn-off .01s 7.41s forwards}
+.dn-po{position:absolute;left:.6em;top:20.8em;width:38em;height:19em;background-size:1200% 100%;animation:dn-on .01s 6.4s both,dn-po 1.02s 6.4s steps(12) both,dn-off .01s 7.41s forwards}
 /* herói */
 .dn-sai{animation:dn-sai .5s 6.85s cubic-bezier(.4,0,.8,.7) both}
 .dn-cruza{animation:dn-cruza .5s 7.3s cubic-bezier(.3,.2,.5,1) both}
 .dn-pirueta{left:6.4em;top:19em;animation:dn-pirueta .42s 7.76s ease-out both}
-.dn-galan{left:5.1em;top:22em;animation:dn-freia .45s 8.14s cubic-bezier(.2,1.6,.4,1) both}
+.dn-galan{left:4.2em;top:25em;animation:dn-freia .45s 8.14s cubic-bezier(.2,1.6,.4,1) both}
 .dn-flutua{position:absolute;animation:dn-flutua 2.6s 8.9s ease-in-out infinite}
 .dn-brilho{left:.05em;top:-4.4em;width:1em;height:1em;fill:#fff;opacity:0;animation:dn-brilho .6s 9.25s ease-out}
 @keyframes dn-on{0%{opacity:0}100%{opacity:1}}
@@ -787,7 +787,7 @@ a.cta{text-wrap:balance}
 @keyframes dn-freia{0%{transform:translateY(-3em) scale(.9,1.08)}100%{transform:none}}
 @keyframes dn-flutua{0%,100%{transform:none}50%{transform:translateY(-.8em) rotate(1.2deg)}}
 @keyframes dn-brilho{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
-.dn-tit{text-align:center;position:relative}
+.dn-tit{text-align:center;position:relative}.dn-tit .so-pc{display:none}
 .heroi-done .dn-tit h1{font:700 30.8px/1.2 Poppins,sans-serif;letter-spacing:-.015em;color:#fff;margin:14px 0 0;max-width:none;text-transform:none}
 .heroi-done .dn-tit h2{font:700 38px/1.2 Poppins,sans-serif;letter-spacing:-.015em;color:#fff;margin:0;max-width:none;text-transform:none}
 .dn-tit em{font-style:normal;color:#f1cf90}
@@ -820,8 +820,8 @@ a.cta{text-wrap:balance}
   .dn-cena{position:absolute;top:-6px;left:auto;right:-30px;margin:0;font-size:min(19px,1.32vw)}
   .dn-entra{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6em);mask-image:linear-gradient(90deg,transparent,#000 6em)}
   .dn-flecha{top:14px;right:auto;left:calc(50% + 212px);width:104px;transform:none}
-  .dn-tit{text-align:left;width:60%;max-width:828px}
-  .heroi-done .dn-tit h1{font-size:35.2px;margin:0}.heroi-done .dn-tit h2{font-size:52.8px}
+  .dn-tit{text-align:left;width:60%;max-width:828px}.dn-tit .so-pc{display:inline}.dn-tit .so-cel{display:none}
+  .heroi-done .dn-tit h1{font-size:min(35.2px,2.45vw);margin:0}.heroi-done .dn-tit h2{font-size:min(52.8px,3.67vw)}
   .dn-cta{width:58%;margin:46px 0 60px;text-align:center}
   .dn-cta a.cta b{font-size:29px}.heroi-done .dn-cta a.cta{font-size:20px}.dn-cta p{font-size:16px}
   .dn-checks{grid-template-columns:repeat(4,1fr);gap:24px;position:relative}.dn-checks li{font-size:17px;align-items:flex-start}
@@ -1127,12 +1127,12 @@ h2 .lin{white-space:nowrap}
 
   // 1ª dobra no formato da página DONE (`heroi.modelo:'done'` no banco): cena animada com a capa do livro, dois títulos,
   // botão de duas linhas, 4 checks e a seta. *amarelo* e __sublinhado à mão__ no texto.
-  function heroiDone(c){
+  function heroiDone(c){   // en los títulos: «|» salta de línea en computadora, «~» en celular
     if (!document.getElementById('fonte-poppins')) {
       var l = document.createElement('link'); l.id = 'fonte-poppins'; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Rock+Salt&display=swap'; document.head.appendChild(l);
     }
-    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/[^\s<>]+-[^\s<>]+-[^\s<>]+/g, '<span style="white-space:nowrap">$&</span>'); }
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/[^\s<>]+-[^\s<>]+-[^\s<>]+/g, '<span style="white-space:nowrap">$&</span>').replace(/\|/g, '<br class="so-pc">').replace(/~/g, '<br class="so-cel">'); }
     var b = c.botao || {}, irA = b.ir_a && (T.ordem || []).indexOf(b.ir_a) >= 0 ? b.ir_a : '';
     var tique = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25" /><path d="M14 21l9 10L42 8"/></svg>';
     return '<section class="faixa heroi heroi-done"><div class="dn">' +
