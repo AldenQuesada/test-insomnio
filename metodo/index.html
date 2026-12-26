@@ -955,6 +955,18 @@ a.cta{text-wrap:balance}
 @media(min-width:1000px){.dr-men{display:grid;grid-template-columns:minmax(0,384px) minmax(0,583px);justify-content:space-between;margin:26px 0 50px}.dr .dr-men h2{margin:-8px 0 44px;text-align:left}.dr-men>div>p:last-child{margin-bottom:0}.dr-cab{height:129px;font-size:34px}.dr-cab i{font-size:20px}.dr-cu{padding:36px 34px 14px 26px;gap:17px}.dr-fl{position:absolute;width:112px;left:-50px;top:318px;fill:none;stroke:#33343a;stroke-width:4.500;stroke-linecap:round;stroke-linejoin:round}
 .dr-carta{margin:26px 0 20px;padding:64px 65px 46px;text-align:left}.dr .dr-carta h2{font-size:49px;text-align:left}#pagina .dr .dr-carta .dr-sub{font-size:29px;text-align:left;margin:0 0 50px}.dr-ca{display:grid;grid-template-columns:437px minmax(0,1fr);column-gap:26px;align-items:center}.dr-ca p{margin-bottom:30px}#pagina .dr-carta .dr-firma{width:302px;margin:0 0 30px -20px}#pagina .dr-carta .dr-lib{max-width:none;width:calc(100% + 20px)}#pagina .dr .dr-cu p{font-size:17px}}
 @media(min-width:1100px){.dr-fl{display:block}}
+/* Cierre: título, subtítulo con la palabra marcada en rosa y botón, como en la referencia. */
+#pagina .dr-fin .dr-sub{font-weight:700;font-size:clamp(20px,6vw,24px);line-height:1.45;margin:18px 0 0;text-wrap:balance}#pagina .dr-fin .dr-cta p{text-wrap:balance}#pagina:has(.heroi-done)>[data-bloco=garantia] a{white-space:nowrap}@media(max-width:350px){#pagina:has(.heroi-done)>[data-bloco=garantia] .garantia{padding:34px 12px}}.dr mark{white-space:nowrap;color:inherit;padding:0 .3em;margin:0 -.1em;border-radius:.5em .3em .6em .35em;background:linear-gradient(transparent 12%,#fbc4c4 12%,#fbc4c4 88%,transparent 88%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dr-fin .dr-cta{margin:40px 0 64px}.dr-fin .dr-lado h2{font-size:clamp(26px,7.6vw,30px);margin:0 0 28px}
+@media(min-width:1000px){.dr .dq-in>h2:has(+.dr-sub){text-wrap:balance}#pagina .dr-fin .dr-sub{font-size:33px;margin:22px 0 0}.dr-fin .dr-cta{margin:44px 0 84px}.dr-fin .dr-lado h2{font-size:34px;text-align:left}}
+/* En la página DONE, las secciones comunes (libro por dentro, autor, garantía, preguntas) llevan el mismo blanco y la misma letra. */
+#pagina:has(.heroi-done)>section:is([data-bloco=previa],[data-bloco=autor],[data-bloco=garantia],[data-bloco=faq]){background:#fff;color:#000;border:0}
+#pagina:has(.heroi-done)>section:is([data-bloco=previa],[data-bloco=autor],[data-bloco=garantia],[data-bloco=faq]) :is(h2,p,li,strong,b,summary,span,.g-tit,.g-txt){font-family:Poppins,sans-serif;color:#000}
+#pagina:has(.heroi-done)>section:is([data-bloco=previa],[data-bloco=autor],[data-bloco=garantia],[data-bloco=faq]) :is(h2,.g-tit){font-weight:700;font-size:clamp(32px,10.05vw,39.2px);line-height:1.2;letter-spacing:-.015em;text-transform:none;max-width:none}
+#pagina:has(.heroi-done)>section:is([data-bloco=previa],[data-bloco=autor],[data-bloco=garantia],[data-bloco=faq]) p{font-size:15.75px;line-height:1.6;letter-spacing:.015em}
+#pagina:has(.heroi-done)>[data-bloco=garantia] .garantia{max-width:1028px;padding:42px 24px;border-radius:8px;background:#fcf0dd}#pagina:has(.heroi-done)>[data-bloco=garantia] a{color:#0b57c9}
+#pagina:has(.heroi-done)>[data-bloco=autor] .autor-subtitulo{font-weight:600}#pagina:has(.heroi-done)>[data-bloco=previa] button{color:#000;border-color:#000}
+@media(min-width:1000px){#pagina:has(.heroi-done)>section:is([data-bloco=previa],[data-bloco=autor],[data-bloco=garantia],[data-bloco=faq]) :is(h2,.g-tit){font-size:min(50px,4.6vw)}#pagina:has(.heroi-done)>section:is([data-bloco=previa],[data-bloco=autor],[data-bloco=garantia],[data-bloco=faq]) :is(p,summary){font-size:18px}#pagina:has(.heroi-done)>[data-bloco=garantia] .garantia{padding:60px}}
 @media(min-width:1280px){.dr-lado.dr-gran{grid-template-columns:549px minmax(0,1fr)}.dr-lado.dr-gran>img{width:669px;margin-left:-120px}}
 @media(max-width:350px){.cta-preco .desc-linha{flex-wrap:wrap}.barra .barra-btn{flex:none;max-width:none;padding:11px 9px;font-size:10px}}
 .ap-ancla{font:500 18px/1.4 Montserrat,sans-serif;margin:8px 0 4px;color:var(--clareza)}.ap-ancla s{opacity:.7}
@@ -1306,7 +1318,7 @@ h2 .lin{white-space:nowrap}
 
   // Relato en el formato DONE: `piezas` en orden. {p}, {h}, {no:[…]}, {si:[…]} o {lado:'derecha'|'izquierda', imagen, alt, piezas}. Sirve para cualquier bloque del banco con `modelo: 'relato'`.
   function relato(c){
-    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/==([^=]+)==/g, '<mark>$1</mark>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
     var no = '<svg viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2C6 2 1.500 8 1.500 15S7 28 14 28 26.500 22 26.500 15 21 2 14 2.500M8 8.500l12 13M20 8L8.500 21.500"/></svg>', si = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25"/><path d="M14 21l9 10L42 8"/></svg>';
     function pinta(l){ return (l || []).map(function(x){
       if (x.h) return '<h2>' + t(x.h) + '</h2>' + (x.sub ? '<p class="dr-sub">' + t(x.sub) + '</p>' : '');
@@ -1336,7 +1348,7 @@ h2 .lin{white-space:nowrap}
       if (x.lado){ var im = x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : '', izq = x.lado === 'izquierda';
         return '<div class="dr-lado ' + (izq ? 'dr-izq' : 'dr-der') + (x.grande ? ' dr-gran' : '') + (x.chica ? ' dr-chica' : '') + '">' + (izq ? im : '') + '<div>' + pinta(x.piezas) + '</div>' + (izq ? '' : im) + '</div>'; }
       return x.p ? '<p>' + t(x.p) + '</p>' : ''; }).join(''); }
-    return (c.piezas || []).length ? '<section class="faixa dq dr"><div class="dq-in">' + pinta(c.piezas) + '</div></section>' : '';
+    return (c.piezas || []).length ? '<section class="faixa dq dr' + (c.cierre ? ' dr-fin' : '') + '"><div class="dq-in">' + pinta(c.piezas) + '</div></section>' : '';
   }
 
   document.addEventListener('click', function(ev){
