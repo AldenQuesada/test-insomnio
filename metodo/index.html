@@ -924,7 +924,9 @@ a.cta{text-wrap:balance}
   .dr-no{justify-items:start}.dr-no li,.dr-si li{font-size:18px}.dr-no li{line-height:1.55}.dr-si li{gap:16px}
   .dr-lado{display:grid;align-items:center}.dr-lado.dr-der{grid-template-columns:minmax(0,1fr) 290px;column-gap:58px;padding-right:16px}.dr-lado.dr-izq{grid-template-columns:436px minmax(0,1fr);column-gap:80px;margin-bottom:40px}
   .dr-lado>img{max-width:none;margin:0}.dr-lado.dr-izq ul{margin:0}
+  .dr-lado.dr-gran{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:66px;margin-bottom:16px}.dr-lado.dr-gran>img{max-height:none}
 }
+@media(min-width:1280px){.dr-lado.dr-gran{grid-template-columns:549px minmax(0,1fr)}.dr-lado.dr-gran>img{width:669px;margin-left:-120px}}
 @media(max-width:350px){.cta-preco .desc-linha{flex-wrap:wrap}.barra .barra-btn{flex:none;max-width:none;padding:11px 9px;font-size:10px}}
 .ap-ancla{font:500 18px/1.4 Montserrat,sans-serif;margin:8px 0 4px;color:var(--clareza)}.ap-ancla s{opacity:.7}
 .desc-selo{flex:none;display:inline-block;max-width:96px;padding:5px 9px;border-radius:8px;background:#2fd47a;color:#0c1426;
@@ -1282,7 +1284,7 @@ h2 .lin{white-space:nowrap}
       if (x.no) return '<ul class="dr-no">' + x.no.map(function(i){ return '<li>' + no + '<span><strong>NO</strong> ' + t(i) + '</span></li>'; }).join('') + '</ul>';
       if (x.si) return '<ul class="dr-si">' + x.si.map(function(i){ return '<li>' + si + '<span>' + t(i) + '</span></li>'; }).join('') + '</ul>';
       if (x.lado){ var im = x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : '', izq = x.lado === 'izquierda';
-        return '<div class="dr-lado ' + (izq ? 'dr-izq' : 'dr-der') + '">' + (izq ? im : '') + '<div>' + pinta(x.piezas) + '</div>' + (izq ? '' : im) + '</div>'; }
+        return '<div class="dr-lado ' + (izq ? 'dr-izq' : 'dr-der') + (x.grande ? ' dr-gran' : '') + '">' + (izq ? im : '') + '<div>' + pinta(x.piezas) + '</div>' + (izq ? '' : im) + '</div>'; }
       return x.p ? '<p>' + t(x.p) + '</p>' : ''; }).join(''); }
     return (c.piezas || []).length ? '<section class="faixa dq dr"><div class="dq-in">' + pinta(c.piezas) + '</div></section>' : '';
   }
