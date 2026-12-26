@@ -738,17 +738,17 @@ a.cta{text-wrap:balance}
 .dn-mau{left:26em;top:37.4em;animation:dn-off .01s 5.64s forwards}.dn-ri{animation:dn-ri .17s 2.3s ease-in-out 15 alternate}
 .dn-arrasta{left:27.4em;top:35.6em;animation:dn-arrasta .3s 5.64s linear both}
 .dn-preso{position:absolute;left:0;top:3em;transform-origin:0 -4.2em;animation:dn-on .01s 5.92s both,dn-chicota 1.5s 5.94s ease-out,dn-gira-pe 3.4s 7.44s ease-in-out infinite}
-.dn-chicote{left:24.2em;top:33.6em;width:11.5em;height:4.93em;animation:dn-off .01s 5.62s forwards}
+.dn-chicote{left:24.2em;top:33.6em;width:calc(11.5em + var(--dn-cx,0em));height:4.93em;animation:dn-off .01s 5.62s forwards}
 .dn-gorra{left:26em;top:25em;animation:dn-gorra .8s 5.64s linear both}
 /* família e corda */
-.dn-gente{left:35.1em;top:34em;animation:dn-sobe .75s 5.6s cubic-bezier(.2,0,.3,1) both}
+.dn-gente{left:35.1em;margin-left:var(--dn-cx,0em);top:34em;animation:dn-sobe .75s 5.6s cubic-bezier(.2,0,.3,1) both}
 .dn-pendulo{position:absolute;transform-origin:0 -34em;animation:dn-balanca 3.2s 6.35s ease-in-out infinite}
 .dn-forca{animation:dn-puxa .3s ease-in-out infinite alternate}
 .dn-riscos{left:-4em;top:0;width:8em;height:8em;stroke:#fff;stroke-width:1.2;stroke-linecap:round;opacity:0;animation:dn-riscos .42s 5.62s ease-out}
 /* livro */
 .dn-queda{position:absolute;left:7.5em;top:4em;width:25em;height:30.83em;perspective:105em;animation:dn-cai .3s 6.1s cubic-bezier(.6,0,.9,.6) both,dn-quica .38s 6.4s ease-out}
-.dn-queda .dn-corda{left:12.5em;height:40em;top:-40.8em}
-.dn-laco{left:11em;top:-1.7em;width:3em;height:2em;fill:none;stroke-linecap:round}
+.dn-queda .dn-corda{left:50%;height:40em;top:-40.8em}
+.dn-laco{left:calc(50% - 1.5em);top:-1.7em;width:3em;height:2em;fill:none;stroke-linecap:round}
 .dn-livro{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg);animation:dn-gira .75s 7.5s cubic-bezier(.3,0,.2,1.25) both,dn-vive 6s 8.4s ease-in-out infinite}
 .dn-livro i{position:absolute;display:block;backface-visibility:hidden}
 .dn-frente{inset:0;transform:translateZ(1.3em)}.dn-verso{inset:0;transform:rotateY(180deg) translateZ(1.3em);background:#e9ecf2;border-radius:.2em}
@@ -1106,7 +1106,7 @@ h2 .lin{white-space:nowrap}
   // Página de outra vitrine (?q=insonia-vcs = Vivir con Salud): mesmo código, conteúdo e
   // checkout da linha própria no banco. Só aceita variação do produto desta pasta.
   // ?q=menopausia = página de venta de otro libro: mismo molde, contenido en su propia línea.
-  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?)$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
+  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?|fin-diabetes(-[a-z0-9]{2,20})?)$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
   var ES_INSONIA = SLUG.indexOf('insonia') === 0;
 
   // Checkout da Hotmart leva a origem da visita (utm da chegada) em src e sck,
@@ -1201,6 +1201,12 @@ h2 .lin{white-space:nowrap}
 
   var CADEADO = '<svg class="r-cad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
+  // heroi.proporcao = ancho/alto de la portada (ej. 0.6667 para 6 x 9). Sin ella queda la medida de Adulto Mayor; el centro del libro no se mueve.
+  function larguraLivro(p){
+    var w = 30.83 * (parseFloat(p) || 0); if (!(w > 12 && w <= 25)) return '';
+    return ' style="width:' + w.toFixed(2) + 'em;left:' + (20 - w / 2).toFixed(2) + 'em"';
+  }
+
   // Cena animada: poses ilustradas (heroi.poses_url + heroi.poses) e livro em 3D com heroi.capa.
   function cenaLivro(c){
     var P = c.poses || {}, U = c.poses_url || '';
@@ -1212,9 +1218,10 @@ h2 .lin{white-space:nowrap}
     function pt(cl, x){ return '<div class="dn-pt ' + cl + '">' + x + '</div>'; }
     esperaCena();
     // Storyboard 2 (adulto-mayor/animacion): a dupla solta a corda, o laço prende o pé do valentão e o casal vira super-herói.
-    return '<div class="dn-cena" role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
+    // Portada angosta: sobra sitio a la derecha del libro, y la cuerda se acerca para que nadie quede cortado.
+    return '<div class="dn-cena"' + (larguraLivro(c.proporcao) ? ' style="--dn-cx:-1.7em"' : '') + ' role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
       pt('dn-sai', p('vuelo-3', 6.85, 7.35)) + pt('dn-sai dn-ela', p('heroina-vuelo-3', 6.95, 7.45)) + pt('dn-cruza', p('vuelo-1', 7.3, 7.8)) + pt('dn-cruza dn-ela', p('heroina-vuelo-1', 7.45, 7.95)) +
-      '<div class="dn-pe dn-sombra"></div><div class="dn-queda"><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>' +
+      '<div class="dn-pe dn-sombra"></div><div class="dn-queda"' + larguraLivro(c.proporcao) + '><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>' +
       '<svg class="dn-laco" viewBox="0 0 60 40"><g stroke="#3a2616" stroke-width="6.5"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g><g stroke="#cda36b" stroke-width="3.6"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g></svg></div>' +
       '<svg class="dn-chicote" viewBox="0 0 140 60"><g fill="none" stroke-linecap="round"><path stroke="#5d4226" stroke-width="3.4" d="M16 38C4 30 0 46 12 49s26-6 14-12c22 14 34 14 46 4s26 8 40-6 6-24-1-33"/><path stroke="#cda36b" stroke-width="2" d="M16 38C4 30 0 46 12 49s26-6 14-12c22 14 34 14 46 4s26 8 40-6 6-24-1-33"/></g></svg>' +
       '<div class="dn-entra">' + pt('dn-avo', '<div class="dn-pe" style="left:-4.6em;top:-.8em;width:9.4em"></div><div class="dn-passo">' + p('pareja-paso').replace('<img src="', '<b class="dn-tira" style="background-image:url(').replace('" alt="">', ')"></b>') + '</div>' + p('pareja-3', 2.55, 4.9) + '<div class="dn-olha">' + p('pareja-4', 4.9) + '</div>') + '</div>' +
