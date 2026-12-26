@@ -919,6 +919,9 @@ a.cta{text-wrap:balance}
 .dr-no{gap:7px;justify-items:center}.dr-no li{display:flex;align-items:center;text-align:left;gap:15px;font:500 15.75px/1.6 Poppins,sans-serif}.dr-no svg{flex:none;width:28px;height:30px;fill:none;stroke:#de4725;stroke-width:1.8;stroke-linecap:round}.dr-no strong{font-weight:700;color:#de4725}
 .dr-si{gap:14px;text-align:left}.dr-si li{display:flex;align-items:flex-start;gap:14px;font:400 15.75px/1.6 Poppins,sans-serif}.dr-si svg{flex:none;width:26px;height:26px;margin-top:0;fill:none;stroke:#3b7de0;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .ap-paths:empty{display:none}
+.dr-temas{position:relative;margin:36px 0 20px;padding:42px 28px 12px;border-radius:8px;background:#fcf0dd}.dr .dr-temas h2{margin:0 0 48px}
+.dr .dr-temas h3{font:700 21.9px/1.4 Poppins,sans-serif;letter-spacing:0;text-transform:uppercase;color:#000;margin:0 0 14px;max-width:none}.dr-temas h3 big{font-size:1.9em;line-height:1;text-transform:none}
+.dr-temas>img{display:block;width:100%;height:auto;margin:0 auto 38px;border-radius:0;box-shadow:none}
 .dr-hoja{position:relative;margin:0 8px 48px;padding:70px 30px 38px;color:#000;background:#ebebeb}
 .dr-hoja::before{content:"";position:absolute;left:0;right:0;top:-1px;height:31px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='37' height='31'%3E%3Cpath fill='%23fff' d='M4 0h24l-5 17h5v14H6V17h6z'/%3E%3C/svg%3E") 0 0/37px 31px round}
 .dr .dr-hoja ul{margin:0;gap:36px}.dr-ad{display:none}
@@ -934,6 +937,8 @@ a.cta{text-wrap:balance}
   .dr-lado.dr-gran{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:66px;margin-bottom:16px}.dr-lado.dr-gran>img{max-height:none}
 }
 @media(min-width:1000px){.dr-lado.dr-chica{grid-template-columns:332px minmax(0,1fr);column-gap:109px;margin-bottom:0}.dr-cas{grid-template-columns:440px minmax(0,1fr);gap:0;padding-left:33px;margin-bottom:46px}.dr-cas li{font-size:18px;gap:16px}.dr-cas ul{align-content:start}.dr-cta{width:auto;margin:36px 0 14px}.dr-cta a.cta{font-size:20px}.dr .dr-cta p{font-size:16px}}
+@media(min-width:1000px){.faixa.dr{overflow-x:clip}.dr-temas{padding:72px 60px 38px}.dr .dr-temas h2{margin:0 0 58px}.dr .dr-temas h3{font-size:25px;margin:0 0 18px}.dr-temas h3 big{font-size:59px}.dr-tema:nth-of-type(-n+2){width:52%;max-width:545px}#pagina .dr-temas>img{position:absolute;margin:0;max-width:none;width:44%;right:-10px;top:230px}}
+@media(min-width:1280px){#pagina .dr-temas>img{width:690px;right:-196px;top:150px}}
 @media(min-width:1000px){.dr-hoja{margin:0 57px 72px;padding:78px 60px 70px}.dr .dr-hoja ul{gap:40px}}
 @media(min-width:1280px){.dr-ad{display:block;position:absolute;stroke:#2b2b33;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.dr-n1{width:134px;right:-120px;top:156px}.dr-n2{width:120px;right:-74px;top:366px;transform:rotate(16deg)}.dr-mata{width:88px;right:-64px;bottom:-28px}
 #pagina .dr-hoja .dr-quien{width:270px;max-width:none;height:auto;max-height:340px;object-fit:contain;object-position:right bottom;left:-226px;bottom:-40px;margin:0;border-radius:0;box-shadow:none}}
@@ -1296,6 +1301,10 @@ h2 .lin{white-space:nowrap}
       if (x.si) return '<ul class="dr-si">' + x.si.map(function(i){ return '<li>' + si + '<span>' + t(i) + '</span></li>'; }).join('') + '</ul>';
       // Lista de casillas en dos columnas y botón con el precio debajo, como en la referencia.
       if (x.casillas) return '<div class="dr-cas">' + x.casillas.map(function(col){ return '<ul>' + col.map(function(i){ return '<li><svg viewBox="0 0 32 31" aria-hidden="true"><path d="M3 5C11 3.500 18 4.500 27 4c-.5 8 .5 15 0 23-8 1-16 0-23.500 1C4 20 3 12 3.500 4"/><path d="M9 15l5.500 6.500L30 2"/></svg><span>' + t(i) + '</span></li>'; }).join('') + '</ul>'; }).join('') + '</div>';
+      // Caja crema con los temas del libro (inicial grande) y el libro abierto; en el celular la imagen va tras el 2º tema.
+      if (x.temas) return '<div class="dr-temas"><h2>' + t(x.titulo || '') + '</h2>' + x.temas.map(function(i, n){
+        return '<div class="dr-tema"><h3>' + t(i.rotulo || '') + ' – <big>' + esc(String(i.titulo || '').charAt(0)) + '</big>' + t(String(i.titulo || '').slice(1)) + '</h3><p>' + t(i.texto || '') + '</p></div>' +
+          (n === 1 && x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : ''); }).join('') + '</div>';
       // Hoja de cuaderno con las señales; en computadora, la persona y los adornos alrededor.
       if (x.cuaderno){
         var nota = function(k, f){ return '<svg class="dr-ad ' + k + '" viewBox="0 0 130 128" aria-hidden="true"><path fill="' + f + '" d="M6 14L118 4l9 88-24 24L22 124z"/><path fill="#fff6" d="M127 92l-26 3 2 21z"/><path fill="none" d="M30 42l68-7M33 60l68-7M36 78l66-7M40 96l36-4"/></svg>'; };
