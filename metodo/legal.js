@@ -89,8 +89,10 @@
   st.textContent = CSS;
   document.head.appendChild(st);
 
-  var q = new URLSearchParams(location.search).get('q') || '';
-  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?)$/.test(q) ? q : CFG.slug;
+  var q = (new URLSearchParams(location.search).get('q') || '').replace(/-done$/, '');
+  // En aldenquesada.org/<libro>/ manda la carpeta; en la dirección antigua, el ?q=.
+  var CARPETA = location.hostname.slice(-10) === '.github.io' ? '' : (CFG.libros || {})[location.pathname.split('/')[1]];
+  var SLUG = CARPETA || (/^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?|fin-diabetes(-[a-z0-9]{2,20})?)$/.test(q) ? q : CFG.slug);
   fetch(CFG.url + '/rest/v1/quiz_templates?select=schema&slug=eq.' + SLUG + '&active=eq.true', {
     headers: { apikey: CFG.anon, Authorization: 'Bearer ' + CFG.anon }
   }).then(function(r){ return r.json(); }).then(function(linhas){

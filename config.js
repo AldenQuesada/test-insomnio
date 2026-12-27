@@ -4,5 +4,8 @@
 window.QUIZ_CONFIG = {
   url:  'https://gqibxdwvagjvvhixmcsg.supabase.co',
   anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxaWJ4ZHd2YWdqdnZoaXhtY3NnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyODQ4MzIsImV4cCI6MjEwNTg2MDgzMn0.W1J5Ykd5zg5KmyQ91Hzas2NfAZytJmIgmfi8SwBWLyw',
-  slug: 'insonia'
+  slug: 'insonia',
+  // Carpeta en aldenquesada.org -> página de venta (línea en la base). Lo leen la página, las legales,
+  // la medición y herramientas/publicar_dominio.py. Vivir con Salud no va aquí: sigue en ?q=insonia-vcs.
+  libros: { insomnio: 'insonia', menopausia: 'menopausia', diabetes: 'fin-diabetes', 'adulto-mayor': 'adulto-mayor' }
 };
