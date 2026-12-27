@@ -764,6 +764,8 @@ a.cta{text-wrap:balance}
 /* a super-heroína faz o mesmo que ele, um instante depois e mais acima */
 .dn-sai.dn-ela{animation:dn-sai-ela .5s 6.95s cubic-bezier(.4,0,.8,.7) both}.dn-cruza.dn-ela{top:-13em;animation-delay:7.45s}.dn-pirueta.dn-ela{top:7em;animation-delay:7.92s}
 .dn-galan.dn-ela{left:4.9em;top:12.2em;animation-delay:8.3s}.dn-ela .dn-flutua{animation-delay:9.6s}
+/* heroína sola: hace el recorrido de él y termina abajo, junto al libro */
+.dn-sola .dn-cruza.dn-ela{top:0}.dn-sola .dn-pirueta.dn-ela{top:19em}.dn-sola .dn-galan.dn-ela{top:27em}
 .dn-flutua{position:absolute;animation:dn-flutua 2.6s 8.9s ease-in-out infinite}
 .dn-brilho{left:.05em;top:-4.4em;width:1em;height:1em;fill:#fff;opacity:0;animation:dn-brilho .6s 9.25s ease-out}
 @keyframes dn-on{0%{opacity:0}100%{opacity:1}}
@@ -928,6 +930,12 @@ a.cta{text-wrap:balance}
 .dr-hoja::before{content:"";position:absolute;left:0;right:0;top:-1px;height:31px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='37' height='31'%3E%3Cpath fill='%23fff' d='M4 0h24l-5 17h5v14H6V17h6z'/%3E%3C/svg%3E") 0 0/37px 31px round}
 .dr .dr-hoja ul{margin:0;gap:36px}.dr-ad{display:none}
 .dr-cas{display:grid;gap:12px;margin-bottom:35px}.dr .dr-cas ul{margin:0;gap:10px;text-align:left}.dr-cas li{display:flex;align-items:flex-start;gap:14px;font:400 15.75px/1.6 Poppins,sans-serif}.dr-cas svg{flex:none;width:32px;height:31px;margin-top:-3px;fill:none;stroke:#2e86e8;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
+.dr-cam{margin:10px -10px 44px}#pagina .dr-cam>img{display:block;width:100%;height:auto;margin:0;border-radius:0;box-shadow:none}.dr-cam2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;text-align:left}
+.dr-cam2>div{height:100%;padding:18px 11px 20px;border-radius:12px;background:#eef5ff;border-top:6px solid #3b7de0}.dr-cam2>.dr-cn{background:#fdf0ec;border-color:#de4725}
+#pagina .dr .dr-cam h3{margin:0 0 18px;font:700 17.5px/1.3 Poppins,sans-serif;color:#1d4fa3;text-align:left}#pagina .dr .dr-cam .dr-cn h3{color:#b8341a}.dr-cam h3 svg{display:block;width:32px;height:32px;margin:0 0 8px;fill:none;stroke:#3b7de0;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.dr-cam .dr-cn svg{fill:none;stroke:#de4725;stroke-width:2.2;stroke-linecap:round}
+.dr .dr-cam ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}.dr-cam li{font:400 14.5px/1.5 Poppins,sans-serif;color:#111;overflow-wrap:break-word}.dr-cs li{padding:11px 10px;border-radius:10px;background:#fff}.dr-cs q{quotes:"«" "»"}.dr-cs cite{display:block;margin-top:5px;font:600 13px/1.3 Poppins,sans-serif;color:#5b6474}.dr-cn li{padding:4px 0 12px;border-bottom:1px solid #f0cdc3}.dr-cn li:last-child{border:0}.dr-cn li svg{display:none}
+.dr-cam2>.dr-cn{display:flex;flex-direction:column}.dr-cn ul{flex:1;align-content:space-between}#pagina .dr-cn>img{display:block;width:78%;max-width:200px;height:auto;margin:22px auto 0;border-radius:0;box-shadow:none}
+@media(min-width:1000px){.dr-cam{margin:16px 0 60px}.dr-cam2{gap:34px}.dr-cam2>div{padding:32px 32px 36px}#pagina .dr .dr-cam h3{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-size:27px}.dr-cam h3 svg{flex:none;width:42px;height:42px;margin:0}.dr .dr-cam ul{gap:16px}.dr-cam li{font-size:17px;line-height:1.55}.dr-cs li{padding:16px 20px}.dr-cs cite{font-size:14px}.dr-cn li{display:flex;gap:14px;padding:6px 0 20px}.dr-cn li svg{display:block;flex:none;width:26px;height:28px}}
 .dr-cta{margin:50px 0 14px}.dr-cta a.cta{display:block;width:100%;max-width:415px;margin:0 auto;padding:26px 25px;border-radius:10px;font:500 17.5px/1.35 Poppins,sans-serif;letter-spacing:0;text-transform:none}
 .dr .dr-cta p{font:400 14px/1.5 Poppins,sans-serif;color:#555;margin:12px 0 0;text-align:center}.dr .dr-cta p+p{margin-top:2px}.dr .dr-cta p b{color:#000}
 .dr-lado>img{display:block;width:100%;max-width:360px;max-height:400px;object-fit:contain;margin:0 auto 38px;border-radius:0;box-shadow:none}
@@ -1219,7 +1227,7 @@ h2 .lin{white-space:nowrap}
     esperaCena();
     // Storyboard 2 (adulto-mayor/animacion): a dupla solta a corda, o laço prende o pé do valentão e o casal vira super-herói.
     // Portada angosta: sobra sitio a la derecha del libro, y la cuerda se acerca para que nadie quede cortado.
-    return '<div class="dn-cena"' + (larguraLivro(c.proporcao) ? ' style="--dn-cx:-1.7em"' : '') + ' role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
+    return '<div class="dn-cena' + (P['heroina-final-1'] && !P['galan-1'] ? ' dn-sola' : '') + '"' + (larguraLivro(c.proporcao) ? ' style="--dn-cx:-1.7em"' : '') + ' role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
       pt('dn-sai', p('vuelo-3', 6.85, 7.35)) + pt('dn-sai dn-ela', p('heroina-vuelo-3', 6.95, 7.45)) + pt('dn-cruza', p('vuelo-1', 7.3, 7.8)) + pt('dn-cruza dn-ela', p('heroina-vuelo-1', 7.45, 7.95)) +
       '<div class="dn-pe dn-sombra"></div><div class="dn-queda"' + larguraLivro(c.proporcao) + '><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>' +
       '<svg class="dn-laco" viewBox="0 0 60 40"><g stroke="#3a2616" stroke-width="6.5"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g><g stroke="#cda36b" stroke-width="3.6"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g></svg></div>' +
@@ -1339,6 +1347,11 @@ h2 .lin{white-space:nowrap}
       if (x.temas) return '<div class="dr-temas"><h2>' + t(x.titulo || '') + '</h2>' + x.temas.map(function(i, n){
         return '<div class="dr-tema"><h3>' + t(i.rotulo || '') + ' – <big>' + esc(String(i.titulo || '').charAt(0)) + '</big>' + t(String(i.titulo || '').slice(1)) + '</h3><p>' + t(i.texto || '') + '</p></div>' +
           (n === 1 && x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : ''); }).join('') + '</div>';
+      // Camino que se divide: a la izquierda para quién es (mensajes reales), a la derecha para quién no es. Lado a lado también en el celular.
+      if (x.caminos){ var K = x.caminos, sec = K.si || {}, nop = K.no || {};
+        return '<div class="dr-cam">' + (x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : '') + '<div class="dr-cam2">' +
+          '<div class="dr-cs"><h3>' + si + '<span>' + t(sec.titulo) + '</span></h3><ul>' + (sec.citas || []).map(function(i){ return '<li><q>' + t(i.texto) + '</q><cite>' + esc(i.autor || '') + '</cite></li>'; }).join('') + '</ul></div>' +
+          '<div class="dr-cn"><h3>' + no + '<span>' + t(nop.titulo) + '</span></h3><ul>' + (nop.lista || []).map(function(i){ return '<li>' + no + '<span>' + t(i) + '</span></li>'; }).join('') + '</ul>' + (nop.imagen ? '<img src="' + esc(nop.imagen) + '" alt="' + esc(nop.alt || '') + '" loading="lazy">' : '') + '</div></div></div>'; }
       // Hoja de cuaderno con las señales; en computadora, la persona y los adornos alrededor.
       if (x.cuaderno){
         var nota = function(k, f){ return '<svg class="dr-ad ' + k + '" viewBox="0 0 130 128" aria-hidden="true"><path fill="' + f + '" d="M6 14L118 4l9 88-24 24L22 124z"/><path fill="#fff6" d="M127 92l-26 3 2 21z"/><path fill="none" d="M30 42l68-7M33 60l68-7M36 78l66-7M40 96l36-4"/></svg>'; };
