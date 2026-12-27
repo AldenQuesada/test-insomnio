@@ -380,6 +380,27 @@ ul.itens li .marca svg{width:12px; height:12px; color:var(--noite)}
     border-radius:999px; box-shadow:0 0 22px rgba(216,184,121,.35)}
 }
 
+/* ── barra en tres bloques (barra.modelo = 'tres'): reloj · precio · botón. También en computadora ── */
+.barra.b3{display:grid; grid-template-columns:auto auto auto; justify-content:space-between; align-items:center; column-gap:8px;
+  position:fixed; left:0; right:0; bottom:0; z-index:70; background:var(--noite-3); border-top:1px solid rgba(216,184,121,.35);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); transform:translateY(110%); transition:transform .35s ease;
+  font-family:Montserrat,sans-serif; color:var(--clareza); text-align:center}
+.barra.b3.visivel{transform:none}
+.barra.b3.sin-reloj{grid-template-columns:auto auto; justify-content:space-around}
+.barra.b3 p{margin:0; line-height:1.25; white-space:nowrap; font-family:Montserrat,sans-serif}
+.b3-r p:first-child{font-size:9.5px; font-weight:700; letter-spacing:0; text-transform:uppercase; color:var(--apoio)}
+.barra.b3 .b3-r p+p{font-size:19px; font-weight:800; color:var(--saude); font-variant-numeric:tabular-nums; margin-top:3px}
+.b3-p p:first-child{font-size:11.5px}.b3-p s{opacity:.65}.b3-p b{display:block; font-size:16px; font-weight:800}
+.barra.b3 .b3-p p+p{display:inline-block; margin-top:3px; padding:2px 8px; border-radius:99px; background:#c62828; color:#fff; font-size:11px; font-weight:800}
+.barra.b3 .barra-btn{max-width:none; white-space:normal; background:var(--saude); color:var(--noite); font:800 12.5px/1.25 Montserrat,sans-serif;
+  letter-spacing:.02em; text-align:center; text-decoration:none; padding:12px 14px; border-radius:12px}
+.b3 .barra-btn span{display:block; white-space:nowrap}
+@media(max-width:359px){.barra.b3{column-gap:5px; padding-left:8px; padding-right:8px}.barra.b3 .b3-r p+p{font-size:16px}.b3-r p:first-child{font-size:8.5px}.b3-p p:first-child{font-size:10px}.b3-p b{font-size:14px}.barra.b3 .barra-btn{font-size:11px; padding:11px 9px}}
+@media(min-width:900px){.barra.b3{grid-template-columns:1fr auto 1fr; padding:12px max(24px,calc((100vw - 1040px)/2))}.barra.b3.sin-reloj{grid-template-columns:1fr 1fr}
+  .b3-r,.barra.b3 .barra-btn{justify-self:start}.barra.b3 .barra-btn{justify-self:end; font-size:16px; padding:16px 30px}.b3 .barra-btn span{display:inline}
+  .b3-r{display:flex; align-items:center; gap:14px}.b3-r p:first-child{font-size:12px; text-align:left}.barra.b3 .b3-r p+p{margin:0}.barra.b3 .b3-r p+p{font-size:26px}.b3-p{display:flex; align-items:center; gap:14px}.b3-p p:first-child{font-size:15px}.b3-p b{display:inline; font-size:24px}.barra.b3 .b3-p p+p{font-size:15px; margin:0; padding:4px 12px}
+  body.com-barra{padding-bottom:var(--barra-altura,84px)}}
+
 /* ── contador ── */
 .conta{margin:26px auto 0; max-width:420px}
 .heroi .conta{margin:22px 0 24px}
@@ -1584,7 +1605,9 @@ h2 .lin{white-space:nowrap}
 
   function montarBarra(c){
     if (!c || !c.botao || !CHECKOUT) return;
-    var contar = c.contador !== false;
+    // Tres bloques: barra.minutos (Alden 26/12: 15) o barra.ate, una fecha fija igual para todos. Al llegar a cero, el reloj desaparece.
+    var tres = c.modelo === 'tres', fin = tres ? (c.minutos ? Date.now() + c.minutos * 60000 : Date.parse(c.ate || '')) : NaN;
+    var contar = c.contador !== false && !tres;
     var p = T.preco || {};
     var preco = (p.moeda ? p.moeda + ' ' : '') + (p.por || '');
     // O valor de origem é o MESMO do resto da página. Quando a barra tinha o
@@ -1608,6 +1631,20 @@ h2 .lin{white-space:nowrap}
       // obrigaria a mudar os dois juntos, e aqui o espaço é de uma linha.
       (contar ? '<div class="barra-tempo"><p class="barra-rel-label">'+esc(c.rotulo_tempo || (T.contador||{}).titulo || '')+'</p><p class="barra-rel" id="barra-rel">--:--</p></div>' : '') + '</div>' +
       '<a class="barra-btn" href="' + esc(CHECKOUT) + '" rel="noopener">' + esc(c.botao) + '</a>';
+    if (tres) {
+      el.className = 'barra b3';
+      el.innerHTML = '<div class="b3-r"><p>' + esc(c.rotulo_tempo || '').replace('|', '<br>') + '</p><p></p></div>' +
+        '<div class="b3-p"><p>' + (de ? esc(p.txt_de || 'De') + ' <s>' + esc(de) + '</s> ' + esc(p.txt_por || 'por') + ' ' : '') + '<b>' + esc(preco) + '</b></p>' + (off > 0 ? '<p>' + off + '% ' + esc(c.rotulo_off || 'OFF') + '</p>' : '') + '</div>' +
+        '<a class="barra-btn" href="' + esc(CHECKOUT) + '" rel="noopener">' + esc(c.botao).split('|').map(function(x){ return '<span>' + x.trim() + '</span>'; }).join(' ') + '</a>';
+      var reloj = el.querySelector('.b3-r'), hora = reloj.lastChild, dos = function(n){ return String(n).padStart(2, '0'); };
+      var tic = function(){
+        var q = Math.ceil((fin - Date.now()) / 1000);
+        if (!(q > 0)) { reloj.hidden = true; el.classList.add('sin-reloj'); document.body.classList.remove('com-barra-contador'); clearInterval(cada); return; }
+        var d = Math.floor(q / 86400); hora.textContent = (d ? d + 'd ' : '') + dos(Math.floor(q % 86400 / 3600)) + ':' + dos(Math.floor(q % 3600 / 60)) + ':' + dos(q % 60);
+      };
+      document.body.classList.add('com-barra-contador');
+      var cada = setInterval(tic, 1000); tic();
+    }
     document.body.appendChild(el);
     document.body.classList.add('com-barra');
     function reservarAltura(){document.body.style.setProperty('--barra-altura',el.offsetHeight+'px');}
