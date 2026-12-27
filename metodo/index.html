@@ -751,6 +751,12 @@ a.cta{text-wrap:balance}
 .dn-laco{left:calc(50% - 1.5em);top:-1.7em;width:3em;height:2em;fill:none;stroke-linecap:round}
 .dn-livro{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg);animation:dn-gira .75s 7.5s cubic-bezier(.3,0,.2,1.25) both,dn-vive 6s 8.4s ease-in-out infinite}
 .dn-livro i{position:absolute;display:block;backface-visibility:hidden}
+/* heroi.mockup: baja de canto y se abre en el mockup original del autor, sin rehacerlo */
+.dn-canto{transform:rotateY(-90deg);animation:none}.dn-canto .dn-folhas{animation:dn-off .01s 7.5s forwards}
+.dn-mock{position:absolute;left:-.3em;right:-1.7em;top:-1em;height:31.6em;animation:dn-on .01s 7.5s both,dn-abre .75s 7.5s cubic-bezier(.3,0,.2,1.12) both,dn-mece 6s 8.4s ease-in-out infinite}
+.dn-mock img{display:block;height:100%;width:auto;max-width:none;margin:0 auto}
+@keyframes dn-abre{0%{transform:scaleX(.13)}100%{transform:none}}
+@keyframes dn-mece{0%,100%{transform:none}50%{transform:rotateY(7deg)}}
 .dn-frente{inset:0;transform:translateZ(1.3em)}.dn-verso{inset:0;transform:rotateY(180deg) translateZ(1.3em);background:#e9ecf2;border-radius:.2em}
 .dn-folhas{right:-1.3em;top:.25em;bottom:.25em;width:2.6em;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#efe9dc 0 .1em,#d3ccbc .1em .2em)}
 .dn-sombra{left:5.6em;top:33.5em;width:29.5em;height:3.2em;animation:dn-on .2s 6.35s both}
@@ -1228,9 +1234,10 @@ h2 .lin{white-space:nowrap}
     esperaCena();
     // Storyboard 2 (adulto-mayor/animacion): a dupla solta a corda, o laço prende o pé do valentão e o casal vira super-herói.
     // Portada angosta: sobra sitio a la derecha del libro, y la cuerda se acerca para que nadie quede cortado.
-    return '<div class="dn-cena' + (P['heroina-final-1'] && !P['galan-1'] ? ' dn-sola' : '') + '"' + (larguraLivro(c.proporcao) ? ' style="--dn-cx:-1.7em"' : '') + ' role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
+    return '<div class="dn-cena' + (P['heroina-final-1'] && !P['galan-1'] ? ' dn-sola' : '') + '"' + (larguraLivro(c.proporcao) ? ' style="--dn-cx:' + (c.mockup ? '-.6em' : '-1.7em') + '"' : '') + ' role="img" aria-label="' + esc(c.cena_alt || '') + '"><div class="dn-tela"><div class="dn-chao"></div>' +
       pt('dn-sai', p('vuelo-3', 6.85, 7.35)) + pt('dn-sai dn-ela', p('heroina-vuelo-3', 6.95, 7.45)) + pt('dn-cruza', p('vuelo-1', 7.3, 7.8)) + pt('dn-cruza dn-ela', p('heroina-vuelo-1', 7.45, 7.95)) +
-      '<div class="dn-pe dn-sombra"></div><div class="dn-queda"' + larguraLivro(c.proporcao) + '><span class="dn-corda"></span><div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>' +
+      '<div class="dn-pe dn-sombra"></div><div class="dn-queda"' + larguraLivro(c.proporcao) + '><span class="dn-corda"></span>' + (c.mockup ? '<div class="dn-livro dn-canto"><i class="dn-folhas"></i></div><div class="dn-mock"><img src="' + esc(c.mockup) + '" alt=""></div>' :
+        '<div class="dn-livro"><i class="dn-verso"></i><i class="dn-folhas"></i><i class="dn-frente"><img src="' + esc(c.capa || '') + '" alt=""></i></div>') +
       '<svg class="dn-laco" viewBox="0 0 60 40"><g stroke="#3a2616" stroke-width="6.5"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g><g stroke="#cda36b" stroke-width="3.6"><path d="M30 30C8 34 2 12 14 10s14 12 16 20c2-8 6-22 18-19s4 22-18 19"/><path d="M30 30l-9 9M30 30l10 8"/></g></svg></div>' +
       '<svg class="dn-chicote" viewBox="0 0 140 60"><g fill="none" stroke-linecap="round"><path stroke="#5d4226" stroke-width="3.4" d="M16 38C4 30 0 46 12 49s26-6 14-12c22 14 34 14 46 4s26 8 40-6 6-24-1-33"/><path stroke="#cda36b" stroke-width="2" d="M16 38C4 30 0 46 12 49s26-6 14-12c22 14 34 14 46 4s26 8 40-6 6-24-1-33"/></g></svg>' +
       '<div class="dn-entra">' + pt('dn-avo', '<div class="dn-pe" style="left:-4.6em;top:-.8em;width:9.4em"></div><div class="dn-passo">' + p('pareja-paso').replace('<img src="', '<b class="dn-tira" style="background-image:url(').replace('" alt="">', ')"></b>') + '</div>' + p('pareja-3', 2.55, 4.9) + '<div class="dn-olha">' + p('pareja-4', 4.9) + '</div>') + '</div>' +
