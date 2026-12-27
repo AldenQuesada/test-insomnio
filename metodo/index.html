@@ -794,6 +794,8 @@ a.cta{text-wrap:balance}
 .dn-gluco{left:20em;top:32.9em;animation:dn-flutua 2.6s 9.2s ease-in-out infinite}
 /* heroína sola: hace el recorrido de él y termina abajo, junto al libro */
 .dn-sola .dn-cruza.dn-ela{top:0}.dn-sola .dn-pirueta.dn-ela{top:19em}.dn-sola .dn-galan.dn-ela{top:27em}
+@media(min-width:1000px){.dr-t3 .dr-tema:nth-of-type(3){width:52%;max-width:545px}} /* textos cortos: el 3º tema también queda al lado del libro */
+.dn-pc{display:none}@media(min-width:1000px){.dn-pc{display:inline}.dn-cel{display:none}}
 .dn-flutua{position:absolute;animation:dn-flutua 2.6s 8.9s ease-in-out infinite}
 .dn-brilho{left:.05em;top:-4.4em;width:1em;height:1em;fill:#fff;opacity:0;animation:dn-brilho .6s 9.25s ease-out}
 /* escena de cama (heroi.cena:'cama'): la cama empieza grande y al bajar el libro pasa adelante, a la izquierda */
@@ -923,7 +925,7 @@ a.cta{text-wrap:balance}
   .dq-falso{flex-direction:row;gap:6px;margin:40px 0 44px -4px}.dq-falso h3{flex:0 1 auto}
   .dq-fila{display:grid;grid-template-columns:1fr 400px 1fr;gap:40px;align-items:center;padding:0 60px 0 97px}
   .dq-fila ul{margin:0;gap:25px;justify-items:start}.dq-fila ul + ul{justify-self:end}.dq-fila img{grid-column:2;grid-row:1}.dq-fila ul:last-of-type{grid-column:3;grid-row:1}
-  .dq-fila li{font-size:18px;gap:16px}.dq .so-pc{display:inline}
+  .dq-fila li{font-size:18px;gap:16px}.dq .so-pc{display:inline}.dq .so-cel{display:none}
 }
 @media(min-width:1260px){.dq-antes{margin-right:-40px}.dq-lazo{display:block;position:absolute;top:-28px;left:-82px;width:162px;height:176px;overflow:visible}.dq-lazo + .dq-lazo{left:auto;right:-82px;transform:scaleX(-1)}}
 /* ── Mitos en el formato DONE (bloque `mitos`; usa el fondo y la letra de .dq) ── */
@@ -1296,6 +1298,8 @@ h2 .lin{white-space:nowrap}
       return '<i class="dn-p' + (b != null ? ' dn-vai' : '') + '" style="left:' + m[0] + 'em;top:' + m[1] + 'em;width:' + m[2] + 'em;height:' + m[3] + 'em;transform-origin:' + (-m[0]) + 'em ' + (-m[1]) + 'em' +
         (a != null ? ';--a:' + a + 's' : '') + (b != null ? ';--b:' + b + 's' : '') + '"><img src="' + esc(U + n + '.webp') + '" alt=""></i>';
     }
+    // Pose final: en computadora señala el botón, a la izquierda; en celular el botón queda debajo y, si existe la pose, señala hacia abajo.
+    function final(n, abajo, a){ return P[abajo] ? '<span class="dn-pc">' + p(n, a) + '</span><span class="dn-cel">' + p(abajo, a) + '</span>' : p(n, a); }
     function pt(cl, x){ return '<div class="dn-pt ' + cl + '">' + x + '</div>'; }
     esperaCena();
     var livro = '<div class="dn-pe dn-sombra"></div><div class="dn-queda"' + larguraLivro(c.proporcao) + '><span class="dn-corda"></span>' + (c.mockup ? '<div class="dn-livro dn-canto"><i class="dn-folhas"></i></div><div class="dn-mock"><img src="' + esc(c.mockup) + '" alt=""></div>' :
@@ -1316,8 +1320,8 @@ h2 .lin{white-space:nowrap}
         '<svg class="dn-riscos" viewBox="0 0 80 80"><path d="M14 4v30M26 12v44M38 0v26M50 10v50M62 2v34M70 18v28"/></svg></div>') +
       '<div class="dn-po" style="background-image:url(' + esc(U) + 'polvo.webp)"></div>' + pt('dn-baston', p('baston', 6.4)) + pt('dn-gluco', p('glucometro', 8.9)) + pt('dn-gorra', p('gorra', 5.64)) +
       pt('dn-pirueta', p('vuelo-2', 7.77, 8.15)) + pt('dn-pirueta dn-ela', p('heroina-vuelo-2', 7.92, 8.3)) +
-      pt('dn-galan dn-ela', '<div class="dn-flutua">' + p('heroina-final-1', 8.3, 9.4) + p('heroina-final-2', 9.4, 10.3) + p('heroina-final-3', 10.3) + '</div>') +
-      pt('dn-galan', '<div class="dn-flutua">' + p('galan-1', 8.15, 9.2) + p('galan-2', 9.2, 10.1) + p('galan-3', 10.1) + '<svg class="dn-brilho" viewBox="-10 -10 20 20"><path d="M0-10L2-2 10 0 2 2 0 10-2 2-10 0-2-2z"/></svg></div>') + '</div></div>';
+      pt('dn-galan dn-ela', '<div class="dn-flutua">' + p('heroina-final-1', 8.3, 9.4) + p('heroina-final-2', 9.4, 10.3) + final('heroina-final-3', 'heroina-abajo', 10.3) + '</div>') +
+      pt('dn-galan', '<div class="dn-flutua">' + p('galan-1', 8.15, 9.2) + p('galan-2', 9.2, 10.1) + final('galan-3', 'galan-abajo', 10.1) + '<svg class="dn-brilho" viewBox="-10 -10 20 20"><path d="M0-10L2-2 10 0 2 2 0 10-2 2-10 0-2-2z"/></svg></div>') + '</div></div>';
     // heroi.cena:'cama' (insomnio/animacion): los pensamientos fantasma no dejan dormir a la pareja; el Dr. los laza, baja el libro y ella y él se duermen. Sin poses, solo baja el libro.
     function cenaCama(){
       var hay = P['cama-1'], cuerda = '<span class="dn-corda" style="left:0;top:-40em;height:40.1em"></span>';
@@ -1370,7 +1374,7 @@ h2 .lin{white-space:nowrap}
   // Todo el texto y la imagen vienen de `que_es` en el banco. *azul*, __subrayado__ y «|» como salto de línea solo en computadora.
   function queEs(c){
     if (!c.titulo) return '';
-    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/\s*~\s*/g, ' <br class="so-cel">').replace(/ …/g, '&nbsp;…'); }
     function ps(l, cl){ return '<div class="' + cl + '">' + (l || []).map(function(x){ return '<p>' + t(x) + '</p>'; }).join('') + '</div>'; }
     var marca = c.marca === 'x' ? '<svg class="dq-x" viewBox="0 0 46 46" aria-hidden="true"><path d="M11 12C20 19 28 27 36 36M35 10C27 19 19 27 10 36"/></svg>' : '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25"/><path d="M14 21l9 10L42 8"/></svg>';
     function lista(l){ return '<ul>' + (l || []).map(function(x){ return '<li>' + marca + t(x) + '</li>'; }).join('') + '</ul>'; }
@@ -1399,7 +1403,7 @@ h2 .lin{white-space:nowrap}
   // Todo viene de `historia` en el banco. __subrayado__, **negrita**; «|» = salto de línea solo en computadora.
   function historia(c){
     if (!c.titulo) return '';
-    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/\s*~\s*/g, ' <br class="so-cel">').replace(/ …/g, '&nbsp;…'); }
     function ps(l){ return (l || []).map(function(x){ return '<p>' + t(x) + '</p>'; }).join(''); }
     function img(u, alt){ return u ? '<img src="' + esc(u) + '" alt="' + esc(alt || '') + '" loading="lazy">' : ''; }
     var cores = ['#8b6fd6', '#f08a6b', '#3b7de0', '#e2b53c', '#ee5d7c'], papel = '';
@@ -1421,7 +1425,7 @@ h2 .lin{white-space:nowrap}
 
   // Relato en el formato DONE: `piezas` en orden. {p}, {h}, {no:[…]}, {si:[…]} o {lado:'derecha'|'izquierda', imagen, alt, piezas}. Sirve para cualquier bloque del banco con `modelo: 'relato'`.
   function relato(c){
-    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/==([^=]+)==/g, '<mark>$1</mark>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/ …/g, '&nbsp;…'); }
+    function t(x){ return esc(x || '').replace(/__([^_]+)__/g, '<u>$1</u>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/==([^=]+)==/g, '<mark>$1</mark>').replace(/\s*\|\s*/g, ' <br class="so-pc">').replace(/\s*~\s*/g, ' <br class="so-cel">').replace(/ …/g, '&nbsp;…'); }
     var no = '<svg viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2C6 2 1.500 8 1.500 15S7 28 14 28 26.500 22 26.500 15 21 2 14 2.500M8 8.500l12 13M20 8L8.500 21.500"/></svg>', si = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M37 13A17 17 0 1 0 40 25"/><path d="M14 21l9 10L42 8"/></svg>';
     function pinta(l){ return (l || []).map(function(x){
       if (x.h) return '<h2>' + t(x.h) + '</h2>' + (x.sub ? '<p class="dr-sub">' + t(x.sub) + '</p>' : '');
@@ -1443,8 +1447,8 @@ h2 .lin{white-space:nowrap}
       // Lista de casillas en dos columnas y botón con el precio debajo, como en la referencia.
       if (x.casillas) return '<div class="dr-cas">' + x.casillas.map(function(col){ return '<ul>' + col.map(function(i){ return '<li><svg viewBox="0 0 32 31" aria-hidden="true"><path d="M3 5C11 3.500 18 4.500 27 4c-.5 8 .5 15 0 23-8 1-16 0-23.500 1C4 20 3 12 3.500 4"/><path d="M9 15l5.500 6.500L30 2"/></svg><span>' + t(i) + '</span></li>'; }).join('') + '</ul>'; }).join('') + '</div>';
       // Caja crema con los temas del libro (inicial grande) y el libro abierto; en el celular la imagen va tras el 2º tema.
-      if (x.temas) return '<div class="dr-temas"><h2>' + t(x.titulo || '') + '</h2>' + x.temas.map(function(i, n){
-        return '<div class="dr-tema"><h3>' + t(i.rotulo || '') + ' – <big>' + esc(String(i.titulo || '').charAt(0)) + '</big>' + t(String(i.titulo || '').slice(1)) + '</h3><p>' + t(i.texto || '') + '</p></div>' +
+      if (x.temas) return '<div class="dr-temas' + (x.estrechos === 3 ? ' dr-t3' : '') + '"><h2>' + t(x.titulo || '') + '</h2>' + x.temas.map(function(i, n){
+        return '<div class="dr-tema"><h3>' + t(String(i.rotulo || '').replace(/~$/, '')) + ' – ' + (/~$/.test(i.rotulo) ? '<br class="so-cel">' : '') + '<big>' + esc(String(i.titulo || '').charAt(0)) + '</big>' + t(String(i.titulo || '').slice(1)) + '</h3><p>' + t(i.texto || '') + '</p></div>' +
           (n === 1 && x.imagen ? '<img src="' + esc(x.imagen) + '" alt="' + esc(x.alt || '') + '" loading="lazy">' : ''); }).join('') + '</div>';
       // Camino que se divide: a la izquierda para quién es (mensajes reales), a la derecha para quién no es. Lado a lado también en el celular.
       if (x.caminos){ var K = x.caminos, sec = K.si || {}, nop = K.no || {};
