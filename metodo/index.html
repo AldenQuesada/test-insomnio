@@ -1189,7 +1189,9 @@ h2 .lin{white-space:nowrap}
   // Página de outra vitrine (?q=insonia-vcs = Vivir con Salud): mesmo código, conteúdo e
   // checkout da linha própria no banco. Só aceita variação do produto desta pasta.
   // ?q=menopausia = página de venta de otro libro: mismo molde, contenido en su propia línea.
-  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?|fin-diabetes(-[a-z0-9]{2,20})?)$/.test(url.get('q') || '') ? url.get('q') : CFG.slug;
+  // Las direcciones viejas de prueba (…-done) abren la página que vende.
+  var PEDIDA = (url.get('q') || '').replace(/-done$/, '');
+  var SLUG = /^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?|fin-diabetes(-[a-z0-9]{2,20})?)$/.test(PEDIDA) ? PEDIDA : CFG.slug;
   var ES_INSONIA = SLUG.indexOf('insonia') === 0;
 
   // Checkout da Hotmart leva a origem da visita (utm da chegada) em src e sck,
@@ -2534,9 +2536,16 @@ h2 .lin{white-space:nowrap}
     } else { andar(); }
   }
 
-  fetch(CFG.url + '/rest/v1/quiz_templates?select=id,schema&slug=eq.' + encodeURIComponent(SLUG) + '&active=eq.true', {
-    headers: { apikey: CFG.anon, Authorization: 'Bearer ' + CFG.anon }
-  }).then(function(r){ return r.json(); }).then(function(linhas){
+  // Corte de conexión: reintenta sola a 1, 2 y 4 segundos antes de mostrar el aviso.
+  function buscar(n){
+    return fetch(CFG.url + '/rest/v1/quiz_templates?select=id,schema&slug=eq.' + encodeURIComponent(SLUG) + '&active=eq.true', {
+      headers: { apikey: CFG.anon, Authorization: 'Bearer ' + CFG.anon }
+    }).then(function(r){ if (r.ok === false) throw new Error('banco ' + r.status); return r.json(); }).catch(function(e){
+      if (n >= 3) throw e;
+      return new Promise(function(ok){ setTimeout(ok, 1000 * Math.pow(2, n)); }).then(function(){ return buscar(n + 1); });
+    });
+  }
+  buscar(0).then(function(linhas){
     if (!linhas || !linhas.length) throw new Error('página no encontrada');
     ESQ = linhas[0].schema || {};
     var QUIZ_ID = linhas[0].id;
