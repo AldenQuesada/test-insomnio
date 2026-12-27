@@ -180,15 +180,30 @@
 
     // Blocos vistos: cada seção marcada com `data-bloco`, uma vez quando metade
     // dela aparece. É o que mostra em que ponto da página as pessoas desistem.
+    // Quien toca un botón que baja (`ir_a`) pasa volando por los bloques del medio: mientras dura
+    // la bajada no se cuentan; al parar se cuenta solo el que quedó en pantalla.
+    var enCentro = {}, saltando = false;
+    function visto(b){
+      uma('bloco-' + b, function(){
+        gravar('bloco', { bloco: b, segundos: Math.round((agora() - inicio) / 1000) });
+      });
+    }
+    function salto(){
+      if (saltando) return;
+      saltando = true;
+      var antes = -1, vueltas = 0, reloj = setInterval(function(){
+        var y = Math.round(window.scrollY);
+        if (y !== antes && ++vueltas < 25) { antes = y; return; }
+        clearInterval(reloj); saltando = false;
+        Object.keys(enCentro).forEach(function(b){ if (enCentro[b]) visto(b); });
+      }, 300);
+    }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function(es){
         es.forEach(function(e){
-          if (!e.isIntersecting) return;
           var b = e.target.getAttribute('data-bloco');
-          uma('bloco-' + b, function(){
-            gravar('bloco', { bloco: b, segundos: Math.round((agora() - inicio) / 1000) });
-          });
-          io.unobserve(e.target);
+          enCentro[b] = e.isIntersecting;
+          if (e.isIntersecting && !saltando) visto(b);
         });
       // Conta quando o bloco cruza a linha do MEIO da tela. «Metade do bloco
       // visível» nunca acontece com bloco mais alto que a tela do celular, e
@@ -203,6 +218,7 @@
       if (!a) return;
       // botão que só desce até um bloco (`ir_a`): não é ida ao checkout
       if (a.getAttribute('data-ir-a')) {
+        salto();
         gravar('ir', { a: a.getAttribute('data-ir-a'), texto: (a.textContent || '').trim().slice(0, 60),
                        segundos: Math.round((agora() - inicio) / 1000), rolou: rolouMax }, true);
         return;
