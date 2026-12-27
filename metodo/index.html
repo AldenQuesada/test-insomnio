@@ -1150,14 +1150,14 @@ h2 .lin{white-space:nowrap}
 
 </style>
 
-<div id="letreiro" class="letreiro" hidden></div>
+<div id="letreiro" class="letreiro" data-clarity-mask="true" hidden></div>
 <div id="previa" class="aviso-previa oculto"></div>
 <main id="pagina"></main>
 
 <script src="vendor/page-flip.browser.js"></script>
 <script src="../config.js"></script>
 <script src="../analytics/journey.js?v=2"></script>
-<script src="rastreio.js?v=ir-1"></script>
+<script src="rastreio.js?v=total-1"></script>
 <script>
   // Botão com `ir_a` (banco): desce suave até o bloco pedido.
   document.addEventListener('click', function(ev){
@@ -2287,7 +2287,7 @@ h2 .lin{white-space:nowrap}
     var t = pessoa.nome ? pessoa.nome + ', ' : '';
     if (pessoa.pior) t += 'lo que más te pesa es ' + pessoa.pior + '. ';
     t += 'Esto fue escrito exactamente para eso.';
-    return secao('<p style="font-size:18px;color:var(--clareza)">' + esc(t) + '</p>');
+    return secao('<p data-clarity-mask="true" style="font-size:18px;color:var(--clareza)">' + esc(t) + '</p>');
   }
 
   function galeriaHtml(c){

@@ -104,6 +104,36 @@
     gravar('tempo', { segundos: seg, rolou: rolouMax }, true);
   }
 
+  // ── Carga ───────────────────────────────────────────────────────────
+  // Milisegundos desde que la persona tocó el enlace: servidor, primera imagen en pantalla (fcp), lo más grande (lcp),
+  // textos listos (contenido) y comienzo de la animación (escena). Un solo registro por visita, a los 12 s o al salir.
+  var lcp = 0, fallos = 0, pantalla = 0;
+  try { new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){ lcp = Math.round(e.startTime); }); }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
+  window.addEventListener('error', function(ev){
+    if (fallos >= 5) return;
+    var t = ev.target, img = t && t !== window && (t.src || t.href);
+    if (img && /clarity|facebook|googletag/.test(img)) return;
+    fallos++;
+    gravar('fallo', { que: img ? 'archivo' : 'codigo', detalle: String(img || ev.message || '').split('?')[0].slice(0, 160), linea: ev.lineno || 0 });
+  }, true);
+  function medirCarga(){
+    var contenido = Math.round(performance.now()), escena = 0, listo = false;
+    pantalla = document.visibilityState === 'hidden' ? 1 : 0;   // abierta en segundo plano: la carga no vale para el promedio
+    var cena = document.querySelector('.dn-cena');
+    var vigia = cena && setInterval(function(){ if (cena.classList.contains('viva')) { escena = Math.round(performance.now()); clearInterval(vigia); } }, 100);
+    function enviar(){
+      if (listo) return; listo = true; clearInterval(vigia);
+      var n = (performance.getEntriesByType('navigation') || [])[0] || {}, f = 0, c = navigator.connection || {};
+      (performance.getEntriesByType('paint') || []).forEach(function(e){ if (e.name === 'first-contentful-paint') f = Math.round(e.startTime); });
+      gravar('carga', { servidor: Math.round(n.responseStart || 0), fcp: f, lcp: lcp, contenido: contenido, escena: escena, con_escena: !!cena,
+                        completa: Math.round(n.loadEventEnd || 0), red: c.effectiveType || '', segundo_plano: !!pantalla,
+                        antes_de_ver: !!cena && !escena, tipo: n.type || '' }, true);
+    }
+    setTimeout(enviar, 12000);
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') enviar(); });
+    window.addEventListener('pagehide', enviar);
+  }
+
   R.iniciar = function(o){
     cfg = o || {};
     var r = cfg.resultado;
@@ -186,6 +216,20 @@
       anunciar('InitiateCheckout', 'begin_checkout', { content_name: 'tsl-insonia', boton: onde });
     }, true);
 
+    // Todo toque que no es de compra: preguntas abiertas, enlaces legales, hojear, flechas
+    var toques = 0;
+    document.addEventListener('click', function(ev){
+      var a = ev.target.closest && ev.target.closest('a, button, summary');
+      if (!a || toques >= 40 || a.closest('.cta, .barra-btn, .pv-cta')) return;
+      toques++;
+      var b = a.closest('[data-bloco]'), d = a.parentNode, u = '';
+      try { if (a.href) { u = new URL(a.href, location.href); u = u.host + u.pathname; } } catch (e) {}
+      gravar('toque', { que: a.tagName === 'SUMMARY' ? (d && d.open ? 'pregunta_cerrada' : 'pregunta_abierta') : a.tagName === 'A' ? 'enlace' : 'boton',
+                        texto: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 80), destino: u.slice(0, 120),
+                        bloco: b ? b.getAttribute('data-bloco') : '', segundos: Math.round((agora() - inicio) / 1000), rolou: rolouMax }, true);
+    }, true);
+
+    medirCarga();
     document.addEventListener('visibilitychange', function(){
       if (document.visibilityState === 'hidden') enviarTempo();
       else visivelDesde = agora();
