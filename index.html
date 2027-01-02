@@ -517,7 +517,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       if (!s.perguntas.length) return linha;
       TITULO_LIVRO = (linha.schema['intro_' + i] || {}).primeira_headline_linhas || null;
       ['perguntas', 'intro_' + i, 'textos_' + i, 'sexo_opcoes_' + i,
-       'escalas', 'escalas_f', 'escalas_' + i, 'escalas_' + i + '_f'].forEach(function(k){
+       'telas', 'escalas', 'escalas_f', 'escalas_' + i, 'escalas_' + i + '_f'].forEach(function(k){
         if (s[k]) linha.schema[k] = s[k];
       });
       // O título editado vale: `headline_linhas` (a versão em degraus) só fica se ainda for o mesmo texto.
@@ -629,6 +629,23 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     if (bar) bar.setAttribute('aria-valuenow', pct);
   }
 
+  // Telas fora das perguntas (sexo, nome, contato, final): texto e liga/desliga vêm de `schema.telas`, do editor.
+  // Sem a chave, tudo como sempre foi.
+  function tl(nome, campo, padrao){
+    var v = ((quiz.schema.telas || {})[nome] || {})[campo];
+    return v == null ? padrao : v;
+  }
+  function ligada(nome){ return tl(nome, 'ativa', true) !== false; }
+  function depoisDaEntrada(){ if (ligada('sexo')) telaSexo(); else if (ligada('nome')) telaNome(telaAbertura); else irPara(0); }
+  function antesDasPerguntas(){ if (ligada('nome')) telaNome(ligada('sexo') ? null : telaAbertura); else if (ligada('sexo')) telaSexo(); else telaAbertura(); }
+  function rotulo(v){ return v ? '<p class="passo-n">' + esc(v) + '</p>' : ''; }
+  function paragrafo(v){ return v ? '<p class="apoio">' + esc(v) + '</p>' : ''; }
+  function tituloFinal(){
+    var v = tl('final', 'titulo', ''), x = tl('final', 'texto', '');
+    return (v ? '<h1 style="text-align:center">' + realcar(v, {}).replace(/\n/g, '<br>') + '</h1>' : BLOCOS.headline({ headline_linhas: TITULO_LIVRO })) +
+      (x ? '<p class="apoio" style="text-align:center">' + esc(x).replace(/\n/g, '<br>') + '</p>' : '');
+  }
+
   function irPara(n){
     passo = n;
     pintarProgresso();
@@ -733,7 +750,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       irPara(passo + 1);
     };
     tela.querySelector('.nav-ant').onclick = function(){
-      if (passo > 0) irPara(passo - 1); else telaNome();
+      if (passo > 0) irPara(passo - 1); else antesDasPerguntas();
     };
   }
 
@@ -747,7 +764,21 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     return im.url || im[pessoa.sexo === 'm' ? 'm' : 'f'] || '';
   }
 
+  // WhatsApp desligado no editor: grava as respostas e abre a tela final. Falha de rede não prende a pessoa.
+  function terminarSemContato(){
+    emTela('enviando');
+    var base = { p_slug: EDITOR.slug, p_respostas: respostas, p_nome: pessoa.nome, p_whatsapp: null, p_sexo: pessoa.sexo || null,
+                 p_pais: null, p_fbclid: fbclid, p_session_id: sessao, p_utm: utm };
+    var falhou = function(){ evento('erro', { motivo: 'submit' }); };
+    editorRpc('igbot_quiz_enviar', base).catch(falhou);
+    api('rpc/submit_quiz', { p_slug: SLUG, p_answers: respostas, p_nome: pessoa.nome, p_whatsapp: null, p_sexo: pessoa.sexo || null,
+      p_pais: null, p_fbclid: fbclid, p_session_id: sessao, p_utm: utm }).catch(falhou);
+    rastrear('final', { content_name: 'quiz-' + SLUG });
+    guardarResultado({}); mostrarResultado({});
+  }
+
   function pedirContato(){
+    if (SEM_NOTA && !ligada('contato')) { terminarSemContato(); return; }
     // Se a lista ainda estiver a caminho, espera aqui em vez de desenhar um
     // seletor vazio. Na prática nunca espera: foi pedida sete perguntas atrás.
     carregarPaises().then(montarContato);
@@ -758,10 +789,10 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     progresso.style.width = '100%';
     var nome = primeiroNome();
     tela.innerHTML =
-      '<p class="passo-n">' + t('contato_rotulo','Última pergunta') + '</p>' +
+      rotulo(tl('contato', 'rotulo', t('contato_rotulo','Última pergunta'))) +
       '<h1></h1>' +
-      (SEM_NOTA ? '' : '<p class="apoio">' + t('contato_apoio','A sua pontuação já está calculada.') + '</p>') +
-      '<label class="campo"><span>' + t('contato_campo','Seu WhatsApp') + '</span>' +
+      (SEM_NOTA ? paragrafo(tl('contato', 'apoio', '')) : '<p class="apoio">' + t('contato_apoio','A sua pontuação já está calculada.') + '</p>') +
+      '<label class="campo"><span>' + esc(tl('contato', 'campo', t('contato_campo','Seu WhatsApp'))) + '</span>' +
         '<span class="fone-linha">' +
         '<select id="ddi" aria-label="' + esc(t('aria_ddi','Código do país')) + '"></select>' +
         '<input id="fone" type="tel" inputmode="numeric" autocomplete="tel" autofocus></span></label>' +
@@ -769,9 +800,9 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       '<button class="principal" id="enviar" disabled>' + t('contato_botao','Ver o meu resultado') + '</button>' +
       '<div class="erro oculto" id="erro"></div>' +
       '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>';
-    var pergTit = SEM_NOTA ? t('contato_campo','Seu WhatsApp') : t('contato_titulo','Para onde envio o seu resultado?');
+    var pergTit = SEM_NOTA ? tl('contato', 'titulo', t('contato_campo','Seu WhatsApp')) : t('contato_titulo','Para onde envio o seu resultado?');
     tela.querySelector('h1').textContent = SEM_NOTA ? pergTit : comNome(nome, pergTit);
-    if (SEM_NOTA) document.getElementById('enviar').textContent = t('nome_botao','Continuar');
+    if (SEM_NOTA) document.getElementById('enviar').textContent = tl('contato', 'botao', t('nome_botao','Continuar'));
 
     var sel = document.getElementById('ddi');
     var fone = document.getElementById('fone');
@@ -874,7 +905,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         // como se tivesse desistido.
         evento('erro', { motivo: 'submit', pais: pessoa.pais && pessoa.pais.codigo });
         botao.disabled = false;
-        botao.textContent = SEM_NOTA ? t('nome_botao','Continuar') : t('contato_botao','Ver o meu resultado');
+        botao.textContent = SEM_NOTA ? tl('contato', 'botao', t('nome_botao','Continuar')) : t('contato_botao','Ver o meu resultado');
         var e = document.getElementById('erro');
         e.textContent = t('contato_erro','Não consegui enviar agora. Confira a conexão e toque de novo.');
         e.classList.remove('oculto');
@@ -1023,11 +1054,13 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var cta  = quiz.schema.resultado_cta || {};
     // resultado_pior vazio no banco = a linha "o que mais pesa" não aparece.
     var pior = (T.resultado_pior === '') ? null : piorItem();
+    var fotos = tl('final', 'imagens', null);
+    if (fotos != null) cta = Object.assign({}, cta, { imagens: fotos.split(/\s+/).filter(Boolean) });
     var n = 0;
     function atraso(){ return ' style="animation-delay:' + (n++ * 70) + 'ms"'; }
     // Sem nota: sobra o título do livro (o mesmo da abertura), os mockups e o botão.
     if (SEM_NOTA) res = { aviso: '' };
-    var tituloLivro = SEM_NOTA ? BLOCOS.headline({ headline_linhas: TITULO_LIVRO }) : '';
+    var tituloLivro = SEM_NOTA ? tituloFinal() : '';
 
     tela.innerHTML = (SEM_NOTA ? tituloLivro :
       '<p class="passo-n surge"' + atraso() + '>' +
@@ -1058,7 +1091,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
                  // aberto atrás, e `noopener` impede que a página de destino
                  // mexa nesta.
                  ' target="_blank" rel="noopener">' +
-                 esc(cta.texto || '') + '</a></div>' : '');
+                 esc(tl('final', 'botao', '') || cta.texto || '') + '</a></div>' : '');
 
     var pilula = tela.querySelector('.faixa');
     if (SEM_NOTA) ajustarComFonte();
@@ -1359,7 +1392,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       evento('start');
       rastrear('inicio');
       carregarPaises();
-      telaSexo();
+      depoisDaEntrada();
     };
   }
 
@@ -1375,9 +1408,9 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var c = quiz.schema['intro_' + IDIOMA] || quiz.schema.intro || {};
     var topo = primeira && c.primeira_headline_linhas ? '<div style="margin-bottom:22px">' + BLOCOS.headline({ headline_linhas: c.primeira_headline_linhas }) + '</div>' : '';
     tela.innerHTML = topo +
-      '<p class="passo-n">' + t('rotulo_inicio','Para começar') + '</p>' +
-      '<h2 class="pergunta">' + t('sexo_titulo','Você é homem ou mulher?') + '</h2>' +
-      '<p class="apoio">' + t('sexo_apoio','O sono muda bastante entre os dois, e as próximas perguntas se ajustam.') + '</p>' +
+      rotulo(tl('sexo', 'rotulo', t('rotulo_inicio','Para começar'))) +
+      '<h2 class="pergunta">' + esc(tl('sexo', 'titulo', t('sexo_titulo','Você é homem ou mulher?'))) + '</h2>' +
+      paragrafo(tl('sexo', 'apoio', t('sexo_apoio','O sono muda bastante entre os dois, e as próximas perguntas se ajustam.'))) +
       '<div class="opcoes"></div>' +
       (primeira ? '' : '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>');
     if (!primeira) tela.querySelector('.voltar').onclick = telaAbertura;
@@ -1409,10 +1442,10 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'opcao';
       b.innerHTML = '<span class="marca"></span>' +
-        (o.imagem ? '<img src="' + esc(o.imagem) + '" alt="' + esc(o.alt || '') +
+        (tl('sexo', 'foto_' + o.valor, o.imagem) ? '<img src="' + esc(tl('sexo', 'foto_' + o.valor, o.imagem)) + '" alt="' + esc(o.alt || '') +
                     '" width="88" height="88" loading="eager">' : '') +
         '<span></span>';
-      b.lastChild.textContent = o.rotulo;
+      b.lastChild.textContent = tl('sexo', o.valor, o.rotulo);
       b.onclick = function(){
         if (avancou) return;
         avancou = true;
@@ -1431,16 +1464,17 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   // voltar = a tela de onde veio (a abertura, quando o sexo é escolhido nela).
   var voltarDoNome = null;
   function telaNome(voltar){
+    if (voltar && !ligada('nome')) { irPara(0); return; }
     voltar = voltar || voltarDoNome || telaSexo;
     voltarDoNome = voltar;
     emTela('nome');
     progresso.style.width = '16%';
     tela.innerHTML =
-      '<p class="passo-n">' + t('rotulo_inicio','Para começar') + '</p>' +
-      '<h2 class="pergunta">' + t('nome_titulo','Como você se chama?') + '</h2>' +
-      '<p class="apoio">' + t('nome_apoio','Só para eu não te tratar por "você" o teste inteiro.') + '</p>' +
-      '<label class="campo"><input id="nome" type="text" autocomplete="given-name" placeholder="' + t('nome_placeholder','Seu primeiro nome') + '" autofocus></label>' +
-      '<button class="principal" id="seguir" disabled>' + t('nome_botao','Continuar') + '</button>' +
+      rotulo(tl('nome', 'rotulo', t('rotulo_inicio','Para começar'))) +
+      '<h2 class="pergunta">' + esc(tl('nome', 'titulo', t('nome_titulo','Como você se chama?'))) + '</h2>' +
+      paragrafo(tl('nome', 'apoio', t('nome_apoio','Só para eu não te tratar por "você" o teste inteiro.'))) +
+      '<label class="campo"><input id="nome" type="text" autocomplete="given-name" placeholder="' + esc(tl('nome', 'campo', t('nome_placeholder','Seu primeiro nome'))) + '" autofocus></label>' +
+      '<button class="principal" id="seguir" disabled>' + esc(tl('nome', 'botao', t('nome_botao','Continuar'))) + '</button>' +
       '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>';
     var campo = document.getElementById('nome');
     var botao = document.getElementById('seguir');
