@@ -478,6 +478,39 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   // O clique do anúncio: é o que liga o lead de volta à peça que o trouxe.
   var fbclid = url.get('fbclid');
 
+  // Quiz editado pelo Luiz no adspy. Só as telas de perguntas vêm de lá; `resultado_cta`, `tsl_es` e
+  // `rastreio` ficam de fora de propósito, para nenhuma edição desviar venda nem pixel.
+  // Se o editor não responder em 4 s ou vier sem perguntas, o quiz da linha do ar assume.
+  var EDITOR = (CFG.editor || {})[SLUG] || null;
+  var SEM_NOTA = false, TITULO_LIVRO = null;
+  function editorRpc(nome, corpo){
+    return fetch(EDITOR.url + '/rest/v1/rpc/' + nome, {
+      method: 'POST',
+      headers: { 'apikey': EDITOR.chave, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo)
+    }).then(function(r){ if (!r.ok) throw new Error('editor ' + r.status); return r.json(); });
+  }
+  function aplicarEditor(linha){
+    if (!EDITOR) return Promise.resolve(linha);
+    var limite = new Promise(function(_, nao){ setTimeout(function(){ nao(new Error('tempo')); }, 4000); });
+    return Promise.race([editorRpc('igbot_quiz_publico', { p_slug: EDITOR.slug }), limite]).then(function(q){
+      var s = (q && q.schema) || {}, i = linha.idioma || 'pt';
+      var uteis = (s.perguntas || []).filter(function(p){ return p.tipo === 'scale' || p.tipo === 'escolha'; });
+      if (!uteis.length) return linha;
+      TITULO_LIVRO = (linha.schema['intro_' + i] || {}).primeira_headline_linhas || null;
+      ['perguntas', 'intro_' + i, 'textos_' + i, 'sexo_opcoes_' + i,
+       'escalas', 'escalas_f', 'escalas_' + i, 'escalas_' + i + '_f'].forEach(function(k){
+        if (s[k]) linha.schema[k] = s[k];
+      });
+      // O título editado vale: `headline_linhas` (a versão em degraus) só fica se ainda for o mesmo texto.
+      var ab = linha.schema['intro_' + i] || {};
+      var emLinhas = (ab.headline_linhas || []).map(function(l){ return l.texto; }).join('\n');
+      if (ab.headline && emLinhas && ab.headline.trim() !== emLinhas.trim()) delete ab.headline_linhas;
+      SEM_NOTA = true;
+      return linha;
+    }).catch(function(){ return linha; });
+  }
+
   function api(caminho, corpo){
     return fetch(CFG.url + '/rest/v1/' + caminho, {
       method: corpo ? 'POST' : 'GET',
@@ -678,7 +711,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     tela.innerHTML =
       '<p class="passo-n">' + t('contato_rotulo','Última pergunta') + '</p>' +
       '<h1></h1>' +
-      '<p class="apoio">' + t('contato_apoio','A sua pontuação já está calculada.') + '</p>' +
+      (SEM_NOTA ? '' : '<p class="apoio">' + t('contato_apoio','A sua pontuação já está calculada.') + '</p>') +
       '<label class="campo"><span>' + t('contato_campo','Seu WhatsApp') + '</span>' +
         '<span class="fone-linha">' +
         '<select id="ddi" aria-label="' + esc(t('aria_ddi','Código do país')) + '"></select>' +
@@ -687,9 +720,9 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       '<button class="principal" id="enviar" disabled>' + t('contato_botao','Ver o meu resultado') + '</button>' +
       '<div class="erro oculto" id="erro"></div>' +
       '<button class="voltar" type="button">' + t('voltar','← voltar') + '</button>';
-    var pergTit = t('contato_titulo','Para onde envio o seu resultado?');
-    tela.querySelector('h1').textContent =
-      comNome(nome, pergTit);
+    var pergTit = SEM_NOTA ? t('contato_campo','Seu WhatsApp') : t('contato_titulo','Para onde envio o seu resultado?');
+    tela.querySelector('h1').textContent = SEM_NOTA ? pergTit : comNome(nome, pergTit);
+    if (SEM_NOTA) document.getElementById('enviar').textContent = t('nome_botao','Continuar');
 
     var sel = document.getElementById('ddi');
     var fone = document.getElementById('fone');
@@ -747,8 +780,15 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
 
     botao.onclick = function(){
       botao.disabled = true;
-      botao.textContent = t('contato_enviando','Calculando…');
-      fetch(CFG.url + '/rest/v1/rpc/submit_quiz', {
+      if (!SEM_NOTA) botao.textContent = t('contato_enviando','Calculando…');
+      // Sem nota (Alden 01/01/2027): o contato fica no adspy, no quiz do Luiz. Aqui vai a mesma resposta
+      // SEM o telefone: conta no funil, mas não dispara a mensagem da Lupita, que leva nota.
+      (SEM_NOTA ? editorRpc('igbot_quiz_enviar', {
+        p_slug: EDITOR.slug, p_respostas: respostas, p_nome: pessoa.nome, p_whatsapp: fone.value,
+        p_sexo: pessoa.sexo, p_pais: pessoa.pais && pessoa.pais.codigo, p_fbclid: fbclid,
+        p_session_id: sessao, p_utm: utm
+      }).then(function(x){ if (!x || !x.ok) throw new Error('editor'); }) : Promise.resolve())
+      .then(function(){ return fetch(CFG.url + '/rest/v1/rpc/submit_quiz', {
         method: 'POST',
         headers: {
           'apikey': CFG.anon,
@@ -759,14 +799,14 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
           p_slug: SLUG,
           p_answers: respostas,
           p_nome: pessoa.nome,
-          p_whatsapp: fone.value,
+          p_whatsapp: SEM_NOTA ? null : fone.value,
           p_sexo: pessoa.sexo,
           p_pais: pessoa.pais && pessoa.pais.codigo,
           p_fbclid: fbclid,
           p_session_id: sessao,
           p_utm: utm
         })
-      })
+      }); })
       .then(function(r){ return r.json(); })
       .then(function(res){
         if (!res || !res.ok) throw new Error((res && res.erro) || 'falhou');
@@ -785,7 +825,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         // como se tivesse desistido.
         evento('erro', { motivo: 'submit', pais: pessoa.pais && pessoa.pais.codigo });
         botao.disabled = false;
-        botao.textContent = t('contato_botao','Ver o meu resultado');
+        botao.textContent = SEM_NOTA ? t('nome_botao','Continuar') : t('contato_botao','Ver o meu resultado');
         var e = document.getElementById('erro');
         e.textContent = t('contato_erro','Não consegui enviar agora. Confira a conexão e toque de novo.');
         e.classList.remove('oculto');
@@ -908,6 +948,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   // traduz pelo mesmo `schema`, que é a única fonte dessa tabela.
   function guardarResultado(res){
     try {
+      // v:2 = sem nota: a página de venda ignora o resultado e só continua a mesma sessão.
+      if (SEM_NOTA) {
+        localStorage.setItem('insonia_resultado', JSON.stringify({ v: 2, quando: Date.now(), sessao: sessao }));
+        return;
+      }
       localStorage.setItem('insonia_resultado', JSON.stringify({
         v: 1,
         nota:   res.score,
@@ -931,8 +976,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var pior = (T.resultado_pior === '') ? null : piorItem();
     var n = 0;
     function atraso(){ return ' style="animation-delay:' + (n++ * 70) + 'ms"'; }
+    // Sem nota: sobra o título do livro (o mesmo da abertura), os mockups e o botão.
+    if (SEM_NOTA) res = { aviso: '' };
+    var tituloLivro = SEM_NOTA ? BLOCOS.headline({ headline_linhas: TITULO_LIVRO }) : '';
 
-    tela.innerHTML =
+    tela.innerHTML = (SEM_NOTA ? tituloLivro :
       '<p class="passo-n surge"' + atraso() + '>' +
         esc(t('resultado_rotulo','seu resultado')) + '</p>' +
       '<div class="nota surge"' + atraso() + '><span id="conta">0</span>' +
@@ -940,7 +988,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       barraEscala(res.faixa, res.maximo, atraso()) +
       '<div class="faixa surge"' + atraso() + '></div>' +
       '<h1 class="surge"' + atraso() + '></h1>' +
-      (pior ? '<p class="pior surge"' + atraso() + '></p>' : '') +
+      (pior ? '<p class="pior surge"' + atraso() + '></p>' : '')) +
       (faixaCorpo[res.faixa] ? '<p class="apoio surge"' + atraso() + '></p>' : '') +
       // A chamada e o botão são uma peça só: a chamada manda tocar no botão,
       // então sem botão ela não pode existir. E sem a URL da TSL no banco o
@@ -964,8 +1012,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
                  esc(cta.texto || '') + '</a></div>' : '');
 
     var pilula = tela.querySelector('.faixa');
-    pilula.textContent = tituloTraduzido(res.faixa) || res.titulo;
-    tela.querySelector('h1').textContent = tituloDaFaixa(res.faixa);
+    if (SEM_NOTA) ajustarComFonte();
+    else {
+      pilula.textContent = tituloTraduzido(res.faixa) || res.titulo;
+      tela.querySelector('h1').textContent = tituloDaFaixa(res.faixa);
+    }
     if (faixaCorpo[res.faixa]) tela.querySelector('.apoio').textContent = faixaCorpo[res.faixa];
     if (res.aviso) tela.querySelector('.aviso').textContent = res.aviso;
     if (cta.url) {
@@ -1007,6 +1058,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
         }
       }
     }
+    if (SEM_NOTA) return;
     if (pior) {
       tela.querySelector('.pior').innerHTML =
         esc(t('resultado_pior','O que mais pesa: %s.'))
@@ -1383,7 +1435,10 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   api('quiz_templates?select=id,title,schema,idioma,ddi_padrao&slug=eq.' + encodeURIComponent(SLUG) + '&active=eq.true')
     .then(function(linhas){
       if (!linhas || !linhas.length) throw new Error('quiz não encontrado');
-      quiz = linhas[0];
+      return aplicarEditor(linhas[0]);
+    })
+    .then(function(linha){
+      quiz = linha;
       IDIOMA = quiz.idioma || 'pt';
       T = quiz.schema['textos_' + IDIOMA] || {};
       faixaFrases = quiz.schema['faixa_frases_' + IDIOMA] || {};

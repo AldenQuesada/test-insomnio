@@ -1518,6 +1518,14 @@ h2 .lin{white-space:nowrap}
     } catch (e) { return null; }
   }
 
+  // Test sin puntaje (v:2): no hay resultado que mostrar, solo la misma sesión para la medición.
+  function sessaoDoTeste(){
+    try {
+      var r = JSON.parse(localStorage.getItem('insonia_resultado') || 'null');
+      return ES_INSONIA && r && r.v === 2 && r.sessao && Date.now() - (r.quando || 0) < 2592000000 ? { sessao: r.sessao } : null;
+    } catch (e) { return null; }
+  }
+
   // Traduz os códigos guardados usando o MESMO schema que o quiz usa. A
   // tabela de classificação existe num lugar só, e é lá.
   function enfeixar(r){
@@ -2607,7 +2615,7 @@ h2 .lin{white-space:nowrap}
     ajustarHeroiCel();
     if (window.RastreioTSL && !PREVIA) window.RastreioTSL.iniciar({
       url: CFG.url, anon: CFG.anon, quizId: QUIZ_ID,
-      rastreio: ESQ.rastreio || {}, resultado: lerResultado() });
+      rastreio: ESQ.rastreio || {}, resultado: lerResultado() || sessaoDoTeste() });
   }).catch(function(e){
     document.getElementById('pagina').innerHTML =
       '<section class="faixa"><div class="dentro"><h2>No pude cargar la página</h2>' +
