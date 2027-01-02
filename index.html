@@ -528,6 +528,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       var ordem = (ab.ordem || ['headline','subheadline','badges','imagem','checklist']).slice();
       if (ab.subheadline && ab.subheadline !== abAntes.subheadline && ordem.indexOf('subheadline') < 0) ordem.splice(ordem.indexOf('headline') + 1, 0, 'subheadline');
       if ((ab.imagem || {}).url && ab.imagem.url !== (abAntes.imagem || {}).url && ordem.indexOf('imagem') < 0) ordem.push('imagem');
+      // A capa do livro fica sempre na entrada (Alden 01/01/2027); o editor pode trocar a imagem, não tirar.
+      if (!(ab.imagem_casal || {}).url && abAntes.imagem_casal) ab.imagem_casal = abAntes.imagem_casal;
+      if (ab.imagem_casal && ordem.indexOf('imagem_casal') < 0) {
+        ordem.splice(ordem.indexOf(ordem.indexOf('subheadline') >= 0 ? 'subheadline' : 'headline') + 1, 0, 'imagem_casal');
+      }
       ab.ordem = ordem;
       SEM_NOTA = true;
       return linha;
