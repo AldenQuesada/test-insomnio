@@ -11,5 +11,5 @@ window.QUIZ_CONFIG = {
   editor: { 'insonia-vcs': { url: 'https://oqboitkpcvuaudouwvkl.supabase.co', chave: 'sb_publishable_51aSX9JKH3XSyEr58IiIAA_thx33JKD', slug: 'insonia' } },
   // Carpeta en aldenquesada.org -> página de venta (línea en la base). Lo leen la página, las legales,
   // la medición y herramientas/publicar_dominio.py. Vivir con Salud no va aquí: sigue en ?q=insonia-vcs.
-  libros: { insomnio: 'insonia', menopausia: 'menopausia', diabetes: 'fin-diabetes', 'adulto-mayor': 'adulto-mayor' }
+  libros: { insomnio: 'insonia', menopausia: 'menopausia', diabetes: 'fin-diabetes', complicaciones: 'fin-complicaciones', 'adulto-mayor': 'adulto-mayor' }
 };

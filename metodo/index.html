@@ -1199,7 +1199,7 @@ h2 .lin{white-space:nowrap}
   var PEDIDA = (url.get('q') || '').replace(/-done$/, '');
   // En aldenquesada.org/<libro>/ manda la carpeta; en la dirección antigua, el ?q=.
   var CARPETA = location.hostname.slice(-10) === '.github.io' ? '' : (CFG.libros || {})[location.pathname.split('/')[1]];
-  var SLUG = CARPETA || (/^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?|fin-diabetes(-[a-z0-9]{2,20})?)$/.test(PEDIDA) ? PEDIDA : CFG.slug);
+  var SLUG = CARPETA || (/^(insonia-[a-z0-9]{2,20}|menopausia(-[a-z0-9]{2,20})?|adulto-mayor(-[a-z0-9]{2,20})?|fin-diabetes(-[a-z0-9]{2,20})?|fin-complicaciones)$/.test(PEDIDA) ? PEDIDA : CFG.slug);
   var ES_INSONIA = SLUG.indexOf('insonia') === 0;
 
   // Checkout da Hotmart leva a origem da visita (utm da chegada) em src e sck,
