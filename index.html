@@ -483,6 +483,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
   // Se o editor não responder em 4 s ou vier sem perguntas, o quiz da linha do ar assume.
   var EDITOR = (CFG.editor || {})[SLUG] || null;
   var SEM_NOTA = false, TITULO_LIVRO = null;
+  function temTela(q){ return q.tipo === 'scale' || q.tipo === 'escolha' || q.tipo === 'multi'; }
   function editorRpc(nome, corpo){
     return fetch(EDITOR.url + '/rest/v1/rpc/' + nome, {
       method: 'POST',
@@ -495,8 +496,25 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var limite = new Promise(function(_, nao){ setTimeout(function(){ nao(new Error('tempo')); }, 4000); });
     return Promise.race([editorRpc('igbot_quiz_publico', { p_slug: EDITOR.slug }), limite]).then(function(q){
       var s = (q && q.schema) || {}, i = linha.idioma || 'pt';
-      var uteis = (s.perguntas || []).filter(function(p){ return p.tipo === 'scale' || p.tipo === 'escolha'; });
-      if (!uteis.length) return linha;
+      var antes = linha.schema, abAntes = antes['intro_' + i] || {};
+      function igual(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
+      // O editor só muda o texto comum; o texto "para mulher" antigo esconderia a edição.
+      var escF = s['escalas_' + i + '_f'] || {}, escFAntes = antes['escalas_' + i + '_f'] || {};
+      Object.keys(escF).forEach(function(k){
+        if (!igual((s['escalas_' + i] || {})[k], (antes['escalas_' + i] || {})[k]) && igual(escF[k], escFAntes[k])) delete escF[k];
+      });
+      (s.perguntas || []).forEach(function(p){
+        var a = (antes.perguntas || []).filter(function(x){ return x.id === p.id; })[0];
+        if (a && p['texto_' + i] !== a['texto_' + i] && p['texto_' + i + '_f'] === a['texto_' + i + '_f']) delete p['texto_' + i + '_f'];
+        if (p['opcoes_' + i]) p['opcoes_' + i] = p['opcoes_' + i].filter(function(o){ return o && String(o.rotulo || '').trim(); });
+      });
+      // Pergunta pela metade (sem texto ou sem opção) não entra: prenderia a pessoa na tela.
+      s.perguntas = (s.perguntas || []).filter(function(p){
+        if (!temTela(p)) return false;
+        var ops = p['opcoes_' + i] || (s['escalas_' + i] || s.escalas || {})[p.escala] || [];
+        return ops.length && String(p['texto_' + i] || p.texto || '').trim();
+      });
+      if (!s.perguntas.length) return linha;
       TITULO_LIVRO = (linha.schema['intro_' + i] || {}).primeira_headline_linhas || null;
       ['perguntas', 'intro_' + i, 'textos_' + i, 'sexo_opcoes_' + i,
        'escalas', 'escalas_f', 'escalas_' + i, 'escalas_' + i + '_f'].forEach(function(k){
@@ -506,6 +524,11 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       var ab = linha.schema['intro_' + i] || {};
       var emLinhas = (ab.headline_linhas || []).map(function(l){ return l.texto; }).join('\n');
       if (ab.headline && emLinhas && ab.headline.trim() !== emLinhas.trim()) delete ab.headline_linhas;
+      // Subtítulo e imagem da entrada não estavam na ordem: entram quando foram editados.
+      var ordem = (ab.ordem || ['headline','subheadline','badges','imagem','checklist']).slice();
+      if (ab.subheadline && ab.subheadline !== abAntes.subheadline && ordem.indexOf('subheadline') < 0) ordem.splice(ordem.indexOf('headline') + 1, 0, 'subheadline');
+      if ((ab.imagem || {}).url && ab.imagem.url !== (abAntes.imagem || {}).url && ordem.indexOf('imagem') < 0) ordem.push('imagem');
+      ab.ordem = ordem;
       SEM_NOTA = true;
       return linha;
     }).catch(function(){ return linha; });
@@ -610,6 +633,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     desenharPergunta(perguntas[n]);
   }
 
+  var marcadas = {};
   function desenharPergunta(q){
     // Escala usa a lista compartilhada; escolha traz as opções dela mesma,
     // porque rótulo de tempo não se repete em outra pergunta.
@@ -655,14 +679,27 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     // pulava uma sem ver e, na última, a tela do telefone era desenhada duas
     // vezes e contada duas vezes no funil.
     var avancou = false;
+    // multi = marca várias e segue no botão. Guarda o índice na tela e o código no envio.
+    var varias = q.tipo === 'multi';
+    if (varias) atual = marcadas[q.id];
     opcoes.forEach(function(rotulo, i){
       var b = document.createElement('button');
       b.type = 'button';
-      var esta = proprias ? (atual === proprias[i].valor) : (atual === i);
+      var esta = varias ? (atual || []).indexOf(i) >= 0 : proprias ? (atual === proprias[i].valor) : (atual === i);
       b.className = 'opcao' + (esta ? ' escolhida' : '');
       b.innerHTML = '<span class="marca"></span><span></span>';
       b.lastChild.textContent = rotulo;
       b.onclick = function(){
+        if (varias) {
+          var l = (marcadas[q.id] || []).slice(), k = l.indexOf(i);
+          if (k < 0) l.push(i); else l.splice(k, 1);
+          l.sort(function(x, y){ return x - y; });
+          marcadas[q.id] = l;
+          b.classList.toggle('escolhida', k < 0);
+          if (l.length) respostas[q.id] = l.map(function(x){ return proprias[x].valor; }); else delete respostas[q.id];
+          sig.disabled = !l.length;
+          return;
+        }
         if (avancou) return;
         avancou = true;
         caixa.querySelectorAll('.opcao').forEach(function(o){
@@ -682,7 +719,14 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     });
 
     sig.disabled = respostas[q.id] === undefined;
-    sig.onclick = function(){ if (respostas[q.id] !== undefined) irPara(passo + 1); };
+    sig.onclick = function(){
+      if (respostas[q.id] === undefined) return;
+      if (varias) {
+        evento('answer', { pergunta: q.id, valor: respostas[q.id] });
+        rastrear('pergunta', { passo: passo + 1, total: perguntas.length });
+      }
+      irPara(passo + 1);
+    };
     tela.querySelector('.nav-ant').onclick = function(){
       if (passo > 0) irPara(passo - 1); else telaNome();
     };
@@ -695,7 +739,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
     var im = q['imagem_' + IDIOMA] || q.imagem;
     if (!im) return '';
     if (typeof im === 'string') return im;
-    return im[pessoa.sexo === 'm' ? 'm' : 'f'] || '';
+    return im.url || im[pessoa.sexo === 'm' ? 'm' : 'f'] || '';
   }
 
   function pedirContato(){
@@ -1469,9 +1513,7 @@ a.cta-res.pulsa{--pulso:rgba(91,155,255,.55); animation:pulsar 2.2s ease-in-out 
       // Entram as de escala e as de escolha. O que decide se a resposta soma
       // na nota é a marca `pontua` no banco, e quem soma é a função: aqui a
       // conta não é feita, então a tela não tem como desalinhar da nota.
-      perguntas = (quiz.schema.perguntas || []).filter(function(q){
-        return q.tipo === 'scale' || q.tipo === 'escolha';
-      });
+      perguntas = (quiz.schema.perguntas || []).filter(temTela);
       sortearVarImg();
       if (PREVIA) { conferir(); return; }
       telaAbertura();
